@@ -115,6 +115,6 @@
     "advice": "Calculations and the assistant's answers are estimates and are based only on the data you enter.",
     "contactTitle": "Contact",
     "contact": "You'll find contact details in the project repository on GitHub.",
-    "whereAccount": "If you sign in, your data is stored in a database in a Supabase data centre and a copy stays in this browser so the app works offline. Access is restricted by row level security, so you only see your own data. To sign you in, Supabase processes your e-mail and, when you use GitHub or Google, basic profile data from that provider."
+    "whereAccount": "If you sign in, your data is stored in a database in a Supabase data centre in Europe and a copy stays in this browser so the app works offline. Access is restricted by row level security, so you only see your own data. To sign you in, Supabase processes your e-mail and, when you use GitHub or Google, basic profile data from that provider."
   }
 }

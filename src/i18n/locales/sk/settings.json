@@ -117,6 +117,6 @@
     "advice": "Výpočty a odpovede asistenta sú orientačné a vychádzajú iba z údajov, ktoré zadáš.",
     "contactTitle": "Kontakt",
     "contact": "Kontakt nájdeš v repozitári projektu na GitHube.",
-    "whereAccount": "Ak sa prihlásiš, dáta sa ukladajú v databáze v dátovom centre Supabase a kópia ostáva v tomto prehliadači, aby appka fungovala aj offline. Prístup k nim je obmedzený pravidlami na úrovni riadkov (row level security), takže vidíš iba svoje dáta. Na prihlásenie Supabase spracúva tvoj e-mail, pri prihlásení cez GitHub alebo Google aj základné údaje profilu od poskytovateľa."
+    "whereAccount": "Ak sa prihlásiš, dáta sa ukladajú v databáze v dátovom centre Supabase v Európe a kópia ostáva v tomto prehliadači, aby appka fungovala aj offline. Prístup k nim je obmedzený pravidlami na úrovni riadkov (row level security), takže vidíš iba svoje dáta. Na prihlásenie Supabase spracúva tvoj e-mail, pri prihlásení cez GitHub alebo Google aj základné údaje profilu od poskytovateľa."
   }
 }

@@ -160,7 +160,7 @@ Každá tabuľka má `user_id`, RLS politiky `user_id = auth.uid()` pre select/i
 
 ## Ochrana údajov
 
-Žiadna analytika, sledovanie ani reklamné cookies. Bez účtu sú dáta iba v prehliadači (IndexedDB); s účtom sa uložia v Supabase chránené RLS a kópia ostáva v prehliadači. Účet so všetkými dátami sa dá zmazať v Nastaveniach. Jazykový model sa stiahne z Hugging Face iba po súhlase a beží lokálne. Celé zásady sú v aplikácii na stránke Ochrana údajov.
+Žiadna analytika, sledovanie ani reklamné cookies. Bez účtu sú dáta iba v prehliadači (IndexedDB); s účtom sa uložia v Supabase v dátovom centre v Európe, chránené RLS, a kópia ostáva v prehliadači. Účet so všetkými dátami sa dá zmazať v Nastaveniach. Jazykový model sa stiahne z Hugging Face iba po súhlase a beží lokálne. Celé zásady sú v aplikácii na stránke Ochrana údajov.
 
 ## Štruktúra
 

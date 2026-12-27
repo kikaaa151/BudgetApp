@@ -115,6 +115,6 @@
     "advice": "Berechnungen und Antworten des Assistenten sind Richtwerte und beruhen nur auf den Daten, die du eingibst.",
     "contactTitle": "Kontakt",
     "contact": "Kontaktdaten findest du im Projekt-Repository auf GitHub.",
-    "whereAccount": "Wenn du dich anmeldest, werden deine Daten in einer Datenbank in einem Supabase-Rechenzentrum gespeichert und eine Kopie bleibt in diesem Browser, damit die App offline funktioniert. Der Zugriff ist durch Row Level Security eingeschränkt, du siehst also nur deine eigenen Daten. Für die Anmeldung verarbeitet Supabase deine E-Mail und bei GitHub oder Google grundlegende Profildaten dieses Anbieters."
+    "whereAccount": "Wenn du dich anmeldest, werden deine Daten in einer Datenbank in einem Supabase-Rechenzentrum in Europa gespeichert und eine Kopie bleibt in diesem Browser, damit die App offline funktioniert. Der Zugriff ist durch Row Level Security eingeschränkt, du siehst also nur deine eigenen Daten. Für die Anmeldung verarbeitet Supabase deine E-Mail und bei GitHub oder Google grundlegende Profildaten dieses Anbieters."
   }
 }
