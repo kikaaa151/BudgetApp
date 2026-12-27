@@ -15,6 +15,8 @@ export interface CategoryPace {
   usedPct: number
   alert: AlertLevel
   dailyCents: Cents
+  overspentCents: Cents
+  originalOverspentCents: Cents
 }
 
 export interface Transfer {
@@ -51,6 +53,22 @@ export function spentByCategory(expenses: readonly Expense[], period: Period): M
     spent.set(e.categoryId, (spent.get(e.categoryId) ?? 0) + e.amountCents)
   }
   return spent
+}
+
+export function usagePct(spent: Cents, limit: Cents): number {
+  if (limit <= 0) return spent > 0 ? 100 : 0
+  return Math.round((spent * 100) / limit)
+}
+
+export function sortByUsage<T extends Pick<CategoryPace, 'spentCents' | 'adjustedLimitCents' | 'overspentCents'>>(
+  categories: readonly T[],
+): T[] {
+  return [...categories].sort(
+    (a, b) =>
+      b.overspentCents - a.overspentCents ||
+      b.spentCents * Math.max(1, a.adjustedLimitCents) - a.spentCents * Math.max(1, b.adjustedLimitCents) ||
+      b.spentCents - a.spentCents,
+  )
 }
 
 export function alertFor(spent: Cents, limit: Cents): AlertLevel {
@@ -126,9 +144,11 @@ export function computePace(
       ...i,
       adjustedLimitCents,
       remainingCents,
-      usedPct: i.limitCents > 0 ? Math.round((i.spentCents * 100) / i.limitCents) : i.spentCents > 0 ? 100 : 0,
-      alert: alertFor(i.spentCents, i.limitCents),
+      usedPct: usagePct(i.spentCents, adjustedLimitCents),
+      alert: alertFor(i.spentCents, adjustedLimitCents),
       dailyCents: daysLeft > 0 ? Math.floor(remainingCents / daysLeft) : 0,
+      overspentCents: Math.max(0, i.spentCents - adjustedLimitCents),
+      originalOverspentCents: Math.max(0, i.spentCents - i.limitCents),
     }
   })
 

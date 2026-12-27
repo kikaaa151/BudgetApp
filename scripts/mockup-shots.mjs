@@ -1,21 +1,61 @@
-﻿import { chromium } from '@playwright/test'
+import { chromium } from '@playwright/test'
 import { pathToFileURL } from 'node:url'
+
 const url = pathToFileURL('docs/design/mockup.html').href
+const shots = [
+  ['dash', 'light', 375, 812, false, ''],
+  ['dash', 'light', 375, 812, true, ''],
+  ['dash', 'dark', 375, 812, true, ''],
+  ['dash', 'light', 375, 812, true, '&open=1'],
+  ['dash', 'light', 1440, 1000, true, ''],
+  ['dash', 'dark', 1440, 1000, true, ''],
+  ['add', 'light', 375, 812, false, ''],
+  ['add', 'dark', 1440, 900, false, ''],
+]
+
+const audit = () => {
+  const parse = (c) => (c.match(/[\d.]+/g) ?? []).map(Number)
+  const lum = ([r, g, b]) => {
+    const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+  }
+  const bgOf = (el) => {
+    for (let e = el; e; e = e.parentElement) {
+      const c = parse(getComputedStyle(e).backgroundColor)
+      if (c.length === 3 || (c.length === 4 && c[3] > 0.9)) return c.slice(0, 3)
+    }
+    return parse(getComputedStyle(document.body).backgroundColor).slice(0, 3)
+  }
+  const issues = []
+  for (const el of document.querySelectorAll('body *')) {
+    const text = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())
+    const r = el.getBoundingClientRect()
+    if (!text || r.width === 0 || getComputedStyle(el).visibility === 'hidden') continue
+    const s = getComputedStyle(el)
+    const size = parseFloat(s.fontSize)
+    if (size < 12) issues.push(`font ${size}px: ${el.textContent.trim().slice(0, 30)}`)
+    const [a, b] = [lum(parse(s.color)), lum(bgOf(el))].sort((x, y) => y - x)
+    const ratio = (a + 0.05) / (b + 0.05)
+    if (ratio < 4.5) issues.push(`contrast ${ratio.toFixed(2)}: ${el.textContent.trim().slice(0, 30)}`)
+  }
+  for (const el of document.querySelectorAll('button, a, input, label.opt')) {
+    const r = el.getBoundingClientRect()
+    if (r.width && r.height < 44 && !el.closest('.side') && !(el.type === 'radio' && el.closest('label')?.getBoundingClientRect().height >= 44)) issues.push(`target ${Math.round(r.height)}px: ${el.textContent.trim().slice(0, 30)}`)
+  }
+  if (document.documentElement.scrollWidth > innerWidth) issues.push(`horizontal overflow ${document.documentElement.scrollWidth}px`)
+  return issues
+}
+
 const browser = await chromium.launch()
-for (const [screen, theme, w, h] of [['dash','light',375,1700],['dash','dark',375,1700],['dash','light',1440,1100],['dash','dark',1440,1100],['add','light',375,900],['add','dark',1440,900]]) {
+for (const [screen, theme, w, h, full, extra] of shots) {
   const page = await browser.newPage({ viewport: { width: w, height: h } })
-  await page.goto(`${url}?screen=${screen}&theme=${theme}`)
+  await page.goto(`${url}?screen=${screen}&theme=${theme}${extra}`)
   await page.waitForLoadState('networkidle')
-  await page.screenshot({ path: `docs/design/${screen}-${theme}-${w}.png`, fullPage: true })
+  await page.evaluate(() => document.fonts.ready)
+  const name = `${screen}-${theme}-${w}${full ? '-full' : ''}${extra ? '-open' : ''}`
+  await page.screenshot({ path: `docs/design/${name}.png`, fullPage: full })
+  const issues = await page.evaluate(audit)
+  console.log(name, issues.length ? issues : 'OK')
   await page.close()
 }
 await browser.close()
-const hex = (h) => [1,3,5].map(i => parseInt(h.slice(i,i+2),16)/255).map(c => c <= 0.03928 ? c/12.92 : ((c+0.055)/1.055)**2.4)
-const L = (h) => { const [r,g,b] = hex(h); return 0.2126*r+0.7152*g+0.0722*b }
-const cr = (a,b) => { const [x,y] = [L(a),L(b)].sort((m,n)=>n-m); return ((x+0.05)/(y+0.05)).toFixed(2) }
-const light = { bg:'#f6f5f2', surface:'#ffffff', soft:'#e6eef7' }, dark = { bg:'#121315', surface:'#1a1c1f', soft:'#1b2a3a' }
-for (const [name, t, fg] of [['L text','light','#1c1b19'],['L muted','light','#5d5a55'],['L accent','light','#1e5a96'],['L ok','light','#2c7a4b'],['L warn','light','#9a5800'],['L danger','light','#b3261e'],['D text','dark','#ebe9e5'],['D muted','dark','#a29f99'],['D accent','dark','#8ab4e6'],['D ok','dark','#6cc08b'],['D warn','dark','#e2a85c'],['D danger','dark','#f2877d']]) {
-  const s = t === 'light' ? light : dark
-  console.log(name, 'bg', cr(fg, s.bg), 'surface', cr(fg, s.surface), 'soft', cr(fg, s.soft))
-}
-console.log('L btn', cr('#ffffff','#1e5a96'), 'D btn', cr('#0f1a26','#8ab4e6'))

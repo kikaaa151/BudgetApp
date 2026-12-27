@@ -87,10 +87,26 @@ export function distribute(spendable: Cents, categories: readonly CategoryConfig
     const scaled = allocateByWeights(spendable, categories.map((c) => c.minCents))
     return categories.map((c, i) => ({ categoryId: c.id, limitCents: scaled[i]! }))
   }
-  const weights = categories.map((c) => PRIORITY_FACTOR[c.priority] * c.baseShare)
-  const fallback = weights.every((w) => w === 0) ? categories.map((c) => PRIORITY_FACTOR[c.priority]) : weights
-  const extra = allocateByWeights(spendable - minimums, fallback)
-  return categories.map((c, i) => ({ categoryId: c.id, limitCents: c.minCents + extra[i]! }))
+  const raw = categories.map((c) => PRIORITY_FACTOR[c.priority] * c.baseShare)
+  const weights = raw.every((w) => w === 0) ? categories.map((c) => PRIORITY_FACTOR[c.priority]) : raw
+  const pinned = new Set<number>()
+  let limits: Cents[] = []
+  for (;;) {
+    const pool = spendable - sum([...pinned].map((i) => categories[i]!.minCents))
+    const shares = allocateByWeights(pool, weights.map((w, i) => (pinned.has(i) ? 0 : w)))
+    limits = categories.map((c, i) => (pinned.has(i) ? c.minCents : shares[i]!))
+    const below = categories.findIndex((c, i) => !pinned.has(i) && limits[i]! < c.minCents)
+    if (below < 0) break
+    categories.forEach((c, i) => {
+      if (!pinned.has(i) && limits[i]! < c.minCents) pinned.add(i)
+    })
+  }
+  if (sum(limits) < spendable) {
+    const free = categories.map((_, i) => (pinned.has(i) ? 0 : 1))
+    const rest = allocateByWeights(spendable - sum(limits), free.some(Boolean) ? free : categories.map(() => 1))
+    limits = limits.map((l, i) => l + rest[i]!)
+  }
+  return categories.map((c, i) => ({ categoryId: c.id, limitCents: limits[i]! }))
 }
 
 export function computeBudget(input: BudgetInput): BudgetResult {

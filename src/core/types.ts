@@ -47,13 +47,13 @@ export const DEFAULT_CATEGORY_KEYS = [
 export type DefaultCategoryKey = (typeof DEFAULT_CATEGORY_KEYS)[number]
 
 export const DEFAULT_CATEGORY_SETUP: Record<DefaultCategoryKey, { priority: Priority; baseShare: number }> = {
-  food: { priority: 'high', baseShare: 30 },
+  food: { priority: 'high', baseShare: 25 },
   transport: { priority: 'medium', baseShare: 15 },
   housing_other: { priority: 'medium', baseShare: 10 },
-  health: { priority: 'high', baseShare: 10 },
-  entertainment: { priority: 'low', baseShare: 15 },
-  clothing: { priority: 'low', baseShare: 10 },
-  other: { priority: 'low', baseShare: 10 },
+  health: { priority: 'high', baseShare: 5 },
+  entertainment: { priority: 'low', baseShare: 25 },
+  clothing: { priority: 'low', baseShare: 12 },
+  other: { priority: 'low', baseShare: 8 },
 }
 
 export const PRIORITY_FACTOR: Record<Priority, number> = { low: 1, medium: 2, high: 3 }

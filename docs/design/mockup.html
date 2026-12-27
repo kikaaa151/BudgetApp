@@ -2,64 +2,96 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Návrh vizuálneho smeru – Budget</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Návrh vizuálneho smeru – Rozpočet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f6f5f2; --surface: #ffffff; --text: #1c1b19; --muted: #5d5a55; --line: #e3e0da; --line-strong: #cfcbc3;
+  --bg: #f6f5f2; --surface: #ffffff; --text: #1c1b19; --muted: #4d4a45; --line: #e3e0da; --line-strong: #c9c5bd;
   --accent: #1e5a96; --accent-text: #ffffff; --accent-soft: #e6eef7;
-  --ok: #2c7a4b; --warn: #9a5800; --danger: #b3261e; --track: #ebe8e2;
+  --ok: #276e44; --warn: #925300; --danger: #b3261e; --track: #e9e6e0; --bar: #6b6760;
   --r-sm: 6px; --r-lg: 12px;
   --fs-xs: 12px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 20px; --fs-xl: 32px;
+  --nav-h: 56px; --addbar-h: 64px; --safe-b: env(safe-area-inset-bottom, 0px);
 }
 .dark {
-  --bg: #121315; --surface: #1a1c1f; --text: #ebe9e5; --muted: #a29f99; --line: #2a2d31; --line-strong: #3a3e43;
+  --bg: #121315; --surface: #1a1c1f; --text: #ebe9e5; --muted: #b8b4ad; --line: #2a2d31; --line-strong: #41454b;
   --accent: #8ab4e6; --accent-text: #0f1a26; --accent-soft: #1b2a3a;
-  --ok: #6cc08b; --warn: #e2a85c; --danger: #f2877d; --track: #26292d;
+  --ok: #6cc08b; --warn: #e2a85c; --danger: #f2877d; --track: #2a2d31; --bar: #9a968f;
 }
 * { box-sizing: border-box; margin: 0; }
 body { font-family: 'IBM Plex Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: var(--fs-md); line-height: 1.5; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
 .muted { color: var(--muted); }
-.xs { font-size: var(--fs-xs); } .sm { font-size: var(--fs-sm); } .lg { font-size: var(--fs-lg); }
+.xs { font-size: var(--fs-xs); } .sm { font-size: var(--fs-sm); }
 .w5 { font-weight: 500; } .w6 { font-weight: 600; }
 svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 svg.s { width: 16px; height: 16px; }
-.app { min-height: 100vh; display: grid; grid-template-columns: 1fr; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app { min-height: 100vh; }
 .side { display: none; }
-main { padding: 16px 16px 96px; max-width: 1120px; width: 100%; margin: 0 auto; }
-.period { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0 24px; }
-.today h1 { font-size: var(--fs-sm); font-weight: 500; color: var(--muted); }
-.today .big { font-size: var(--fs-xl); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; margin: 4px 0; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--r-sm); font: inherit; font-weight: 500; border: 1px solid transparent; cursor: pointer; }
+main { padding: 16px 16px calc(var(--nav-h) + var(--addbar-h) + var(--safe-b) + 16px); display: flex; flex-direction: column; }
+.lead { order: 1; padding: 8px 0 24px; }
+.cats { order: 2; } .recent { order: 3; } .savings { order: 4; } .trend { order: 5; }
+.lead h1 { font-size: var(--fs-sm); font-weight: 500; color: var(--muted); }
+.big { font-size: var(--fs-xl); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; margin: 4px 0; }
+.lead .meta { font-size: var(--fs-sm); color: var(--muted); }
+.lead .meta b { color: var(--text); font-weight: 500; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--r-sm); font-weight: 500; border: 1px solid transparent; cursor: pointer; }
 .btn-primary { background: var(--accent); color: var(--accent-text); }
 .btn-ghost { background: transparent; color: var(--text); border-color: var(--line-strong); }
-.add { width: 100%; margin: 24px 0 8px; }
+.btn-link { background: none; border: 0; color: var(--accent); padding: 0; min-height: 44px; font-size: var(--fs-sm); font-weight: 500; cursor: pointer; }
+.addbar { position: fixed; left: 0; right: 0; bottom: calc(var(--nav-h) + var(--safe-b)); height: var(--addbar-h); padding: 10px 16px; background: var(--bg); border-top: 1px solid var(--line); z-index: 2; }
+.addbar .btn { width: 100%; }
+
 section { border-top: 1px solid var(--line); padding: 24px 0; }
-h2 { font-size: var(--fs-md); font-weight: 600; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: baseline; }
-h2 a { font-size: var(--fs-sm); font-weight: 500; color: var(--accent); text-decoration: none; }
+h2 { font-size: var(--fs-md); font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+h2 a { font-size: var(--fs-sm); font-weight: 500; color: var(--accent); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .rows { list-style: none; padding: 0; }
-.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .row:last-child { border-bottom: 0; }
 .bar { grid-column: 1 / -1; height: 4px; background: var(--track); border-radius: 2px; overflow: hidden; margin-top: 6px; }
-.bar > i { display: block; height: 100%; background: var(--muted); }
-.bar.warn > i { background: var(--warn); } .bar.danger > i { background: var(--danger); }
-.status { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; font-size: var(--fs-sm); margin-top: 4px; }
-.status.warn { color: var(--warn); } .status.danger { color: var(--danger); } .status.ok { color: var(--ok); }
-.chart { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; height: 120px; position: relative; margin: 8px 0 4px; }
+.bar > i { display: block; height: 100%; background: var(--bar); }
+.bar.warning > i { background: var(--warn); } .bar.exceeded > i { background: var(--danger); }
+.note { grid-column: 1 / -1; display: flex; gap: 6px; align-items: flex-start; font-size: var(--fs-sm); color: var(--muted); margin-top: 4px; }
+.note svg { margin-top: 2px; }
+.note.warning { color: var(--warn); } .note.exceeded { color: var(--danger); } .note.ok { color: var(--ok); }
+.cats .more { display: none; }
+.cats.open .more { display: grid; }
+.toggle { margin-top: 4px; }
+
+.calc { display: grid; grid-template-columns: 1fr auto; gap: 4px 0; font-size: var(--fs-sm); padding: 12px 0; border-bottom: 1px solid var(--line); }
+.calc .num { padding-left: 12px; }
+.calc .total { font-weight: 600; border-top: 1px solid var(--line-strong); padding-top: 4px; }
+.sub { font-size: var(--fs-sm); font-weight: 600; margin: 16px 0 0; }
+
+.chart { position: relative; height: 140px; margin: 28px 0 4px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; }
 .chart b { display: block; background: var(--line-strong); border-radius: 2px 2px 0 0; }
-.chart b.cur { background: var(--accent); }
-.chart .avg { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--muted); }
-.axis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; text-align: center; }
-.exp { grid-template-columns: 48px 1fr auto; }
-.exp .d { color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; padding-top: 1px; }
-.nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); }
-.nav a { min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: var(--fs-xs); color: var(--muted); text-decoration: none; }
+.chart b.cur { background: repeating-linear-gradient(135deg, var(--accent) 0 3px, transparent 3px 7px); border: 1.5px solid var(--accent); border-bottom: 0; }
+.chart .avg { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--text); }
+.chart .avg span { position: absolute; right: 0; bottom: 4px; font-size: var(--fs-xs); background: var(--bg); padding-left: 4px; }
+.axis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; text-align: center; font-size: var(--fs-xs); color: var(--muted); }
+.legend { display: grid; gap: 4px; margin-top: 12px; font-size: var(--fs-xs); color: var(--muted); }
+.legend span { display: flex; gap: 8px; align-items: center; }
+.legend i { width: 16px; height: 10px; display: inline-block; }
+.legend .l-avg { border-top: 1.5px dashed var(--text); height: 0; }
+.legend .l-cur { background: repeating-linear-gradient(135deg, var(--accent) 0 3px, transparent 3px 7px); border: 1.5px solid var(--accent); }
+
+.exp { grid-template-columns: 48px minmax(0, 1fr) auto; }
+.exp .d { color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.exp .t { font-size: var(--fs-sm); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.recent .desk { display: none; }
+
+.nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: var(--safe-b); z-index: 2; }
+.nav a { height: var(--nav-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: var(--fs-xs); color: var(--muted); text-decoration: none; }
 .nav a[aria-current] { color: var(--accent); font-weight: 500; }
-.sheet-wrap { min-height: 100vh; background: rgb(0 0 0 / .35); display: flex; align-items: flex-end; justify-content: center; }
-.sheet { background: var(--surface); width: 100%; max-width: 480px; border-radius: var(--r-lg) var(--r-lg) 0 0; padding: 16px 16px 24px; }
+
+.sheet-wrap { min-height: 100vh; background: rgb(0 0 0 / .4); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--surface); width: 100%; max-width: 480px; border-radius: var(--r-lg) var(--r-lg) 0 0; padding: 16px 16px calc(24px + var(--safe-b)); }
 .sheet header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; }
 .sheet h1 { font-size: var(--fs-lg); font-weight: 600; }
 .field { display: grid; gap: 4px; margin-bottom: 16px; }
@@ -68,26 +100,32 @@ input { font: inherit; color: var(--text); background: var(--surface); border: 1
 .amount { position: relative; }
 .amount input { font-size: var(--fs-xl); font-weight: 600; padding-right: 40px; text-align: right; font-variant-numeric: tabular-nums; min-height: 64px; }
 .amount span { position: absolute; right: 12px; bottom: 14px; color: var(--muted); font-size: var(--fs-lg); }
-.err input { border-color: var(--danger); } .err .msg { color: var(--danger); font-size: var(--fs-sm); display: flex; gap: 6px; align-items: center; }
+.err input { border-color: var(--danger); } .err .msg { color: var(--danger); font-size: var(--fs-sm); display: flex; gap: 6px; align-items: flex-start; }
 fieldset { border: 0; padding: 0; margin: 0 0 16px; }
 .opts { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-strong); border-radius: var(--r-sm); overflow: hidden; margin-top: 4px; }
 .opt { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; font-size: var(--fs-sm); font-weight: 400; border-bottom: 1px solid var(--line); cursor: pointer; }
 .opt:nth-child(odd) { border-right: 1px solid var(--line); }
 .opt input { width: 16px; min-height: 0; accent-color: var(--accent); }
 .opt.sel { background: var(--accent-soft); font-weight: 500; }
-.suggest { font-size: var(--fs-sm); color: var(--muted); margin-top: 4px; }
+.suggest { font-size: var(--fs-sm); color: var(--muted); }
 .actions { display: grid; grid-template-columns: auto 1fr; gap: 8px; margin-top: 8px; }
+
 @media (min-width: 1024px) {
-  .app { grid-template-columns: 232px 1fr; }
+  .app { display: grid; grid-template-columns: 232px 1fr; }
   .side { display: flex; flex-direction: column; gap: 4px; padding: 24px 16px; border-right: 1px solid var(--line); background: var(--surface); }
   .side strong { font-size: var(--fs-md); padding: 0 12px 24px; }
   .side a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: var(--r-sm); color: var(--text); text-decoration: none; font-size: var(--fs-sm); }
   .side a[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
   .nav { display: none; }
-  main { padding: 32px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 64px; align-content: start; }
-  .period, .lead { grid-column: 1 / -1; }
-  .lead { display: flex; justify-content: space-between; align-items: end; padding-bottom: 24px; }
-  .add { width: auto; margin: 0; }
+  main { padding: 32px 48px; max-width: 1120px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto auto auto auto 1fr; column-gap: 64px; align-content: start; }
+  .lead { grid-column: 1 / -1; grid-row: 1; display: flex; justify-content: space-between; align-items: end; }
+  .cats { grid-column: 1; grid-row: 2 / span 4; }
+  .savings { grid-column: 2; grid-row: 2; } .trend { grid-column: 2; grid-row: 3; } .recent { grid-column: 2; grid-row: 4; }
+  .cats .more { display: grid; } .toggle { display: none; }
+  .addbar { position: static; height: auto; padding: 0; background: none; border: 0; }
+  .addbar .btn { width: auto; }
+  .recent .desk { display: grid; }
+  .exp .t { white-space: normal; }
   .sheet-wrap { align-items: center; }
   .sheet { border-radius: var(--r-lg); padding: 24px; }
 }
@@ -96,6 +134,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 16px; }
 </head>
 <body>
 <div id="root"></div>
+<script src="mockup-data.js"></script>
 <script>
 const ic = {
   home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
@@ -103,80 +142,121 @@ const ic = {
   plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
   chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
   set: '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
-  warn: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
-  over: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+  warning: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  exceeded: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
   ok: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  move: '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
   x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
 }
 const i = (n, c = 'i') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ic[n]}</svg>`
 const eur = (c) => new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' }).format(c / 100)
-const cats = [
-  ['Jedlo a potraviny', 35127, 42000, 'warn', 'Pozor, minuté 84 %'],
-  ['Doprava', 9840, 16000],
-  ['Domácnosť', 10415, 9000, 'danger', 'Prečerpané o 14,15 € · pokryté zo Zábavy'],
-  ['Zdravie', 2390, 8000],
-  ['Zábava', 6180, 12000, '', 'Limit znížený na 105,85 €'],
-  ['Oblečenie', 0, 7000],
-  ['Iné', 3898, 6000],
-]
-const catRows = cats.map(([n, s, l, st, msg]) => `
-  <li class="row"><span class="w5">${n}</span><span class="num sm"><span class="w5">${eur(s)}</span> <span class="muted">z ${eur(l)}</span></span>
-  <div class="bar ${st || ''}" role="progressbar" aria-label="${n}" aria-valuenow="${Math.round(s / l * 100)}"><i style="width:${Math.min(100, s / l * 100)}%"></i></div>
-  ${msg ? `<span class="status ${st || ''}">${st === 'warn' ? i('warn', 'i s') : st === 'danger' ? i('over', 'i s') : ''}<span class="${st ? '' : 'muted'}">${msg}</span></span>` : ''}</li>`).join('')
-const trend = [['júl', 91200], ['aug', 103400], ['sep', 87600], ['okt', 95800], ['nov', 101200], ['dec', 67850]]
-const max = 110000
-const exps = [
-  ['27. 12.', 'LIDL SK s.r.o. Bratislava-Ružinov', 'Jedlo a potraviny', 2347],
-  ['27. 12.', 'Bolt – jazda Hlavná stanica → Petržalka', 'Doprava', 790],
-  ['26. 12.', 'Dr.Max lekáreň, Aupark', 'Zdravie', 1235],
-  ['24. 12.', 'Darček pre Martinu – kníhkupectvo Martinus', 'Iné', 1899],
-]
+const dm = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${d}. ${m}.` }
+const dmy = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d}. ${m}. ${y}` }
+const months = ['jan', 'feb', 'mar', 'apr', 'máj', 'jún', 'júl', 'aug', 'sep', 'okt', 'nov', 'dec']
+const M = window.MOCK
+const nextPayday = (() => { const d = new Date(M.period.end + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10) })()
+const list = (names) => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' a ' + names.at(-1)
+
+function categoryRow(c, more) {
+  const notes = []
+  if (c.alert === 'exceeded') notes.push(`<span class="note exceeded">${i('exceeded', 'i s')}<span>Vyčerpané${c.receivedFrom.length ? `. Pôvodný limit ${eur(c.limitCents)} navýšený o ${eur(c.adjustedLimitCents - c.limitCents)} z kategórií ${list(c.receivedFrom.map((r) => r.name))}` : ''}.</span></span>`)
+  else if (c.alert === 'warning') notes.push(`<span class="note warning">${i('warning', 'i s')}<span>Pozor, minuté ${c.usedPct} %${c.gaveTo.length ? `. Pôvodný limit ${eur(c.limitCents)}, ${eur(c.limitCents - c.adjustedLimitCents)} presunuté na ${list(c.gaveTo.map((g) => g.name))}` : ''}.</span></span>`)
+  else if (c.gaveTo.length) notes.push(`<span class="note">${i('move', 'i s')}<span>Pôvodný limit ${eur(c.limitCents)}, ${eur(c.limitCents - c.adjustedLimitCents)} presunuté na ${list(c.gaveTo.map((g) => g.name))}.</span></span>`)
+  return `<li class="row${more ? ' more' : ''}"><span class="w5">${c.name}</span>
+    <span class="num sm"><span class="w5">${eur(c.spentCents)}</span> <span class="muted">z ${eur(c.adjustedLimitCents)}</span></span>
+    <div class="bar ${c.alert}" role="progressbar" aria-label="${c.name}: minuté ${c.usedPct} % limitu" aria-valuenow="${Math.min(100, c.usedPct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.min(100, c.usedPct)}%"></i></div>
+    ${notes.join('')}</li>`
+}
+
+const important = M.categories.filter((c) => c.alert !== 'none')
+const others = M.categories.filter((c) => c.alert === 'none')
+const visible = new Set([...important, ...others.slice(0, 3)])
+const hidden = M.categories.filter((c) => !visible.has(c)).length
+
+const trendMax = Math.max(...M.trend.map((t) => t.spentCents), M.trendAverageCents) * 1.1
+const trendFirst = months[Number(M.trend[0].start.slice(5, 7)) - 1]
+const trendLastFull = months[Number(M.trend.at(-2).start.slice(5, 7)) - 1]
+
+const goals = [...M.savings].sort((a, b) => b.cents - a.cents).map((s) => {
+  const onTrack = s.kind === 'goal' && s.targetDate ? s.cents >= s.requiredCents : null
+  const progress = s.targetCents ? Math.min(100, (s.savedCents / s.targetCents) * 100) : 0
+  return `<li class="row"><span>${s.name}</span><span class="num w5">${eur(s.cents)}</span>
+    <div class="bar" role="progressbar" aria-label="${s.name}: nasporené ${Math.round(progress)} %" aria-valuenow="${Math.round(progress)}"><i style="width:${progress}%"></i></div>
+    <span class="note">${s.kind === 'reserve' ? `Nasporené ${eur(s.savedCents)} z ${eur(s.targetCents)}. Dostane, čo zostane po cieľoch s termínom.` : `Nasporené ${eur(s.savedCents)} z ${eur(s.targetCents)}, termín ${dmy(s.targetDate)}.`}</span>
+    ${onTrack === null ? '' : `<span class="note ${onTrack ? 'ok' : 'warning'}">${i(onTrack ? 'ok' : 'warning', 'i s')}<span>${onTrack ? `Stíhaš, treba ${eur(s.requiredCents)} mesačne.` : `Nestíhaš, treba ${eur(s.requiredCents)} mesačne.`}</span></span>`}</li>`
+}).join('')
+
 const nav = () => [['home', 'Prehľad', 1], ['list', 'Výdavky'], ['chat', 'Asistent'], ['set', 'Nastavenia']]
   .map(([k, t, c]) => `<a href="#" ${c ? 'aria-current="page"' : ''}>${i(k)}<span>${t}</span></a>`).join('')
+
 const dashboard = `
 <div class="app">
   <nav class="side" aria-label="Hlavná navigácia"><strong>Rozpočet</strong>${nav()}</nav>
   <main>
-    <div class="period sm"><span class="muted">Obdobie 2. 12. – 1. 1.</span><span class="muted">ešte 6 dní</span></div>
-    <div class="lead today">
-      <div><h1>Dnes môžeš minúť</h1><p class="big">53,58 €</p><p class="sm muted">Do výplaty zostáva <span class="num w5" style="color:var(--text)">321,50 €</span></p></div>
-      <button class="btn btn-primary add">${i('plus')}Pridať výdavok</button>
+    <div class="lead">
+      <div>
+        <h1>Dnes môžeš minúť</h1>
+        <p class="big">${eur(M.dailyCents)}</p>
+        <p class="meta">denne ešte <b>${M.daysLeft} dní</b> do výplaty ${dm(nextPayday)} · zostáva <b class="num">${eur(M.remainingCents)}</b></p>
+      </div>
+      <div class="addbar"><button class="btn btn-primary">${i('plus')}Pridať výdavok</button></div>
     </div>
-    <div><section><h2>Kategórie <a href="#">Upraviť limity</a></h2><ul class="rows">${catRows}</ul></section></div>
-    <div>
-      <section><h2>Sporenie</h2><ul class="rows">
-        <li class="row"><span>Tento mesiac odložíš</span><span class="num w5">286,00 €</span><span class="xs muted" style="grid-column:1/-1">20 % z peňazí po fixných výdavkoch</span></li>
-        <li class="row"><span>Rezerva</span><span class="num sm"><span class="w5">2 140,00 €</span> <span class="muted">z 6 000,00 €</span></span><div class="bar"><i style="width:35.6%"></i></div></li>
-        <li class="row"><span>Dovolenka Chorvátsko</span><span class="num sm"><span class="w5">0,00 €</span> <span class="muted">z 1 200,00 €</span></span><span class="status ok">${i('ok', 'i s')}<span>Stíhaš, do júla treba 172 € mesačne</span></span></li>
-      </ul></section>
-      <section><h2>Výdavky za 6 mesiacov</h2>
-        <p class="sm muted">Tento mesiac zatiaľ 678,50 €, priemer 957,08 €.</p>
-        <div class="chart" role="img" aria-label="Výdavky júl až december">${trend.map(([m, v], k) => `<b class="${k === 5 ? 'cur' : ''}" style="height:${v / max * 100}%"></b>`).join('')}<span class="avg" style="bottom:${95708 / max * 100}%"></span></div>
-        <div class="axis xs muted">${trend.map(([m]) => `<span>${m}</span>`).join('')}</div>
-      </section>
-      <section><h2>Posledné výdavky <a href="#">Všetky</a></h2><ul class="rows">
-        ${exps.map(([d, t, c, a]) => `<li class="row exp"><span class="d">${d}</span><span><span class="sm w5">${t}</span><br><span class="xs muted">${c}</span></span><span class="num sm w5">${eur(a)}</span></li>`).join('')}
-      </ul></section>
-    </div>
+    <section class="cats" id="cats">
+      <h2>Kategórie <a href="#">Upraviť limity</a></h2>
+      <ul class="rows">${M.categories.map((c) => categoryRow(c, !visible.has(c))).join('')}</ul>
+      ${hidden ? `<button class="btn-link toggle" aria-expanded="false" aria-controls="cats" onclick="const s=document.getElementById('cats');const o=s.classList.toggle('open');this.setAttribute('aria-expanded',o);this.lastChild.textContent=o?'Skryť':'Zobraziť ďalšie (${hidden})'">${i('down', 'i s')}<span>Zobraziť ďalšie (${hidden})</span></button>` : ''}
+    </section>
+    <section class="savings">
+      <h2>Sporenie</h2>
+      <div class="calc">
+        <span>Príjem</span><span class="num">${eur(M.budget.incomeCents)}</span>
+        <span>Fixné výdavky</span><span class="num">−${eur(M.budget.fixedCents)}</span>
+        <span>Sporenie ${M.budget.savingsPct} % zo zvyšku</span><span class="num">−${eur(M.budget.savingsCents)}</span>
+        <span class="total">Na míňanie</span><span class="num total">${eur(M.budget.spendableCents)}</span>
+      </div>
+      <p class="sub">Kam ide ${eur(M.budget.savingsCents)} tento mesiac</p>
+      <ul class="rows">${goals}${M.unassignedCents ? `<li class="row"><span>Nepriradené</span><span class="num w5">${eur(M.unassignedCents)}</span></li>` : ''}</ul>
+    </section>
+    <section class="trend">
+      <h2>Míňaš viac ako zvyčajne?</h2>
+      <p class="sm muted">Zatiaľ ${eur(M.spentCents)}, priemer ${trendFirst}–${trendLastFull} je ${eur(M.trendAverageCents)}.</p>
+      <div class="chart" role="img" aria-label="Výdavky za posledných 6 období. Priemer ${eur(M.trendAverageCents)}, aktuálne obdobie zatiaľ ${eur(M.spentCents)}.">
+        ${M.trend.map((t, k) => `<b class="${k === M.trend.length - 1 ? 'cur' : ''}" style="height:${t.spentCents / trendMax * 100}%"></b>`).join('')}
+        <span class="avg" style="bottom:${M.trendAverageCents / trendMax * 100}%"><span>priemer ${eur(M.trendAverageCents)}</span></span>
+      </div>
+      <div class="axis">${M.trend.map((t, k) => `<span>${months[Number(t.start.slice(5, 7)) - 1]}${k === M.trend.length - 1 ? '*' : ''}</span>`).join('')}</div>
+      <div class="legend">
+        <span><i class="l-avg"></i>priemer ukončených období ${trendFirst}–${trendLastFull}</span>
+        <span><i class="l-cur"></i>* ${months[Number(M.trend.at(-1).start.slice(5, 7)) - 1]} ešte prebieha, končí ${dm(M.period.end)}</span>
+      </div>
+    </section>
+    <section class="recent">
+      <h2>Posledné výdavky <a href="#">Všetky</a></h2>
+      <ul class="rows">${M.recent.map((e, k) => `<li class="row exp${k >= 3 ? ' desk' : ''}"><span class="d">${dm(e.date)}</span><span><span class="t" title="${e.description}">${e.description}</span><span class="xs muted">${e.category}</span></span><span class="num sm w5">${eur(e.amountCents)}</span></li>`).join('')}</ul>
+    </section>
   </main>
   <nav class="nav" aria-label="Hlavná navigácia">${nav()}</nav>
 </div>`
+
 const sheet = `
 <div class="sheet-wrap">
-  <div class="sheet" role="dialog" aria-labelledby="t">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="t">
     <header><h1 id="t">Pridať výdavok</h1><button class="btn btn-ghost" aria-label="Zavrieť" style="padding:0 12px;border:0">${i('x')}</button></header>
     <div class="field amount"><label for="a">Suma</label><input id="a" inputmode="decimal" value="12,40"><span>€</span></div>
-    <div class="field"><label for="p">Popis</label><input id="p" value="Kaviareň Foxford, Panská"><span class="suggest">Navrhnutá kategória: <span class="w5" style="color:var(--text)">Jedlo a potraviny</span> (istota 91 %)</span></div>
+    <div class="field"><label for="p">Popis</label><input id="p" value="Kaviareň Foxford, Panská" aria-describedby="ps"><span class="suggest" id="ps">Navrhnutá kategória: <span class="w5" style="color:var(--text)">Jedlo a potraviny</span> (istota 91 %)</span></div>
     <fieldset><legend>Kategória</legend><div class="opts">
       ${['Jedlo a potraviny', 'Doprava', 'Domácnosť', 'Zdravie', 'Zábava', 'Oblečenie', 'Iné'].map((c, k) => `<label class="opt ${k === 0 ? 'sel' : ''}"><input type="radio" name="c" ${k === 0 ? 'checked' : ''}>${c}</label>`).join('')}
     </div></fieldset>
-    <div class="field err"><label for="d">Dátum</label><input id="d" value="32. 12. 2026" aria-invalid="true" aria-describedby="de"><span class="msg" id="de">${i('over', 'i s')}Taký dátum neexistuje. Zadaj ho v tvare 27. 12. 2026.</span></div>
+    <div class="field err"><label for="d">Dátum</label><input id="d" value="32. 12. 2026" aria-invalid="true" aria-describedby="de"><span class="msg" id="de">${i('exceeded', 'i s')}<span>Taký dátum neexistuje. Zadaj ho v tvare 27. 12. 2026.</span></span></div>
     <div class="actions"><button class="btn btn-ghost">Zrušiť</button><button class="btn btn-primary">Pridať výdavok</button></div>
   </div>
 </div>`
+
 const p = new URLSearchParams(location.search)
 if (p.get('theme') === 'dark') document.documentElement.classList.add('dark')
 document.getElementById('root').innerHTML = p.get('screen') === 'add' ? sheet : dashboard
+if (p.get('open') === '1') document.getElementById('cats')?.classList.add('open')
 </script>
 </body>
 </html>

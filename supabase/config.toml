@@ -1,4 +1,4 @@
-project_id = "budgetapp"
+﻿project_id = "budgetapp"
 
 [api]
 enabled = true
@@ -28,11 +28,11 @@ port = 54324
 
 [auth]
 enabled = true
-site_url = "https://OWNER.github.io/budgetapp/"
+site_url = "https://kikaaa151.github.io/BudgetApp/"
 additional_redirect_urls = [
-  "https://OWNER.github.io/budgetapp/",
-  "http://localhost:5173/budgetapp/",
-  "http://127.0.0.1:5173/budgetapp/",
+  "https://kikaaa151.github.io/BudgetApp/",
+  "http://localhost:5173/BudgetApp/",
+  "http://127.0.0.1:5173/BudgetApp/",
 ]
 jwt_expiry = 3600
 enable_refresh_token_rotation = true
