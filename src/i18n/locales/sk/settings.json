@@ -19,17 +19,6 @@
   "language": {
     "saveError": "Jazyk sa zmenil, ale nepodarilo sa ho uložiť do profilu. Skús to znova."
   },
-  "classifier": {
-    "title": "Klasifikátor kategórií",
-    "explanation": "Pri pridávaní výdavku appka podľa popisu navrhne kategóriu. Učí sa priamo v tomto zariadení z ukážkových popisov a z tvojich opráv.",
-    "accuracyLabel": "Presnosť na testovacích popisoch",
-    "accuracy": "{{pct}} ({{correct}} zo {{total}})",
-    "accuracyHint": "Testovacie popisy sa pri učení nepoužívajú, preto ukazujú reálnu presnosť.",
-    "corrections": "Tvoje opravy",
-    "perCategory": "Presnosť podľa kategórie",
-    "perCategoryValue": "{{correct}} zo {{total}}",
-    "noData": "Klasifikátor zatiaľ nemá s čím pracovať, chýbajú predvolené kategórie."
-  },
   "data": {
     "title": "Dáta",
     "explanation": "Stiahni si zálohu všetkých dát alebo výdavky ako tabuľku pre Excel.",
@@ -37,6 +26,36 @@
     "exportCsv": "Exportovať výdavky (CSV)",
     "exportError": "Súbor sa nepodarilo vytvoriť. Skús to znova.",
     "exported": "Súbor {{name}} je stiahnutý."
+  },
+  "restore": {
+    "title": "Obnoviť zo zálohy",
+    "explanation": "Nahraj zálohu vo formáte JSON z tejto appky. Pred prepísaním uvidíš, čo obsahuje.",
+    "choose": "Vybrať súbor zálohy",
+    "confirmTitle": "Nahradiť dáta zálohou?",
+    "exportedAt": "Záloha z {{date}} obsahuje:",
+    "counts": {
+      "expenses": "Výdavky",
+      "categories": "Kategórie",
+      "income_sources": "Príjmy",
+      "fixed_expenses": "Fixné výdavky",
+      "goals": "Ciele a rezerva",
+      "recurring_payments": "Opakované platby",
+      "classifier_corrections": "Opravy kategórií"
+    },
+    "warning": "Všetky súčasné dáta v tomto zariadení sa nahradia. Ak ich chceš mať, najprv si stiahni zálohu.",
+    "confirm": "Nahradiť dáta",
+    "done_one": "Záloha je obnovená, obsahuje {{count}} výdavok.",
+    "done_few": "Záloha je obnovená, obsahuje {{count}} výdavky.",
+    "done_many": "Záloha je obnovená, obsahuje {{count}} výdavku.",
+    "done_other": "Záloha je obnovená, obsahuje {{count}} výdavkov.",
+    "failed": "Obnova sa nepodarila. Pôvodné dáta ostali nezmenené.",
+    "errors": {
+      "json": "Súbor nie je platný JSON. Vyber zálohu stiahnutú v Nastaveniach.",
+      "version": "Túto verziu zálohy appka nepozná. Použi zálohu z tejto appky.",
+      "schema": "Záloha má chybné alebo chýbajúce údaje ({{detail}}). Nič sa nezmenilo.",
+      "references": "Záloha odkazuje na neexistujúcu kategóriu alebo platbu ({{detail}}). Nič sa nezmenilo.",
+      "duplicates": "Záloha obsahuje duplicitné záznamy ({{detail}}). Nič sa nezmenilo."
+    }
   },
   "account": {
     "title": "Účet a dáta v zariadení",

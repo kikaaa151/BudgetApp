@@ -19,17 +19,6 @@
   "language": {
     "saveError": "Die Sprache wurde geändert, konnte aber nicht im Profil gespeichert werden. Versuch es erneut."
   },
-  "classifier": {
-    "title": "Kategorie-Erkennung",
-    "explanation": "Wenn du eine Ausgabe hinzufügst, schlägt die App anhand der Beschreibung eine Kategorie vor. Sie lernt direkt auf diesem Gerät aus Beispielbeschreibungen und deinen Korrekturen.",
-    "accuracyLabel": "Genauigkeit bei Testbeschreibungen",
-    "accuracy": "{{pct}} ({{correct}} von {{total}})",
-    "accuracyHint": "Testbeschreibungen werden beim Lernen nicht verwendet und zeigen daher die echte Genauigkeit.",
-    "corrections": "Deine Korrekturen",
-    "perCategory": "Genauigkeit nach Kategorie",
-    "perCategoryValue": "{{correct}} von {{total}}",
-    "noData": "Die Erkennung hat noch keine Grundlage, die Standardkategorien fehlen."
-  },
   "data": {
     "title": "Daten",
     "explanation": "Lade eine Sicherung aller Daten herunter oder deine Ausgaben als Tabelle für Excel.",
@@ -37,6 +26,34 @@
     "exportCsv": "Ausgaben exportieren (CSV)",
     "exportError": "Die Datei konnte nicht erstellt werden. Versuch es erneut.",
     "exported": "Die Datei {{name}} wurde heruntergeladen."
+  },
+  "restore": {
+    "title": "Aus Sicherung wiederherstellen",
+    "explanation": "Lade eine JSON-Sicherung aus dieser App hoch. Vor dem Ersetzen siehst du, was sie enthält.",
+    "choose": "Sicherungsdatei wählen",
+    "confirmTitle": "Daten durch die Sicherung ersetzen?",
+    "exportedAt": "Sicherung vom {{date}} enthält:",
+    "counts": {
+      "expenses": "Ausgaben",
+      "categories": "Kategorien",
+      "income_sources": "Einkommen",
+      "fixed_expenses": "Fixkosten",
+      "goals": "Ziele und Rücklage",
+      "recurring_payments": "Daueraufträge",
+      "classifier_corrections": "Kategorie-Korrekturen"
+    },
+    "warning": "Alle aktuellen Daten auf diesem Gerät werden ersetzt. Wenn du sie behalten willst, lade zuerst eine Sicherung herunter.",
+    "confirm": "Daten ersetzen",
+    "done_one": "Sicherung wiederhergestellt, sie enthält {{count}} Ausgabe.",
+    "done_other": "Sicherung wiederhergestellt, sie enthält {{count}} Ausgaben.",
+    "failed": "Die Wiederherstellung ist fehlgeschlagen. Deine ursprünglichen Daten sind unverändert.",
+    "errors": {
+      "json": "Die Datei ist kein gültiges JSON. Wähle eine Sicherung, die du in den Einstellungen heruntergeladen hast.",
+      "version": "Diese Sicherungsversion kennt die App nicht. Verwende eine Sicherung aus dieser App.",
+      "schema": "Die Sicherung enthält fehlerhafte oder fehlende Daten ({{detail}}). Es wurde nichts geändert.",
+      "references": "Die Sicherung verweist auf eine Kategorie oder Zahlung, die nicht existiert ({{detail}}). Es wurde nichts geändert.",
+      "duplicates": "Die Sicherung enthält doppelte Einträge ({{detail}}). Es wurde nichts geändert."
+    }
   },
   "account": {
     "title": "Konto und Daten auf dem Gerät",

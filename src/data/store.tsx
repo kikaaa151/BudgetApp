@@ -19,6 +19,7 @@ interface DataContextValue {
   start(kind: SpaceKind): Promise<void>
   leave(options: { wipe: boolean }): Promise<void>
   reload(): Promise<void>
+  restore(data: AppData): Promise<void>
   saveProfile(patch: Partial<Profile>): Promise<void>
   save<K extends TableName>(table: K, rows: RowInput<K> | readonly RowInput<K>[]): Promise<void>
   remove<K extends TableName>(table: K, ids: string | readonly string[]): Promise<void>
@@ -62,8 +63,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
   }, [data])
 
   const load = useCallback(
-    async (repo: Repository) => {
-      setStatus('loading')
+    async (repo: Repository, { silent = false }: { silent?: boolean } = {}) => {
+      if (!silent) setStatus('loading')
       setError(null)
       try {
         let loaded = await repo.load()
@@ -118,6 +119,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
       },
       async reload() {
         if (repoRef.current) await load(repoRef.current)
+      },
+      async restore(next) {
+        const repo = requireRepo()
+        await repo.replaceAll(next)
+        await load(repo, { silent: true })
       },
       async saveProfile(patch) {
         const repo = requireRepo()

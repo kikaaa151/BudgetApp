@@ -19,17 +19,6 @@
   "language": {
     "saveError": "The language changed, but it couldn't be saved to your profile. Try again."
   },
-  "classifier": {
-    "title": "Category classifier",
-    "explanation": "When you add an expense, the app suggests a category based on the description. It learns right on this device from sample descriptions and your corrections.",
-    "accuracyLabel": "Accuracy on test descriptions",
-    "accuracy": "{{pct}} ({{correct}} of {{total}})",
-    "accuracyHint": "Test descriptions aren't used for learning, so they show the real accuracy.",
-    "corrections": "Your corrections",
-    "perCategory": "Accuracy by category",
-    "perCategoryValue": "{{correct}} of {{total}}",
-    "noData": "The classifier has nothing to work with yet, the default categories are missing."
-  },
   "data": {
     "title": "Data",
     "explanation": "Download a backup of all your data, or your expenses as a spreadsheet for Excel.",
@@ -37,6 +26,34 @@
     "exportCsv": "Export expenses (CSV)",
     "exportError": "The file couldn't be created. Try again.",
     "exported": "{{name}} has been downloaded."
+  },
+  "restore": {
+    "title": "Restore from backup",
+    "explanation": "Upload a JSON backup from this app. You'll see what it contains before anything is replaced.",
+    "choose": "Choose backup file",
+    "confirmTitle": "Replace your data with the backup?",
+    "exportedAt": "Backup from {{date}} contains:",
+    "counts": {
+      "expenses": "Expenses",
+      "categories": "Categories",
+      "income_sources": "Income",
+      "fixed_expenses": "Fixed costs",
+      "goals": "Goals and reserve",
+      "recurring_payments": "Recurring payments",
+      "classifier_corrections": "Category corrections"
+    },
+    "warning": "All current data on this device will be replaced. If you want to keep it, download a backup first.",
+    "confirm": "Replace data",
+    "done_one": "Backup restored, it contains {{count}} expense.",
+    "done_other": "Backup restored, it contains {{count}} expenses.",
+    "failed": "The restore didn't work. Your original data is unchanged.",
+    "errors": {
+      "json": "The file isn't valid JSON. Choose a backup downloaded in Settings.",
+      "version": "The app doesn't know this backup version. Use a backup from this app.",
+      "schema": "The backup has invalid or missing data ({{detail}}). Nothing was changed.",
+      "references": "The backup refers to a category or payment that does not exist ({{detail}}). Nothing was changed.",
+      "duplicates": "The backup contains duplicate records ({{detail}}). Nothing was changed."
+    }
   },
   "account": {
     "title": "Account and data on this device",

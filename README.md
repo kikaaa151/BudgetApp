@@ -40,6 +40,25 @@ na míňanie  = príjem − fixné − sporenie
 
 Testy pokrývajú nulový príjem, fixné > príjem, 0 % a 80 %, zaokrúhľovanie, február, prelom roka a zhodu `príjem = fixné + sporenie + Σ limitov` na 500 náhodných rozpočtoch.
 
+## Klasifikátor kategórií
+
+Multinomický naive Bayes v TypeScripte ([src/ai/classifier](src/ai/classifier)): slová bez diakritiky + 5-znakové predpony (jednoduchý stemming slovenčiny), vyhladzovanie α = 0,3. Trénuje sa v prehliadači na 562 slovenských popisoch a na tvojich opravách (váha 3; presná zhoda s opravou má istotu 100 %). Pri istote pod 60 % sa appka opýta.
+
+Presnosť na odloženej testovacej sade (každý 4. popis v kategórii, do tréningu sa nedostane), `npm run eval:classifier`:
+
+| kategória | správne | presnosť |
+|---|---|---|
+| Jedlo a potraviny | 18 / 19 | 94,7 % |
+| Doprava | 16 / 19 | 84,2 % |
+| Domácnosť | 18 / 19 | 94,7 % |
+| Zdravie | 16 / 18 | 88,9 % |
+| Zábava | 16 / 26 | 61,5 % |
+| Oblečenie | 17 / 19 | 89,5 % |
+| Iné | 14 / 19 | 73,7 % |
+| **spolu** | **115 / 139** | **82,7 %** |
+
+Na testovacej sade sa appka opýta v 24,5 % prípadov, 6 zo 139 popisov zaradí s vysokou istotou nesprávne. Zábava je najslabšia: po doplnení 32 popisov sa na pôvodných 19 testovacích zlepšila z 11 na 12, z nových 7 testovacích trafí 4. Časť chýb sú hraničné prípady (bar vs. jedlo, aquapark vs. šport). Pri prvom ladení sa niekoľko krátkych popisov pridalo po pohľade na chyby, preto je číslo mierne optimistické.
+
 ## Stack
 
 | | verzia |
@@ -71,11 +90,12 @@ npm run dev          # http://localhost:5173/BudgetApp/
 | `npm run build` | produkčný build do `dist/` |
 | `npm run audit:ui` | screenshoty 375/1440 px, svetlý/tmavý, kontrola kontrastu ≥ 4,5:1, písma ≥ 12 px, dotykových plôch ≥ 44 px, labelov a pretečenia (potrebuje bežiaci `npm run dev`) |
 | `npm run icons` | vygeneruje PWA ikony z `public/favicon.svg` |
+| `npm run eval:classifier` | presnosť klasifikátora na odloženej testovacej sade |
 
 ## Dáta a režimy
 
 - **Ukážka** – vymyslené dáta, po ukončení ukážky sa zmažú.
-- **Lokálne** – dáta iba v IndexedDB tohto prehliadača, export JSON/CSV a úplné zmazanie v Nastaveniach.
+- **Lokálne** – dáta iba v IndexedDB tohto prehliadača. V Nastaveniach je export JSON/CSV, obnova zo zálohy JSON (validácia cez zod vrátane `schemaVersion`, náhľad počtu záznamov, potvrdenie; zápis v jednej IndexedDB transakcii, pri chybe ostanú pôvodné dáta) a úplné zmazanie.
 - **Účet (Supabase)** – pripravené v [supabase/](supabase), napojenie prihlásenia je ďalšia fáza.
 
 Prístup k dátam ide cez rozhranie `Repository` ([src/data/repository.ts](src/data/repository.ts)), takže Supabase sa pridá ako ďalšia implementácia bez zmeny obrazoviek.

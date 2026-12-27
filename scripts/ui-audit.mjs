@@ -39,6 +39,7 @@ export const audit = () => {
   }
   for (const el of document.querySelectorAll('button, a[href], input:not([type=radio]):not([type=checkbox]), select, [role=button]')) {
     if (!visible(el)) continue
+    if (el.closest('label') && el.closest('label').getBoundingClientRect().height >= 44) continue
     const r = el.getBoundingClientRect()
     if (r.height < 44 && r.width < 44) issues.push(`target ${Math.round(r.width)}x${Math.round(r.height)}: ${el.textContent.trim().slice(0, 30) || el.getAttribute('aria-label')}`)
     else if (r.height < 44) issues.push(`target h${Math.round(r.height)}: ${el.textContent.trim().slice(0, 30) || el.getAttribute('aria-label')}`)

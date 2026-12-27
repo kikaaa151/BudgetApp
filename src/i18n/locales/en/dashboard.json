@@ -1,7 +1,7 @@
 {
   "todayTitle": "You can spend today",
-  "meta_one": "per day for {{count}} more day until payday {{date}} · {{left}} left",
-  "meta_other": "per day for {{count}} more days until payday {{date}} · {{left}} left",
+  "meta_one": "{{count}} day left until payday on {{date}}",
+  "meta_other": "{{count}} days left until payday on {{date}}",
   "uncovered": "Spending is {{amount}} over the whole budget. The difference will come out of your savings.",
   "status": {
     "deficit": "Your income doesn't cover fixed costs, {{amount}} is missing. Adjust your income or fixed costs.",
@@ -15,7 +15,7 @@
     "amount": "{{spent}} of {{limit}}",
     "of": "of {{limit}}",
     "progress": "{{name}}: {{pct}} of limit spent",
-    "coveredOverspend": "Overspent and balanced out. Original limit {{original}} raised by {{amount}} from {{from}}.",
+    "covered": "Topped up by {{amount}} from {{from}}.",
     "exceeded": "Overspent by {{amount}}, other categories can't cover it anymore.",
     "exhausted": "Used up, nothing left.",
     "warning": "Careful, {{pct}} spent.",

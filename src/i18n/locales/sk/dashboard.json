@@ -1,9 +1,9 @@
 {
   "todayTitle": "Dnes môžeš minúť",
-  "meta_one": "denne ešte {{count}} deň do výplaty {{date}} · zostáva {{left}}",
-  "meta_few": "denne ešte {{count}} dni do výplaty {{date}} · zostáva {{left}}",
-  "meta_many": "denne ešte {{count}} dňa do výplaty {{date}} · zostáva {{left}}",
-  "meta_other": "denne ešte {{count}} dní do výplaty {{date}} · zostáva {{left}}",
+  "meta_one": "ešte {{count}} deň do výplaty {{date}}",
+  "meta_few": "ešte {{count}} dni do výplaty {{date}}",
+  "meta_many": "ešte {{count}} dňa do výplaty {{date}}",
+  "meta_other": "ešte {{count}} dní do výplaty {{date}}",
   "uncovered": "Výdavky prekročili celý rozpočet o {{amount}}. Rozdiel pôjde na úkor sporenia.",
   "status": {
     "deficit": "Príjem nepokryje fixné výdavky, chýba {{amount}}. Uprav príjem alebo fixné výdavky.",
@@ -17,7 +17,7 @@
     "amount": "{{spent}} z {{limit}}",
     "of": "z {{limit}}",
     "progress": "{{name}}: minuté {{pct}} limitu",
-    "coveredOverspend": "Prečerpané a dorovnané. Pôvodný limit {{original}} navýšený o {{amount}} z kategórií {{from}}.",
+    "covered": "Dorovnané o {{amount}} z kategórií {{from}}.",
     "exceeded": "Prečerpané o {{amount}}, z iných kategórií sa to už nedá pokryť.",
     "exhausted": "Vyčerpané, nič nezostáva.",
     "warning": "Pozor, minuté {{pct}}.",

@@ -28,12 +28,8 @@ function CategoryNote({ c, f, names }: { c: CategoryPace & { from: string[]; to:
   if (c.alert === 'exceeded') return <StatusNote tone="danger" className="mt-1">{t('categories.exceeded', { amount: f.money(c.overspentCents) })}</StatusNote>
   if (c.originalOverspentCents > 0)
     return (
-      <StatusNote tone="danger" className="mt-1">
-        {t('categories.coveredOverspend', {
-          original: f.money(c.limitCents),
-          amount: f.money(c.adjustedLimitCents - c.limitCents),
-          from: names.format(c.from),
-        })}
+      <StatusNote tone="move" className="mt-1">
+        {t('categories.covered', { amount: f.money(c.adjustedLimitCents - c.limitCents), from: names.format(c.from) })}
       </StatusNote>
     )
   if (c.alert === 'exhausted')
@@ -77,7 +73,7 @@ export default function DashboardPage() {
           <h1 className="text-sm font-medium text-muted">{t('todayTitle')}</h1>
           <p className="my-1 text-xl font-semibold num">{f.money(d.pace.dailyCents)}</p>
           <p className="text-sm text-muted">
-            {t('meta', { count: d.pace.daysLeft, date: f.dayMonth(nextPayday), left: f.money(d.pace.totalRemainingCents) })}
+            {t('meta', { count: d.pace.daysLeft, date: f.dayMonth(nextPayday) })}
           </p>
           {d.pace.uncoveredOverspendCents > 0 ? (
             <StatusNote tone="danger" className="mt-2">
@@ -119,7 +115,8 @@ export default function DashboardPage() {
           <ul className="divide-y divide-line" id="dashboard-categories">
             {categories.map((c) => {
               const name = categoryName(c.categoryId)
-              const tone = c.alert === 'exceeded' || c.originalOverspentCents > 0 ? 'danger' : c.alert === 'none' ? undefined : 'warning'
+              const tone =
+                c.alert === 'exceeded' ? 'danger' : c.originalOverspentCents > 0 || c.alert === 'none' ? undefined : 'warning'
               return (
                 <li key={c.categoryId} className={`py-3 ${!showAll && !visible.has(c.categoryId) ? 'hidden lg:block' : ''}`}>
                   <div className="flex items-baseline justify-between gap-3">

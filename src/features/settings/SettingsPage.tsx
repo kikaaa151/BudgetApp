@@ -1,15 +1,14 @@
-import { ChevronRight, Download } from 'lucide-react'
-import { useMemo, useState, type FormEvent } from 'react'
+import { ChevronRight, Download, Upload } from 'lucide-react'
+import { Fragment, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { buildClassifier } from '../../ai/classifier'
-import type { DefaultCategoryKey } from '../../core/types'
+import { parseBackup, type ParsedBackup } from '../../data/backup'
 import { toCsv, toJson } from '../../data/export'
 import { useData } from '../../data/store'
-import { categoryLabel, useCategoryName } from '../../lib/categories'
+import { useCategoryName } from '../../lib/categories'
 import { useFormat } from '../../lib/format'
 import { setTheme, storedTheme, type Theme } from '../../lib/theme'
-import { Button } from '../../ui/Button'
+import { Button, buttonClass } from '../../ui/Button'
 import { Dialog } from '../../ui/Dialog'
 import { TextField } from '../../ui/Field'
 import { LanguageSelect } from '../../ui/LanguageSelect'
@@ -43,68 +42,16 @@ function LinkRow({ to, title, hint }: { to: string; title: string; hint: string 
   )
 }
 
-function ClassifierSection() {
-  const { t } = useTranslation('settings')
-  const { t: tc } = useTranslation()
-  const { data } = useData()
-  const f = useFormat()
-
-  const evaluation = useMemo(() => {
-    const categoryIdByKey: Partial<Record<DefaultCategoryKey, string>> = {}
-    for (const c of data.categories) if (c.key) categoryIdByKey[c.key] = c.id
-    return buildClassifier({ categoryIdByKey, corrections: data.classifier_corrections }).evaluation
-  }, [data.categories, data.classifier_corrections])
-
-  const perCategory = data.categories.flatMap((c) => {
-    const stats = evaluation.perLabel[c.id]
-    return stats ? [{ id: c.id, name: categoryLabel(c, tc), ...stats }] : []
-  })
-
-  return (
-    <Section title={t('classifier.title')}>
-      <p className="text-sm text-muted">{t('classifier.explanation')}</p>
-      {evaluation.total === 0 ? (
-        <StatusNote tone="info" className="mt-3">
-          {t('classifier.noData')}
-        </StatusNote>
-      ) : (
-        <>
-          <dl className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-b border-line pb-3">
-            <dt>{t('classifier.accuracyLabel')}</dt>
-            <dd className="text-right font-medium num">
-              {t('classifier.accuracy', {
-                pct: f.pct(Math.round(evaluation.accuracy * 100)),
-                correct: evaluation.correct,
-                total: evaluation.total,
-              })}
-            </dd>
-            <dt>{t('classifier.corrections')}</dt>
-            <dd className="text-right font-medium num">{data.classifier_corrections.length}</dd>
-          </dl>
-          <p className="mt-1 text-sm text-muted">{t('classifier.accuracyHint')}</p>
-          <h3 className="mt-4 text-sm font-semibold">{t('classifier.perCategory')}</h3>
-          <ul className="mt-1 divide-y divide-line text-sm">
-            {perCategory.map((c) => (
-              <li key={c.id} className="flex items-baseline justify-between gap-3 py-2">
-                <span>{c.name}</span>
-                <span className="text-right num">
-                  <span className="font-medium">{f.pct(Math.round((c.correct / c.total) * 100))}</span>{' '}
-                  <span className="text-muted">({t('classifier.perCategoryValue', { correct: c.correct, total: c.total })})</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </Section>
-  )
-}
-
 function DataSection() {
   const { t } = useTranslation('settings')
-  const { data, today } = useData()
+  const { t: tc } = useTranslation()
+  const { data, today, restore } = useData()
+  const f = useFormat()
   const categoryName = useCategoryName()
   const [result, setResult] = useState<{ ok: boolean; name?: string } | null>(null)
+  const [backup, setBackup] = useState<ParsedBackup | null>(null)
+  const [importState, setImportState] = useState<{ tone: 'ok' | 'danger'; text: string } | null>(null)
+  const [restoring, setRestoring] = useState(false)
 
   const run = (kind: 'json' | 'csv') => {
     const name = `rozpocet-${today}.${kind}`
@@ -116,6 +63,31 @@ function DataSection() {
       setResult({ ok: false })
     }
   }
+
+  const pick = async (file: File | undefined) => {
+    setImportState(null)
+    if (!file) return
+    const parsed = parseBackup(await file.text())
+    if (parsed.ok) setBackup(parsed.backup)
+    else setImportState({ tone: 'danger', text: t(`restore.errors.${parsed.error}`, { detail: parsed.detail ?? '' }) })
+  }
+
+  const confirm = async () => {
+    if (!backup) return
+    setRestoring(true)
+    try {
+      await restore(backup.data)
+      setImportState({ tone: 'ok', text: t('restore.done', { count: backup.counts.expenses }) })
+      setBackup(null)
+    } catch {
+      setImportState({ tone: 'danger', text: t('restore.failed') })
+      setBackup(null)
+    } finally {
+      setRestoring(false)
+    }
+  }
+
+  const COUNTS = ['expenses', 'categories', 'income_sources', 'fixed_expenses', 'goals', 'recurring_payments', 'classifier_corrections'] as const
 
   return (
     <Section title={t('data.title')}>
@@ -135,6 +107,56 @@ function DataSection() {
           </StatusNote>
         ) : null}
       </div>
+
+      <h3 className="mt-6 text-sm font-semibold">{t('restore.title')}</h3>
+      <p className="mt-1 text-sm text-muted">{t('restore.explanation')}</p>
+      <label className={`${buttonClass('secondary')} mt-3 cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-accent`}>
+        <Upload className="size-5" aria-hidden />
+        {t('restore.choose')}
+        <input
+          type="file"
+          accept="application/json,.json"
+          className="sr-only"
+          onChange={(e) => {
+            void pick(e.target.files?.[0])
+            e.target.value = ''
+          }}
+        />
+      </label>
+      <div aria-live="polite">
+        {importState ? (
+          <StatusNote tone={importState.tone} className="mt-2">
+            {importState.text}
+          </StatusNote>
+        ) : null}
+      </div>
+
+      <Dialog open={backup !== null} title={t('restore.confirmTitle')} onClose={() => !restoring && setBackup(null)}>
+        {backup ? (
+          <>
+            <p className="text-sm">{t('restore.exportedAt', { date: f.date(backup.exportedAt.slice(0, 10)) })}</p>
+            <dl className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-y border-line py-3 text-sm">
+              {COUNTS.map((table) => (
+                <Fragment key={table}>
+                  <dt>{t(`restore.counts.${table}`)}</dt>
+                  <dd className="text-right font-medium num">{backup.counts[table]}</dd>
+                </Fragment>
+              ))}
+            </dl>
+            <StatusNote tone="warning" className="mt-3">
+              {t('restore.warning')}
+            </StatusNote>
+            <div className="mt-6 grid grid-cols-[auto_1fr] gap-2">
+              <Button onClick={() => setBackup(null)} disabled={restoring}>
+                {tc('actions.cancel')}
+              </Button>
+              <Button variant="danger" loading={restoring} onClick={() => void confirm()}>
+                {t('restore.confirm')}
+              </Button>
+            </div>
+          </>
+        ) : null}
+      </Dialog>
     </Section>
   )
 }
@@ -294,7 +316,6 @@ export default function SettingsPage() {
         </div>
       </Section>
 
-      <ClassifierSection />
       <DataSection />
       <AccountSection />
 

@@ -66,9 +66,28 @@ export class IndexedDbRepository implements Repository {
   }
 
   async replaceAll(data: AppData): Promise<void> {
-    await this.clear()
-    if (data.profile) await this.saveProfile(data.profile)
-    for (const table of TABLES) await this.upsert(table, data[table] as Tables[typeof table][])
+    const database = await db()
+    const tx = database.transaction(['records', 'profiles'], 'readwrite')
+    const records = tx.objectStore('records')
+    const profiles = tx.objectStore('profiles')
+    try {
+      const keys = (await Promise.all(TABLES.map((table) => records.index('byTable').getAllKeys([this.space, table])))).flat()
+      for (const key of keys) await records.delete(key)
+      await profiles.delete(this.space)
+      if (data.profile) await profiles.put({ space: this.space, profile: data.profile })
+      for (const table of TABLES) {
+        for (const row of data[table] as Tables[typeof table][]) await records.put({ space: this.space, table, id: row.id, row })
+      }
+      await tx.done
+    } catch (error) {
+      try {
+        tx.abort()
+      } catch {
+        // already aborted by the failing request
+      }
+      await tx.done.catch(() => undefined)
+      throw error
+    }
   }
 
   async clear(): Promise<void> {

@@ -1,7 +1,7 @@
 {
   "todayTitle": "Heute kannst du ausgeben",
-  "meta_one": "pro Tag, noch {{count}} Tag bis zum Zahltag {{date}} · übrig {{left}}",
-  "meta_other": "pro Tag, noch {{count}} Tage bis zum Zahltag {{date}} · übrig {{left}}",
+  "meta_one": "noch {{count}} Tag bis zum Zahltag am {{date}}",
+  "meta_other": "noch {{count}} Tage bis zum Zahltag am {{date}}",
   "uncovered": "Die Ausgaben liegen {{amount}} über dem gesamten Budget. Der Rest geht vom Sparen ab.",
   "status": {
     "deficit": "Dein Einkommen deckt die Fixkosten nicht, es fehlen {{amount}}. Passe Einkommen oder Fixkosten an.",
@@ -15,7 +15,7 @@
     "amount": "{{spent}} von {{limit}}",
     "of": "von {{limit}}",
     "progress": "{{name}}: {{pct}} des Limits ausgegeben",
-    "coveredOverspend": "Überzogen und ausgeglichen. Ursprüngliches Limit {{original}}, um {{amount}} aus {{from}} erhöht.",
+    "covered": "Um {{amount}} aus {{from}} aufgestockt.",
     "exceeded": "Um {{amount}} überzogen, andere Kategorien können das nicht mehr ausgleichen.",
     "exhausted": "Aufgebraucht, nichts mehr übrig.",
     "warning": "Achtung, {{pct}} ausgegeben.",

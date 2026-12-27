@@ -12,7 +12,8 @@
     "typecheck": "tsc -b",
     "test:e2e": "playwright test",
     "audit:ui": "node scripts/ui-audit.mjs dashboard,expenses,expenses/recurring,expenses/import,assistant,settings,settings/budget,privacy",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "eval:classifier": "tsx scripts/eval-classifier.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^6.0.1",
@@ -40,6 +41,7 @@
     "oxlint": "^1.98.0",
     "supabase": "^3.8.0",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "~7.1.2",
     "vite": "^8.4.5",
     "vite-plugin-pwa": "^2.0.0",
