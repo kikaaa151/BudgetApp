@@ -13,6 +13,7 @@ interface Row {
 export interface Profile {
   payday: number
   savingsPct: number
+  windfallSavingsPct: number
   onboardingDone: boolean
   language: Language
   createdAt: string
@@ -23,12 +24,20 @@ export type IncomeRow = IncomeSource & Row
 export type FixedRow = FixedExpense & Row
 export type CategoryRow = CategoryConfig & Row
 
+export interface IncomeReceiptRow extends Row {
+  sourceId: string
+  amountCents: Cents
+  receivedOn: IsoDate
+  note: string
+}
+
 export interface GoalRow extends Row {
   kind: 'goal' | 'reserve'
   name: string
   targetCents: Cents
   savedCents: Cents
   targetDate: IsoDate | null
+  reserveMonths: 1 | 3 | 6 | null
 }
 
 export interface ExpenseRow extends Row {
@@ -68,6 +77,7 @@ export interface ClosureRow extends Row {
 
 export interface Tables {
   income_sources: IncomeRow
+  income_receipts: IncomeReceiptRow
   fixed_expenses: FixedRow
   categories: CategoryRow
   goals: GoalRow
@@ -82,6 +92,7 @@ export type TableName = keyof Tables
 export const TABLES: readonly TableName[] = [
   'categories',
   'income_sources',
+  'income_receipts',
   'fixed_expenses',
   'goals',
   'recurring_payments',
@@ -96,6 +107,7 @@ export function emptyData(): AppData {
   return {
     profile: null,
     income_sources: [],
+    income_receipts: [],
     fixed_expenses: [],
     categories: [],
     goals: [],

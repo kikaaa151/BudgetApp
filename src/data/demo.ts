@@ -111,11 +111,28 @@ export function buildDemoData(today: IsoDate): AppData {
     })
 
   return {
-    profile: { payday: DEMO_PAYDAY, savingsPct: 20, onboardingDone: true, language: 'sk', createdAt: stamp, updatedAt: stamp },
+    profile: {
+      payday: DEMO_PAYDAY,
+      savingsPct: 20,
+      windfallSavingsPct: 70,
+      onboardingDone: true,
+      language: 'sk',
+      createdAt: stamp,
+      updatedAt: stamp,
+    },
     income_sources: [
       { ...row('demo-inc-salary'), name: 'Mzda – Datalan a.s.', amountCents: 198_000, frequency: 'monthly', kind: 'regular' },
       { ...row('demo-inc-tutoring'), name: 'Doučovanie matematiky', amountCents: 17_000, frequency: 'monthly', kind: 'irregular' },
     ],
+    income_receipts: [addDays(current.start, 5), addDays(current.start, 19)]
+      .filter((date) => date <= today)
+      .map((receivedOn, i) => ({
+        ...row(`demo-rcpt-${i}`),
+        sourceId: 'demo-inc-tutoring',
+        amountCents: [12_000, 12_500][i]!,
+        receivedOn,
+        note: ['Doučovanie – Peter, 4 hodiny', 'Doučovanie – Ema, príprava na maturitu'][i]!,
+      })),
     fixed_expenses: [
       { ...row('demo-fix-rent'), name: 'Nájom 2-izbový byt, Ružinov', amountCents: 65_000, frequency: 'monthly' },
       { ...row('demo-fix-energy'), name: 'Elektrina a plyn – ZSE', amountCents: 9_460, frequency: 'monthly' },
@@ -126,8 +143,24 @@ export function buildDemoData(today: IsoDate): AppData {
     ],
     categories,
     goals: [
-      { ...row('demo-goal-reserve'), kind: 'reserve', name: 'Finančná rezerva', targetCents: 600_000, savedCents: 214_000, targetDate: null },
-      { ...row('demo-goal-trip'), kind: 'goal', name: 'Dovolenka Chorvátsko', targetCents: 120_000, savedCents: 0, targetDate: '2027-07-01' },
+      {
+        ...row('demo-goal-reserve'),
+        kind: 'reserve',
+        name: 'Finančná rezerva',
+        targetCents: 0,
+        savedCents: 214_000,
+        targetDate: null,
+        reserveMonths: 6,
+      },
+      {
+        ...row('demo-goal-trip'),
+        kind: 'goal',
+        name: 'Dovolenka Chorvátsko',
+        targetCents: 120_000,
+        savedCents: 0,
+        targetDate: '2027-07-01',
+        reserveMonths: null,
+      },
     ],
     expenses,
     recurring_payments: [],

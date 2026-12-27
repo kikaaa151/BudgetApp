@@ -31,9 +31,21 @@ describe('backup export → import', () => {
     }
   })
 
+  it('migrates a version 1 backup and fills the new fields with defaults', () => {
+    const v1 = structuredClone(demo) as unknown as Record<string, unknown> & { profile: Record<string, unknown>; goals: Record<string, unknown>[] }
+    delete v1.profile.windfallSavingsPct
+    for (const g of v1.goals) delete g.reserveMonths
+    delete v1.income_receipts
+    const result = parseBackup(JSON.stringify({ schemaVersion: 1, exportedAt: '2026-12-01T10:00:00.000Z', data: v1 }))
+    if (!result.ok) throw new Error(result.error)
+    expect(result.backup.data.profile!.windfallSavingsPct).toBe(70)
+    expect(result.backup.data.goals.every((g) => g.reserveMonths === null)).toBe(true)
+    expect(result.backup.data.income_receipts).toEqual([])
+  })
+
   it.each([
     ['not JSON', '{ broken', 'json'],
-    ['unknown schema version', json(() => {}, 2), 'version'],
+    ['unknown schema version', json(() => {}, 3), 'version'],
     ['missing schema version', JSON.stringify({ data: demo }), 'version'],
     ['negative amount', json((d) => (d.expenses[0]!.amountCents = -5)), 'schema'],
     ['fractional cents', json((d) => (d.income_sources[0]!.amountCents = 10.5)), 'schema'],

@@ -45,6 +45,7 @@ function GoalForm({ item, close, onDirty, kind }: FormSlot<GoalRow> & { kind: Go
         targetCents: target.value,
         savedCents: saved.value,
         targetDate: date.value,
+        reserveMonths: item?.reserveMonths ?? null,
       })
       close()
     })

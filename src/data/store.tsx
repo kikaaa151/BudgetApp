@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { todayIso, type IsoDate } from '../core/period'
+import { DEFAULT_WINDFALL_SAVINGS_PCT } from '../core/windfall'
 import { nowStamp } from '../lib/id'
 import { materializeRecurring } from './materialize'
 import type { Repository, SpaceKind } from './repository'
@@ -30,6 +31,7 @@ const DataContext = createContext<DataContextValue | null>(null)
 const DEFAULT_PROFILE = (stamp: string): Profile => ({
   payday: 1,
   savingsPct: 20,
+  windfallSavingsPct: DEFAULT_WINDFALL_SAVINGS_PCT,
   onboardingDone: false,
   language: 'sk',
   createdAt: stamp,

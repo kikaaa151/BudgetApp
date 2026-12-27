@@ -74,6 +74,7 @@ describe('toJson', () => {
       profile: {
         payday: 15,
         savingsPct: 20,
+        windfallSavingsPct: 70,
         onboardingDone: true,
         language: 'sk',
         createdAt: '2026-01-01T00:00:00.000Z',
