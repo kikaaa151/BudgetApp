@@ -79,7 +79,7 @@ export async function rephrase(text: string, language: LlmLanguage): Promise<str
 const NUMBER_TOKEN_RE = /\d{1,3}(?:[ \u00a0\u202f.]\d{3})+(?:,\d+)?(?:\s*%)?|\d+(?:[.,]\d+)?(?:\s*%)?/g
 
 function numberTokens(text: string): string[] {
-  return (text.match(NUMBER_TOKEN_RE) ?? []).map((t) => t.replace(/[\s\u00a0\u202f]/g, '')).sort()
+  return (text.match(NUMBER_TOKEN_RE) ?? []).map((t) => t.replace(/[\s\u00a0\u202f]/g, ''))
 }
 
 export function numbersPreserved(original: string, candidate: string): boolean {

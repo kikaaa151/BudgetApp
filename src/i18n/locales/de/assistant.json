@@ -14,14 +14,15 @@
   "category": {
     "left": "In {{category}} bleiben dir {{left}}, das sind {{daily}} pro Tag.",
     "warning": "Du hast schon {{used}} des Limits verbraucht.",
-    "exceeded": "Das Limit in dieser Kategorie ist bereits überschritten."
+    "exceeded": "Das Limit in dieser Kategorie ist bereits überschritten.",
+    "exhausted": "Das Limit in dieser Kategorie ist aufgebraucht, es bleibt nichts mehr übrig."
   },
   "today": "Heute kannst du {{daily}} ausgeben. Tage bis zum Ende des Zeitraums: {{days}}.",
   "week": "Für die nächste Woche hast du {{weekly}} zur Verfügung.",
   "totalLeft": "Bis zum Ende des Zeitraums bleiben dir {{left}}. Ausgegeben hast du {{spent}} von {{limit}}.",
   "whatif": {
     "savings": {
-      "ok": "Bei {{pct}} Sparquote würdest du monatlich {{savings}} zurücklegen und {{spendable}} zum Ausgeben haben.",
+      "ok": "Bei {{pct}} Sparquote vom Einkommen würdest du monatlich {{savings}} zurücklegen und {{spendable}} zum Ausgeben haben.",
       "reduced": "{{pct}} Sparquote ist mit deinen Mindestausgaben nicht möglich. Realistisch sind höchstens {{max}}: monatlich {{savings}} gespart und {{spendable}} zum Ausgeben.",
       "belowMinimums": "Sparen ist gerade nicht möglich, das Geld nach den Fixkosten deckt nicht einmal die Mindestbeträge der Kategorien. Realistisch sind höchstens {{max}}.",
       "deficit": "Sparen ist gerade nicht möglich, dein Einkommen deckt nicht einmal die Fixkosten. Realistisch sind höchstens {{max}}.",

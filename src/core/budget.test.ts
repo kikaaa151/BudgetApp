@@ -28,12 +28,13 @@ function expectConsistent(r: ReturnType<typeof computeBudget>) {
 }
 
 describe('computeBudget', () => {
-  it('computes savings from income after fixed costs', () => {
+  it('computes savings as a percentage of income', () => {
     const r = computeBudget(input(200_000, 80_000, 20))
     expect(r.status).toBe('ok')
     expect(r.availableCents).toBe(120_000)
-    expect(r.savingsCents).toBe(24_000)
-    expect(r.spendableCents).toBe(96_000)
+    expect(r.savingsCents).toBe(40_000)
+    expect(r.spendableCents).toBe(80_000)
+    expect(r.fixedCents + r.savingsCents + r.spendableCents).toBe(r.incomeCents)
     expectConsistent(r)
   })
 
@@ -61,10 +62,20 @@ describe('computeBudget', () => {
   })
 
   it('supports 80 % savings and clamps higher requests', () => {
-    const r = computeBudget(input(150_000, 50_000, 80))
-    expect(r.savingsCents).toBe(80_000)
+    const r = computeBudget(input(150_000, 0, 80))
+    expect(r.savingsCents).toBe(120_000)
+    expect(r.spendableCents).toBe(30_000)
     expect(computeBudget(input(150_000, 50_000, 95)).requestedSavingsPct).toBe(80)
     expect(computeBudget(input(150_000, 50_000, -5)).savingsPct).toBe(0)
+    expectConsistent(r)
+  })
+
+  it('caps 80 % when fixed costs leave less than that, never going negative', () => {
+    const r = computeBudget(input(150_000, 50_000, 80))
+    expect(r.status).toBe('reduced_savings')
+    expect(r.maxSavingsPct).toBe(66)
+    expect(r.savingsCents).toBe(99_000)
+    expect(r.spendableCents).toBe(1_000)
     expectConsistent(r)
   })
 
@@ -94,13 +105,25 @@ describe('computeBudget', () => {
     const r = computeBudget(input(200_000, 100_000, 50, categories({ food: 60_000 })))
     expect(r.status).toBe('reduced_savings')
     expect(r.requestedSavingsPct).toBe(50)
-    expect(r.maxSavingsPct).toBe(40)
-    expect(r.savingsPct).toBe(40)
-    expect(r.shortfallCents).toBe(10_000)
-    expect(r.suggestions).toContainEqual({ kind: 'lower_savings', pct: 40 })
-    expect(r.suggestions).toContainEqual({ kind: 'reduce_minimums', cents: 10_000 })
-    expect(r.suggestions).toContainEqual({ kind: 'reduce_fixed', cents: 20_000 })
+    expect(r.maxSavingsPct).toBe(20)
+    expect(r.savingsPct).toBe(20)
+    expect(r.savingsCents).toBe(40_000)
+    expect(r.shortfallCents).toBe(60_000)
+    expect(r.suggestions).toContainEqual({ kind: 'lower_savings', pct: 20 })
+    expect(r.suggestions).toContainEqual({ kind: 'reduce_minimums', cents: 60_000 })
+    expect(r.suggestions).toContainEqual({ kind: 'reduce_fixed', cents: 60_000 })
+    expect(r.suggestions).toContainEqual({ kind: 'increase_income', cents: 120_000 })
     expectConsistent(r)
+  })
+
+  it('suggested income increase is the smallest one that makes the requested % feasible', () => {
+    const base = input(200_123, 100_007, 33, categories({ food: 70_001 }))
+    const r = computeBudget(base)
+    const extra = r.suggestions.find((s) => s.kind === 'increase_income')!
+    if (extra.kind !== 'increase_income') throw new Error()
+    const withIncome = (cents: number) => computeBudget({ ...base, incomes: [{ ...base.incomes[0]!, amountCents: 200_123 + cents }] })
+    expect(withIncome(extra.cents).savingsPct).toBe(33)
+    expect(withIncome(extra.cents - 1).savingsPct).toBeLessThan(33)
   })
 
   it('scales minimums down when even 0 % savings cannot cover them', () => {

@@ -41,12 +41,13 @@ describe('splitSavings', () => {
 describe('sortByUsage', () => {
   it('puts overspent first, then by share of the adjusted limit', () => {
     const sorted = sortByUsage([
-      { id: 'a', spentCents: 50, adjustedLimitCents: 100, overspentCents: 0 },
-      { id: 'b', spentCents: 95, adjustedLimitCents: 100, overspentCents: 0 },
-      { id: 'c', spentCents: 300, adjustedLimitCents: 200, overspentCents: 100 },
-      { id: 'd', spentCents: 0, adjustedLimitCents: 0, overspentCents: 0 },
+      { id: 'a', spentCents: 50, usedPct: 50, overspentCents: 0 },
+      { id: 'b', spentCents: 95, usedPct: 95, overspentCents: 0 },
+      { id: 'c', spentCents: 300, usedPct: 150, overspentCents: 100 },
+      { id: 'd', spentCents: 0, usedPct: 100, overspentCents: 0 },
+      { id: 'e', spentCents: 0, usedPct: 0, overspentCents: 0 },
     ])
-    expect(sorted.map((s) => s.id)).toEqual(['c', 'b', 'a', 'd'])
+    expect(sorted.map((s) => s.id)).toEqual(['c', 'd', 'b', 'a', 'e'])
   })
 })
 
@@ -96,13 +97,14 @@ describe('reconciliation to the cent', () => {
     const { budget, pace, savings } = d
     expect(budget.incomeCents).toBe(215_000)
     expect(budget.fixedCents).toBe(82_799)
-    expect(budget.savingsCents).toBe(26_440)
+    expect(budget.savingsCents).toBe(43_000)
     expect(budget.fixedCents + budget.savingsCents + sum(budget.allocations.map((a) => a.limitCents))).toBe(
       budget.incomeCents,
     )
     expect(sum(pace.categories.map((c) => c.adjustedLimitCents))).toBe(budget.spendableCents)
     expect(pace.totalRemainingCents).toBe(budget.spendableCents - pace.totalSpentCents)
     expect(sum(savings.allocations.map((a) => a.cents)) + savings.unassignedCents).toBe(budget.savingsCents)
-    expect(d.categoriesByUsage[0]!.alert).toBe('exceeded')
+    expect(d.categoriesByUsage[0]!.alert).toBe('exhausted')
+    expect(d.categoriesByUsage[0]!.originalOverspentCents).toBeGreaterThan(0)
   })
 })

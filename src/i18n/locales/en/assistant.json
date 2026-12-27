@@ -14,14 +14,15 @@
   "category": {
     "left": "You have {{left}} left in {{category}}, which is {{daily}} a day.",
     "warning": "You've already used {{used}} of the limit.",
-    "exceeded": "You've gone over the limit in this category."
+    "exceeded": "You've gone over the limit in this category.",
+    "exhausted": "The limit in this category is used up, nothing is left for it."
   },
   "today": "You can spend {{daily}} today. Days left in this period: {{days}}.",
   "week": "You have {{weekly}} for the coming week.",
   "totalLeft": "You have {{left}} left until the end of the period. You've spent {{spent}} of {{limit}}.",
   "whatif": {
     "savings": {
-      "ok": "Saving {{pct}} would put aside {{savings}} a month and leave {{spendable}} for spending.",
+      "ok": "Saving {{pct}} of your income would put aside {{savings}} a month and leave {{spendable}} for spending.",
       "reduced": "Saving {{pct}} isn't possible with your minimum expenses. The realistic maximum is {{max}}: {{savings}} a month saved and {{spendable}} for spending.",
       "belowMinimums": "Saving isn't possible right now, since the money left after fixed costs doesn't cover your category minimums. The realistic maximum is {{max}}.",
       "deficit": "Saving isn't possible right now, since your income doesn't cover your fixed costs. The realistic maximum is {{max}}.",

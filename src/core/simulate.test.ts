@@ -11,10 +11,11 @@ const input: BudgetInput = {
 }
 
 describe('simulate', () => {
-  it('shows the effect of a different savings rate', () => {
+  it('shows the effect of a different savings rate, computed from income', () => {
     const r = simulate(input, { savingsPct: 30 })
-    expect(r.savingsDiffCents).toBe(12_000)
-    expect(r.spendableDiffCents).toBe(-12_000)
+    expect(r.scenario.savingsCents).toBe(60_000)
+    expect(r.savingsDiffCents).toBe(20_000)
+    expect(r.spendableDiffCents).toBe(-20_000)
   })
 
   it('shows the effect of an income change in both directions', () => {

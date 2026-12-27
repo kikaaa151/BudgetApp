@@ -24,12 +24,14 @@ const exp = (categoryId: string, amountCents: number, date = '2027-01-05'): Expe
 })
 
 describe('alertFor', () => {
-  it('warns at 80 % and flags 100 %', () => {
+  it('warns at 80 %, marks a used-up limit and flags overspending', () => {
     expect(alertFor(0, 0)).toBe('none')
     expect(alertFor(79, 100)).toBe('none')
     expect(alertFor(80, 100)).toBe('warning')
-    expect(alertFor(100, 100)).toBe('exceeded')
+    expect(alertFor(100, 100)).toBe('exhausted')
+    expect(alertFor(101, 100)).toBe('exceeded')
     expect(alertFor(1, 0)).toBe('exceeded')
+    expect(alertFor(0, 0, 5_000)).toBe('exhausted')
   })
 })
 
@@ -55,7 +57,23 @@ describe('computePace', () => {
     expect(byId.transport!.adjustedLimitCents).toBe(10_000)
     expect(byId.fun!.adjustedLimitCents + byId.clothes!.adjustedLimitCents).toBe(7_000)
     expect(sum(pace.categories.map((c) => c.adjustedLimitCents))).toBe(50_000)
-    expect(byId.food!.alert).toBe('exceeded')
+    expect(byId.food!.alert).toBe('exhausted')
+    expect(byId.food!.originalOverspentCents).toBe(3_000)
+  })
+
+  it('computes alerts and usage from the adjusted limit so drained donors never look fine', () => {
+    const pace = computePace(allocations, priorities, [exp('food', 40_000)], period, '2027-01-10')
+    const byId = Object.fromEntries(pace.categories.map((c) => [c.categoryId, c]))
+    expect(byId.fun!.adjustedLimitCents).toBe(0)
+    expect(byId.fun!.spentCents).toBe(0)
+    expect(byId.fun!.usedPct).toBe(100)
+    expect(byId.fun!.alert).toBe('exhausted')
+    expect(byId.clothes!.alert).toBe('exhausted')
+    const partial = computePace(allocations, priorities, [exp('food', 33_000), exp('fun', 3_000)], period, '2027-01-10')
+    const fun = partial.categories.find((c) => c.categoryId === 'fun')!
+    expect(fun.usedPct).toBe(Math.round((3_000 * 100) / fun.adjustedLimitCents))
+    expect(fun.alert).toBe(fun.usedPct >= 80 ? 'warning' : 'none')
+    expect(fun.usedPct).toBeGreaterThan(50)
   })
 
   it('falls back to medium priority and reports what stays uncovered', () => {

@@ -3,7 +3,7 @@ import { daysLeftInclusive, type IsoDate, type Period } from './period'
 import type { Allocation } from './budget'
 import type { Priority } from './types'
 
-export type AlertLevel = 'none' | 'warning' | 'exceeded'
+export type AlertLevel = 'none' | 'warning' | 'exhausted' | 'exceeded'
 
 export interface CategoryPace {
   categoryId: string
@@ -55,25 +55,22 @@ export function spentByCategory(expenses: readonly Expense[], period: Period): M
   return spent
 }
 
-export function usagePct(spent: Cents, limit: Cents): number {
-  if (limit <= 0) return spent > 0 ? 100 : 0
+export function usagePct(spent: Cents, limit: Cents, originalLimit: Cents = limit): number {
+  if (limit <= 0) return spent > 0 || originalLimit > 0 ? 100 : 0
   return Math.round((spent * 100) / limit)
 }
 
-export function sortByUsage<T extends Pick<CategoryPace, 'spentCents' | 'adjustedLimitCents' | 'overspentCents'>>(
+export function sortByUsage<T extends Pick<CategoryPace, 'spentCents' | 'usedPct' | 'overspentCents'>>(
   categories: readonly T[],
 ): T[] {
   return [...categories].sort(
-    (a, b) =>
-      b.overspentCents - a.overspentCents ||
-      b.spentCents * Math.max(1, a.adjustedLimitCents) - a.spentCents * Math.max(1, b.adjustedLimitCents) ||
-      b.spentCents - a.spentCents,
+    (a, b) => b.overspentCents - a.overspentCents || b.usedPct - a.usedPct || b.spentCents - a.spentCents,
   )
 }
 
-export function alertFor(spent: Cents, limit: Cents): AlertLevel {
-  if (spent <= 0) return 'none'
-  if (spent >= limit) return 'exceeded'
+export function alertFor(spent: Cents, limit: Cents, originalLimit: Cents = limit): AlertLevel {
+  if (spent > limit) return 'exceeded'
+  if (spent === limit) return spent > 0 || originalLimit > 0 ? 'exhausted' : 'none'
   return spent * 100 >= limit * WARNING_PCT ? 'warning' : 'none'
 }
 
@@ -144,8 +141,8 @@ export function computePace(
       ...i,
       adjustedLimitCents,
       remainingCents,
-      usedPct: usagePct(i.spentCents, adjustedLimitCents),
-      alert: alertFor(i.spentCents, adjustedLimitCents),
+      usedPct: usagePct(i.spentCents, adjustedLimitCents, i.limitCents),
+      alert: alertFor(i.spentCents, adjustedLimitCents, i.limitCents),
       dailyCents: daysLeft > 0 ? Math.floor(remainingCents / daysLeft) : 0,
       overspentCents: Math.max(0, i.spentCents - adjustedLimitCents),
       originalOverspentCents: Math.max(0, i.spentCents - i.limitCents),

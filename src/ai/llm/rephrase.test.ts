@@ -4,10 +4,14 @@ import { isLlmReady, numbersPreserved, rephrase } from './rephrase'
 const original = 'Áno, 60,00 € si môžeš dovoliť. Potom ti zostane 1 234,50 € a denne budeš mať 45,10 €.'
 
 describe('numbersPreserved', () => {
-  it('accepts a rephrasing with the same numbers in another order', () => {
+  it('accepts a rephrasing that keeps the numbers in the same order', () => {
     expect(
       numbersPreserved(original, 'Môžeš si dovoliť 60,00 €. Ostane ti 1 234,50 €, čiže 45,10 € na deň.'),
     ).toBe(true)
+  })
+
+  it('rejects swapped numbers even when the set is identical', () => {
+    expect(numbersPreserved(original, 'Áno, 60,00 € si môžeš dovoliť. Potom ti zostane 45,10 € a denne budeš mať 1 234,50 €.')).toBe(false)
   })
 
   it('treats different spacing of thousands and percent as equal', () => {

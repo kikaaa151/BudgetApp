@@ -65,19 +65,20 @@ function validate(input: BudgetInput): void {
   }
 }
 
-function maxFeasiblePct(available: Cents, minimums: Cents): number {
+function maxFeasiblePct(income: Cents, available: Cents, minimums: Cents): number {
   for (let p = MAX_SAVINGS_PCT; p > MIN_SAVINGS_PCT; p--) {
-    if (available - percentOf(available, p) >= minimums) return p
+    if (available - percentOf(income, p) >= minimums) return p
   }
   return MIN_SAVINGS_PCT
 }
 
-function extraNeeded(available: Cents, minimums: Cents, pct: number): Cents {
-  const missing = minimums - (available - percentOf(available, pct))
-  if (missing <= 0) return 0
-  let x = pct >= 100 ? missing : Math.ceil((missing * 100) / (100 - pct))
-  while (x > 0 && available + x - 1 - percentOf(available + x - 1, pct) >= minimums) x--
-  while (available + x - percentOf(available + x, pct) < minimums) x++
+function incomeNeeded(income: Cents, fixed: Cents, minimums: Cents, pct: number): Cents {
+  const fits = (extra: Cents) => income + extra - fixed - percentOf(income + extra, pct) >= minimums
+  if (fits(0)) return 0
+  const missing = minimums - (income - fixed - percentOf(income, pct))
+  let x = Math.ceil((missing * 100) / (100 - pct))
+  while (x > 0 && fits(x - 1)) x--
+  while (!fits(x)) x++
   return x
 }
 
@@ -137,9 +138,9 @@ export function computeBudget(input: BudgetInput): BudgetResult {
   }
 
   const availableCents = incomeCents - fixedCents
-  const maxSavingsPct = maxFeasiblePct(availableCents, minimumsCents)
+  const maxSavingsPct = maxFeasiblePct(incomeCents, availableCents, minimumsCents)
   const savingsPct = Math.min(requestedSavingsPct, maxSavingsPct)
-  const savingsCents = percentOf(availableCents, savingsPct)
+  const savingsCents = percentOf(incomeCents, savingsPct)
   const spendableCents = availableCents - savingsCents
   const allocations = distribute(spendableCents, input.categories)
 
@@ -157,14 +158,13 @@ export function computeBudget(input: BudgetInput): BudgetResult {
     )
   } else if (savingsPct < requestedSavingsPct) {
     status = 'reduced_savings'
-    const requestedSpendable = availableCents - percentOf(availableCents, requestedSavingsPct)
+    const requestedSpendable = availableCents - percentOf(incomeCents, requestedSavingsPct)
     shortfallCents = minimumsCents - requestedSpendable
-    const extra = extraNeeded(availableCents, minimumsCents, requestedSavingsPct)
     suggestions.push(
       { kind: 'lower_savings', pct: maxSavingsPct },
       { kind: 'reduce_minimums', cents: shortfallCents },
-      { kind: 'reduce_fixed', cents: extra },
-      { kind: 'increase_income', cents: extra },
+      { kind: 'reduce_fixed', cents: shortfallCents },
+      { kind: 'increase_income', cents: incomeNeeded(incomeCents, fixedCents, minimumsCents, requestedSavingsPct) },
     )
   }
 

@@ -14,14 +14,15 @@
   "category": {
     "left": "V kategórii {{category}} ti zostáva {{left}}, to je {{daily}} na deň.",
     "warning": "Z limitu máš minuté už {{used}}.",
-    "exceeded": "Limit v tejto kategórii je už prekročený."
+    "exceeded": "Limit v tejto kategórii je už prekročený.",
+    "exhausted": "Limit v tejto kategórii je vyčerpaný, nič na ňu nezostáva."
   },
   "today": "Dnes môžeš minúť {{daily}}. Dní do konca obdobia: {{days}}.",
   "week": "Na najbližší týždeň máš k dispozícii {{weekly}}.",
   "totalLeft": "Do konca obdobia ti zostáva {{left}}. Minuté máš {{spent}} z {{limit}}.",
   "whatif": {
     "savings": {
-      "ok": "Pri sporení {{pct}} by sa mesačne odložilo {{savings}} a na míňanie by zostalo {{spendable}}.",
+      "ok": "Pri sporení {{pct}} z príjmu by sa mesačne odložilo {{savings}} a na míňanie by zostalo {{spendable}}.",
       "reduced": "Sporenie {{pct}} sa pri tvojich minimálnych výdavkoch nedá. Reálne maximum je {{max}}: mesačne by sa odložilo {{savings}} a na míňanie by zostalo {{spendable}}.",
       "belowMinimums": "Sporiť sa teraz nedá, peniaze po pevných výdavkoch nepokryjú ani minimá kategórií. Reálne maximum je {{max}}.",
       "deficit": "Sporiť sa teraz nedá, príjem nepokryje ani pevné výdavky. Reálne maximum je {{max}}.",

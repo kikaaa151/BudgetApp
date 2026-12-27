@@ -98,6 +98,7 @@ export function answer(question: string, ctx: AssistantContext): AssistantReply 
         daily: money(cat.dailyCents),
       })
       if (cat.alert === 'exceeded') say('category.exceeded')
+      else if (cat.alert === 'exhausted') say('category.exhausted')
       else if (cat.alert === 'warning') say('category.warning', { used: pct(cat.usedPct) })
       break
     }

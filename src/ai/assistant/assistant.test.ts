@@ -223,11 +223,19 @@ describe('answer', () => {
   it('whatif_savings feasible', () => {
     const sim = simulate(input, { savingsPct: 30 })
     const reply = answer('Čo ak chcem šetriť 30 %?', ctx)
-    expect(reply.text).toContain('30 %')
-    expect(reply.text).toContain(money(sim.scenario.savingsCents))
+    expect(sim.scenario.savingsCents).toBe(64_500)
+    expect(reply.text).toContain('30 % z príjmu')
+    expect(reply.text).toContain(money(64_500))
     expect(reply.text).toContain(money(sim.scenario.spendableCents))
     expect(reply.text).toContain(money(Math.abs(sim.spendableDiffCents)))
     expect(reply.text).toContain('menej')
+  })
+
+  it('category_left says a drained donor is used up', () => {
+    const drained = makeCtx([{ categoryId: 'food', amountCents: cat('food').limitCents + 200_000, date: today }])
+    const fun = drained.pace.categories.find((c) => c.categoryId === 'entertainment')!
+    expect(fun.alert).toBe('exhausted')
+    expect(answer('Koľko mi ostalo na zábavu?', drained).text).toContain('Limit v tejto kategórii je vyčerpaný')
   })
 
   it('whatif_savings infeasible states the real maximum', () => {
