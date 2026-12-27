@@ -1,0 +1,59 @@
+{
+  "todayTitle": "Dnes môžeš minúť",
+  "meta_one": "denne ešte {{count}} deň do výplaty {{date}} · zostáva {{left}}",
+  "meta_few": "denne ešte {{count}} dni do výplaty {{date}} · zostáva {{left}}",
+  "meta_many": "denne ešte {{count}} dňa do výplaty {{date}} · zostáva {{left}}",
+  "meta_other": "denne ešte {{count}} dní do výplaty {{date}} · zostáva {{left}}",
+  "uncovered": "Výdavky prekročili celý rozpočet o {{amount}}. Rozdiel pôjde na úkor sporenia.",
+  "status": {
+    "deficit": "Príjem nepokryje fixné výdavky, chýba {{amount}}. Uprav príjem alebo fixné výdavky.",
+    "below_minimums": "Po fixných výdavkoch nezostáva dosť na minimá kategórií, chýba {{amount}}. Limity sú pomerne znížené.",
+    "reduced_savings": "Sporenie {{requested}} sa nedá, kým platia minimá kategórií. Rátam s reálnym maximom {{max}}.",
+    "fix": "Upraviť rozpočet"
+  },
+  "categories": {
+    "title": "Kategórie",
+    "edit": "Upraviť limity",
+    "amount": "{{spent}} z {{limit}}",
+    "of": "z {{limit}}",
+    "progress": "{{name}}: minuté {{pct}} limitu",
+    "coveredOverspend": "Prečerpané a dorovnané. Pôvodný limit {{original}} navýšený o {{amount}} z kategórií {{from}}.",
+    "exceeded": "Prečerpané o {{amount}}, z iných kategórií sa to už nedá pokryť.",
+    "exhausted": "Vyčerpané, nič nezostáva.",
+    "warning": "Pozor, minuté {{pct}}.",
+    "gave": "Pôvodný limit {{original}}, {{amount}} presunuté na {{to}}.",
+    "empty": "Zatiaľ nemáš žiadne kategórie."
+  },
+  "savings": {
+    "title": "Sporenie",
+    "income": "Príjem",
+    "fixed": "Fixné výdavky",
+    "savings": "Sporenie {{pct}} z príjmu",
+    "spendable": "Na míňanie",
+    "splitTitle": "Kam ide {{amount}} tento mesiac",
+    "reserveNote": "Nasporené {{saved}} z {{target}}. Dostane, čo zostane po cieľoch s termínom.",
+    "goalNote": "Nasporené {{saved}} z {{target}}, termín {{date}}.",
+    "goalNoDate": "Nasporené {{saved}} z {{target}}.",
+    "onTrack": "Stíhaš, treba {{amount}} mesačne.",
+    "behind": "Nestíhaš, treba {{amount}} mesačne. Zvýš sporenie alebo posuň termín.",
+    "progress": "{{name}}: nasporené {{pct}}",
+    "unassigned": "Nepriradené",
+    "noGoals": "Nemáš nastavený cieľ ani rezervu.",
+    "addGoal": "Pridať cieľ"
+  },
+  "trend": {
+    "title": "Míňaš viac ako zvyčajne?",
+    "summary": "Zatiaľ {{spent}}, priemer {{from}}–{{to}} je {{average}}.",
+    "noHistory": "Zatiaľ {{spent}}. Priemer ukážem, keď skončí prvé celé obdobie.",
+    "average": "priemer {{amount}}",
+    "chartLabel": "Výdavky za posledných 6 období. Priemer {{average}}, aktuálne obdobie zatiaľ {{spent}}.",
+    "legendAverage": "priemer ukončených období {{from}}–{{to}}",
+    "legendCurrent": "* {{month}} ešte prebieha, končí {{date}}"
+  },
+  "recent": {
+    "title": "Posledné výdavky",
+    "all": "Všetky",
+    "empty": "Zatiaľ žiadne výdavky.",
+    "emptyHint": "Pridaj prvý výdavok a limity sa hneď prepočítajú."
+  }
+}

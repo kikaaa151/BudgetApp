@@ -1,0 +1,82 @@
+{
+  "appName": "Rozpočet",
+  "nav": {
+    "main": "Hlavná navigácia",
+    "dashboard": "Prehľad",
+    "expenses": "Výdavky",
+    "assistant": "Asistent",
+    "settings": "Nastavenia"
+  },
+  "actions": {
+    "addExpense": "Pridať výdavok",
+    "save": "Uložiť",
+    "cancel": "Zrušiť",
+    "close": "Zavrieť",
+    "delete": "Zmazať",
+    "edit": "Upraviť",
+    "back": "Späť",
+    "next": "Ďalej",
+    "retry": "Skúsiť znova",
+    "showMore_one": "Zobraziť ďalšiu ({{count}})",
+    "showMore_few": "Zobraziť ďalšie ({{count}})",
+    "showMore_many": "Zobraziť ďalších ({{count}})",
+    "showMore_other": "Zobraziť ďalších ({{count}})",
+    "showLess": "Skryť",
+    "undo": "Vrátiť späť"
+  },
+  "states": {
+    "loading": "Načítavam…",
+    "saving": "Ukladám…",
+    "errorTitle": "Niečo sa nepodarilo",
+    "errorBody": "Dáta sa nepodarilo načítať zo zariadenia. Skús to znova, a ak to nepomôže, obnov stránku.",
+    "saveError": "Zmenu sa nepodarilo uložiť. Skontroluj, či má prehliadač povolené ukladanie dát, a skús to znova.",
+    "offline": "Si offline. Zmeny sa uložia v tomto zariadení."
+  },
+  "categories": {
+    "food": "Jedlo a potraviny",
+    "transport": "Doprava",
+    "housing_other": "Domácnosť",
+    "health": "Zdravie",
+    "entertainment": "Zábava",
+    "clothing": "Oblečenie",
+    "other": "Iné"
+  },
+  "priority": {
+    "low": "Nízka",
+    "medium": "Stredná",
+    "high": "Vysoká"
+  },
+  "frequency": {
+    "weekly": "Týždenne",
+    "monthly": "Mesačne",
+    "yearly": "Ročne"
+  },
+  "validation": {
+    "required": "Toto pole je povinné.",
+    "amount": "Zadaj sumu, napríklad 12,50.",
+    "amountPositive": "Suma musí byť väčšia ako 0 €.",
+    "amountTooLarge": "Suma je príliš veľká. Najviac 1 000 000 €.",
+    "date": "Zadaj platný dátum.",
+    "tooLong": "Text môže mať najviac {{max}} znakov."
+  },
+  "start": {
+    "title": "Rozpočet",
+    "lead": "Zadáš príjem, fixné výdavky a koľko chceš sporiť. Appka ti každý deň povie, koľko môžeš minúť a na čo.",
+    "startLocal": "Začať",
+    "startLocalHint": "Dáta ostanú iba v tomto prehliadači.",
+    "demo": "Vyskúšať s ukážkovými dátami",
+    "demoHint": "Vymyslené dáta, po odchode z ukážky sa zmažú.",
+    "language": "Jazyk",
+    "privacy": "Ochrana údajov",
+    "notAdvice": "Nejde o finančné poradenstvo. Výpočty sú orientačné."
+  },
+  "demo": {
+    "banner": "Prezeráš ukážku s vymyslenými dátami.",
+    "leave": "Ukončiť ukážku"
+  },
+  "languages": {
+    "sk": "Slovenčina",
+    "en": "English",
+    "de": "Deutsch"
+  }
+}
