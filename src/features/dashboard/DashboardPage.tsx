@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react'
+import { Fragment, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { addDays } from '../../core/period'
+import { addDays, type IsoDate } from '../../core/period'
 import type { CategoryPace } from '../../core/pacing'
-import { useDashboard, useData } from '../../data/store'
+import { useDashboard } from '../../data/store'
 import { useCategoryName } from '../../lib/categories'
 import { useFormat, type Formatters } from '../../lib/format'
 import { AddExpenseButton, useExpenseDialog } from '../expenses/expenseDialogContext'
@@ -11,6 +11,11 @@ import { EmptyState, ProgressBar, Section, StatusNote } from '../../ui/primitive
 
 const MOBILE_EXTRA = 3
 const RECENT_MOBILE = 3
+
+function monthYear(date: IsoDate): string {
+  const [year, month] = date.split('-')
+  return `${Number(month)}/${year}`
+}
 
 function useListFormat(locale: string) {
   return useMemo(() => new Intl.ListFormat(locale, { type: 'conjunction' }), [locale])
@@ -42,7 +47,6 @@ function CategoryNote({ c, f, names }: { c: CategoryPace & { from: string[]; to:
 
 export default function DashboardPage() {
   const { t } = useTranslation('dashboard')
-  const { data } = useData()
   const d = useDashboard()
   const f = useFormat()
   const names = useListFormat(f.locale)
@@ -65,6 +69,14 @@ export default function DashboardPage() {
   const current = d.trend.at(-1)
   const trendMax = Math.max(...d.trend.map((p) => p.spentCents), d.trendAverageCents, 1) * 1.1
   const goals = [...d.savings.allocations].sort((a, z) => z.cents - a.cents)
+  const w = b.windfall
+  const extraRows = (
+    [
+      [t('savings.extraFixed'), w.coveredFixedCents],
+      [t('savings.extraSavings'), w.savingsCents],
+      [t('savings.extraSpending'), w.spendingCents],
+    ] as const
+  ).filter(([, cents]) => cents > 0)
 
   return (
     <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_auto_auto_auto_1fr] lg:gap-x-16">
@@ -185,9 +197,23 @@ export default function DashboardPage() {
         <dl className="grid grid-cols-[1fr_auto] gap-y-1 border-b border-line pb-3 text-sm">
           <dt>{t('savings.income')}</dt>
           <dd className="pl-3 text-right num">{f.money(b.incomeCents)}</dd>
+          {w.surplusCents > 0 ? (
+            <>
+              <dt>{t('savings.extra')}</dt>
+              <dd className="pl-3 text-right num">+{f.money(w.surplusCents)}</dd>
+              {extraRows.map(([label, cents]) => (
+                <Fragment key={label}>
+                  <dt className="pl-4 text-muted">{label}</dt>
+                  <dd className="pl-3 text-right text-muted num">{f.money(cents)}</dd>
+                </Fragment>
+              ))}
+            </>
+          ) : null}
           <dt>{t('savings.fixed')}</dt>
           <dd className="pl-3 text-right num">{f.signedMoney(-b.fixedCents)}</dd>
-          <dt>{t('savings.savings', { pct: f.pct(b.savingsPct) })}</dt>
+          <dt>
+            {w.savingsCents > 0 ? t('savings.savingsWithExtra', { pct: f.pct(b.savingsPct) }) : t('savings.savings', { pct: f.pct(b.savingsPct) })}
+          </dt>
           <dd className="pl-3 text-right num">{f.signedMoney(-b.savingsCents)}</dd>
           <dt className="border-t border-line-strong pt-1 font-semibold">{t('savings.spendable')}</dt>
           <dd className="border-t border-line-strong pt-1 pl-3 text-right font-semibold num">{f.money(b.spendableCents)}</dd>
@@ -206,10 +232,18 @@ export default function DashboardPage() {
             <p className="mt-4 text-sm font-semibold">{t('savings.splitTitle', { amount: f.money(b.savingsCents) })}</p>
             <ul className="divide-y divide-line">
               {goals.map((a) => {
-                const g = data.goals.find((x) => x.id === a.goalId)
+                const g = d.goals.find((x) => x.id === a.goalId)
                 if (!g) return null
                 const progress = g.targetCents ? (g.savedCents * 100) / g.targetCents : 100
                 const values = { saved: f.money(g.savedCents), target: f.money(g.targetCents) }
+                const note =
+                  g.kind === 'reserve'
+                    ? [t('savings.reserveNote', values), g.reserveMonths ? t('savings.reserveMonths', { count: g.reserveMonths }) : null]
+                        .filter(Boolean)
+                        .join(' ')
+                    : g.targetDate
+                      ? t('savings.goalNote', { ...values, date: f.date(g.targetDate) })
+                      : t('savings.goalNoDate', values)
                 return (
                   <li key={g.id} className="py-3">
                     <div className="flex items-baseline justify-between gap-3">
@@ -217,16 +251,24 @@ export default function DashboardPage() {
                       <span className="font-medium num">{f.money(a.cents)}</span>
                     </div>
                     <ProgressBar value={progress} label={t('savings.progress', { name: g.name, pct: f.pct(Math.round(progress)) })} />
-                    <p className="mt-1 text-sm text-muted">
-                      {g.kind === 'reserve'
-                        ? t('savings.reserveNote', values)
-                        : g.targetDate
-                          ? t('savings.goalNote', { ...values, date: f.date(g.targetDate) })
-                          : t('savings.goalNoDate', values)}
-                    </p>
-                    {g.kind === 'goal' && g.targetDate && a.requiredCents > 0 ? (
-                      <StatusNote tone={a.cents >= a.requiredCents ? 'ok' : 'warning'} className="mt-1">
-                        {t(a.cents >= a.requiredCents ? 'savings.onTrack' : 'savings.behind', { amount: f.money(a.requiredCents) })}
+                    <p className="mt-1 text-sm text-muted">{note}</p>
+                    {a.status === 'done' ? (
+                      <StatusNote tone="ok" className="mt-1">
+                        {t('savings.done')}
+                      </StatusNote>
+                    ) : a.status === 'on_track' ? (
+                      <StatusNote tone="ok" className="mt-1">
+                        {t('savings.onTrack', { amount: f.money(a.requiredCents) })}
+                      </StatusNote>
+                    ) : a.status === 'behind' && g.targetDate ? (
+                      <StatusNote tone="warning" className="mt-1">
+                        {t('savings.behind', { date: f.date(g.targetDate), amount: f.money(a.shortfallCents) })}{' '}
+                        {a.projectedDate ? t('savings.projected', { date: monthYear(a.projectedDate) }) : t('savings.nothingLeft')}
+                      </StatusNote>
+                    ) : null}
+                    {g.kind === 'reserve' && a.status !== 'done' && g.savedCents < d.savings.miniReserveCents ? (
+                      <StatusNote tone="info" className="mt-1">
+                        {t('savings.miniFirst', { amount: f.money(d.savings.miniReserveCents) })}
                       </StatusNote>
                     ) : null}
                   </li>

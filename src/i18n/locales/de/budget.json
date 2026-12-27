@@ -2,7 +2,10 @@
   "validation": {
     "amountNegative": "Der Betrag darf nicht negativ sein. Gib 0 oder mehr ein.",
     "datePast": "Der Termin muss in der Zukunft liegen. Wähle ein späteres Datum oder lass das Feld leer.",
-    "savedOverTarget": "Der gesparte Betrag ist höher als das Ziel. Erhöhe den Zielbetrag oder korrigiere den gesparten Betrag."
+    "savedOverTarget": "Der gesparte Betrag ist höher als das Ziel. Erhöhe den Zielbetrag oder korrigiere den gesparten Betrag.",
+    "dateFuture": "Das Datum darf nicht in der Zukunft liegen. Trag den Betrag ein, wenn er angekommen ist.",
+    "dateTooOld": "Das Datum ist zu alt. Gib ein Datum aus dem letzten Jahr ein.",
+    "noteTooLong": "Die Notiz darf höchstens 200 Zeichen haben."
   },
   "income": {
     "title": "Einkommen",
@@ -64,7 +67,14 @@
       "add": "Rücklage festlegen",
       "editTitle": "Rücklage bearbeiten",
       "target": "Zielbetrag der Rücklage",
-      "targetHint": "Oft empfohlen werden 3 bis 6 Monatsausgaben."
+      "size": "Höhe der Rücklage",
+      "months_one": "{{count}} Monat",
+      "months_other": "{{count}} Monate",
+      "recommended": "empfohlen",
+      "custom": "Eigener Betrag",
+      "essentialHint": "Notwendige Ausgaben = Fixkosten + Essen, Verkehr, Gesundheit. Derzeit {{amount}} pro Monat.",
+      "monthsMeta_one": "{{count}} Monat notwendiger Ausgaben",
+      "monthsMeta_other": "{{count}} Monate notwendiger Ausgaben"
     },
     "goal": {
       "title": "Ziele",
@@ -137,5 +147,37 @@
       "goals": "Ziele und Rücklage",
       "categories": "Kategorien"
     }
+  },
+  "receipts": {
+    "title": "Unregelmäßiges Einkommen in diesem Zeitraum",
+    "period": "Zeitraum {{from}} – {{to}}.",
+    "rule": "Ins Budget rechnen wir nur den sicheren Betrag. Was mehr kommt, deckt zuerst Fixkosten, für die das sichere Einkommen nicht reicht. Den Rest teilen wir nach dem Verhältnis im Abschnitt Sparen auf.",
+    "expected": "Sicherer Betrag {{amount}}",
+    "extra": "{{amount}} mehr",
+    "missing": "bis zum sicheren Betrag fehlen {{amount}}",
+    "none": "In diesem Zeitraum ist noch nichts eingetragen.",
+    "listLabel": "Erhaltene Beträge: {{name}}",
+    "noNote": "Ohne Notiz",
+    "add": "Erhaltenen Betrag eintragen",
+    "addFor": "Erhaltenen Betrag eintragen: {{name}}",
+    "editTitle": "Erhaltenen Betrag bearbeiten",
+    "source": "Einkommen: {{name}}",
+    "amount": "Erhaltener Betrag",
+    "date": "Eingangsdatum",
+    "dateHint": "Ins Budget zählt, was vom {{from}} bis {{to}} ankommt.",
+    "note": "Notiz",
+    "noteHint": "Optional, z. B. wofür die Zahlung kam.",
+    "submitAdd": "Eintragen",
+    "delete": "Eintrag löschen",
+    "deleteConfirm": "Diesen Eintrag wirklich löschen?",
+    "deleteYes": "Ja, löschen",
+    "deleteNo": "Nein, behalten"
+  },
+  "windfall": {
+    "label": "Wie zusätzliches unregelmäßiges Einkommen aufgeteilt wird",
+    "split": "{{savings}} Sparen / {{spending}} Ausgeben",
+    "allSpending": "alles zum Ausgeben",
+    "allSavings": "alles ins Sparen",
+    "hint": "Gilt für den Betrag über dem sicheren Einkommen, der nach Deckung der Fixkosten übrig bleibt."
   }
 }

@@ -1,19 +1,33 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useData } from '../../data/store'
+import { RESERVE_MONTH_OPTIONS, reserveTargetCents, type ReserveMonths } from '../../core/savings'
+import { useDashboard, useData } from '../../data/store'
 import type { GoalRow } from '../../data/types'
 import { useFormat } from '../../lib/format'
 import { newId } from '../../lib/id'
-import { MoneyField, TextField } from '../../ui/Field'
+import { ChoiceGroup, MoneyField, TextField } from '../../ui/Field'
 import { validateAmount, validateName, validateSaved, validateTargetDate } from './forms'
 import { useErrorText, useFormState, useReportDirty } from './hooks'
 import { EntryForm, ListEditor, type EditorProps, type FormSlot } from './ListEditor'
 
-function GoalForm({ item, close, onDirty, kind }: FormSlot<GoalRow> & { kind: GoalRow['kind'] }) {
+type ReserveChoice = `${ReserveMonths}` | 'custom'
+
+function useDeleteGoal(item: GoalRow | null, run: (action: () => Promise<void>) => Promise<void>, close: () => void) {
+  const { remove } = useData()
+  return item
+    ? () =>
+        void run(async () => {
+          await remove('goals', item.id)
+          close()
+        })
+    : undefined
+}
+
+function GoalForm({ item, close, onDirty }: FormSlot<GoalRow>) {
   const { t } = useTranslation('budget')
   const f = useFormat()
   const errorText = useErrorText()
-  const { save, remove, today } = useData()
+  const { save, today } = useData()
   const form = useFormState({
     name: item?.name ?? '',
     target: item ? f.amountInput(item.targetCents) : '',
@@ -21,12 +35,12 @@ function GoalForm({ item, close, onDirty, kind }: FormSlot<GoalRow> & { kind: Go
     saved: item?.savedCents ? f.amountInput(item.savedCents) : '',
   })
   useReportDirty(onDirty, form.dirty)
-  const isGoal = kind === 'goal'
+  const onDelete = useDeleteGoal(item, form.run, close)
 
   const submit = () => {
-    const name = isGoal ? validateName(form.values.name) : ({ ok: true, value: t('goals.reserveName') } as const)
+    const name = validateName(form.values.name)
     const target = validateAmount(form.values.target)
-    const date = isGoal ? validateTargetDate(form.values.date, today) : ({ ok: true, value: null } as const)
+    const date = validateTargetDate(form.values.date, today)
     const saved = validateSaved(form.values.saved, target.ok ? target.value : null)
     if (!name.ok || !target.ok || !date.ok || !saved.ok) {
       form.setErrors({
@@ -40,60 +54,134 @@ function GoalForm({ item, close, onDirty, kind }: FormSlot<GoalRow> & { kind: Go
     void form.run(async () => {
       await save('goals', {
         id: item?.id ?? newId(),
-        kind,
+        kind: 'goal',
         name: name.value,
         targetCents: target.value,
         savedCents: saved.value,
         targetDate: date.value,
-        reserveMonths: item?.reserveMonths ?? null,
+        reserveMonths: null,
       })
       close()
     })
   }
 
-  const prefix = isGoal ? 'goals.goal' : 'goals.reserve'
   return (
     <EntryForm
-      title={item ? t(`${prefix}.editTitle`) : t(`${prefix}.add`)}
-      submitLabel={item ? t('common:actions.save') : t(`${prefix}.add`)}
+      title={item ? t('goals.goal.editTitle') : t('goals.goal.add')}
+      submitLabel={item ? t('common:actions.save') : t('goals.goal.add')}
       busy={form.busy}
       failed={form.failed}
       onSubmit={submit}
       onCancel={close}
-      onDelete={
-        item
-          ? () =>
-              void form.run(async () => {
-                await remove('goals', item.id)
-                close()
-              })
-          : undefined
-      }
+      onDelete={onDelete}
     >
-      {isGoal ? (
-        <TextField
-          label={t('goals.goal.name')}
-          placeholder={t('goals.goal.namePlaceholder')}
-          error={errorText(form.errors.name)}
-          {...form.bind('name')}
-        />
-      ) : null}
-      <MoneyField
-        label={t(`${prefix}.target`)}
-        hint={isGoal ? undefined : t('goals.reserve.targetHint')}
-        error={errorText(form.errors.target)}
-        {...form.bind('target')}
+      <TextField
+        label={t('goals.goal.name')}
+        placeholder={t('goals.goal.namePlaceholder')}
+        error={errorText(form.errors.name)}
+        {...form.bind('name')}
       />
-      {isGoal ? (
-        <TextField
-          type="date"
-          label={t('goals.goal.date')}
-          hint={t('goals.goal.dateHint')}
-          min={today}
-          error={errorText(form.errors.date)}
-          {...form.bind('date')}
+      <MoneyField label={t('goals.goal.target')} error={errorText(form.errors.target)} {...form.bind('target')} />
+      <TextField
+        type="date"
+        label={t('goals.goal.date')}
+        hint={t('goals.goal.dateHint')}
+        min={today}
+        error={errorText(form.errors.date)}
+        {...form.bind('date')}
+      />
+      <MoneyField label={t('goals.saved')} hint={t('goals.savedHint')} error={errorText(form.errors.saved)} {...form.bind('saved')} />
+    </EntryForm>
+  )
+}
+
+function OptionLabel({ title, note, amount }: { title: string; note?: string; amount: string }) {
+  return (
+    <span className="flex flex-1 flex-wrap items-baseline justify-between gap-x-3 py-2">
+      <span>
+        {title}
+        {note ? <span className="font-normal text-muted"> · {note}</span> : null}
+      </span>
+      <span className="text-right num">{amount}</span>
+    </span>
+  )
+}
+
+function ReserveForm({ item, close, onDirty }: FormSlot<GoalRow>) {
+  const { t } = useTranslation('budget')
+  const f = useFormat()
+  const errorText = useErrorText()
+  const { save } = useData()
+  const { essentialMonthlyCents: essential, recommendedReserveMonths: recommended } = useDashboard()
+  const initialSize: ReserveChoice = item ? (item.reserveMonths ? `${item.reserveMonths}` : 'custom') : (`${recommended}` as ReserveChoice)
+  const form = useFormState({
+    size: initialSize,
+    target: item && !item.reserveMonths ? f.amountInput(item.targetCents) : '',
+    saved: item?.savedCents ? f.amountInput(item.savedCents) : '',
+  })
+  useReportDirty(onDirty, form.dirty)
+  const onDelete = useDeleteGoal(item, form.run, close)
+  const size = form.values.size
+  const custom = size === 'custom'
+
+  const options: { value: ReserveChoice; label: ReactNode }[] = [
+    ...RESERVE_MONTH_OPTIONS.map((m) => ({
+      value: `${m}` as ReserveChoice,
+      label: (
+        <OptionLabel
+          title={t('goals.reserve.months', { count: m })}
+          note={m === recommended ? t('goals.reserve.recommended') : undefined}
+          amount={f.money(reserveTargetCents(essential, m))}
         />
-      ) : null}
+      ),
+    })),
+    { value: 'custom', label: t('goals.reserve.custom') },
+  ]
+
+  const submit = () => {
+    const months = custom ? null : (Number(size) as ReserveMonths)
+    const target = months ? ({ ok: true, value: reserveTargetCents(essential, months) } as const) : validateAmount(form.values.target)
+    const saved = validateSaved(form.values.saved, !months && target.ok ? target.value : null)
+    if (!target.ok || !saved.ok) {
+      form.setErrors({ target: target.ok ? undefined : target.error, saved: saved.ok ? undefined : saved.error })
+      return
+    }
+    void form.run(async () => {
+      await save('goals', {
+        id: item?.id ?? newId(),
+        kind: 'reserve',
+        name: item?.name ?? t('goals.reserveName'),
+        targetCents: target.value,
+        savedCents: saved.value,
+        targetDate: null,
+        reserveMonths: months,
+      })
+      close()
+    })
+  }
+
+  return (
+    <EntryForm
+      title={item ? t('goals.reserve.editTitle') : t('goals.reserve.add')}
+      submitLabel={item ? t('common:actions.save') : t('goals.reserve.add')}
+      busy={form.busy}
+      failed={form.failed}
+      onSubmit={submit}
+      onCancel={close}
+      onDelete={onDelete}
+    >
+      <div className="grid gap-1">
+        <ChoiceGroup<ReserveChoice>
+          legend={t('goals.reserve.size')}
+          name="reserve-size"
+          columns={1}
+          value={size}
+          options={options}
+          onChange={(v) => form.setField('size', v)}
+        />
+        <p className="text-sm text-muted">{t('goals.reserve.essentialHint', { amount: f.money(essential) })}</p>
+      </div>
+      {custom ? <MoneyField label={t('goals.reserve.target')} error={errorText(form.errors.target)} {...form.bind('target')} /> : null}
       <MoneyField label={t('goals.saved')} hint={t('goals.savedHint')} error={errorText(form.errors.saved)} {...form.bind('saved')} />
     </EntryForm>
   )
@@ -102,17 +190,17 @@ function GoalForm({ item, close, onDirty, kind }: FormSlot<GoalRow> & { kind: Go
 export function GoalsEditor({ onDraftChange, level = 3 }: Pick<EditorProps, 'onDraftChange'> & { level?: 2 | 3 }) {
   const { t } = useTranslation('budget')
   const f = useFormat()
-  const { data } = useData()
+  const d = useDashboard()
   const [reserveDirty, setReserveDirty] = useState(false)
   const [goalsDirty, setGoalsDirty] = useState(false)
-  const onReserveDraft = useCallback((d: boolean) => setReserveDirty(d), [])
-  const onGoalsDraft = useCallback((d: boolean) => setGoalsDirty(d), [])
+  const onReserveDraft = useCallback((dirty: boolean) => setReserveDirty(dirty), [])
+  const onGoalsDraft = useCallback((dirty: boolean) => setGoalsDirty(dirty), [])
   useEffect(() => {
     onDraftChange?.(reserveDirty || goalsDirty)
   }, [onDraftChange, reserveDirty, goalsDirty])
 
-  const reserves = data.goals.filter((g) => g.kind === 'reserve')
-  const goals = data.goals
+  const reserves = d.goals.filter((g) => g.kind === 'reserve')
+  const goals = d.goals
     .filter((g) => g.kind === 'goal')
     .sort((a, b) => (a.targetDate ?? '9999').localeCompare(b.targetDate ?? '9999') || a.name.localeCompare(b.name, f.locale))
   const Heading = level === 2 ? 'h2' : 'h3'
@@ -129,8 +217,12 @@ export function GoalsEditor({ onDraftChange, level = 3 }: Pick<EditorProps, 'onD
           addLabel={t('goals.reserve.add')}
           canAdd={reserves.length === 0}
           onDraftChange={onReserveDraft}
-          renderRow={(g) => ({ title: g.name, meta: savedText(g), amount: f.money(g.targetCents) })}
-          renderForm={(slot) => <GoalForm {...slot} kind="reserve" />}
+          renderRow={(g) => ({
+            title: g.name,
+            meta: g.reserveMonths ? `${savedText(g)} · ${t('goals.reserve.monthsMeta', { count: g.reserveMonths })}` : savedText(g),
+            amount: f.money(g.targetCents),
+          })}
+          renderForm={(slot) => <ReserveForm {...slot} />}
         />
       </div>
       <div>
@@ -146,7 +238,7 @@ export function GoalsEditor({ onDraftChange, level = 3 }: Pick<EditorProps, 'onD
             meta: g.targetDate ? `${savedText(g)} · ${t('goals.until', { date: f.date(g.targetDate) })}` : savedText(g),
             amount: f.money(g.targetCents),
           })}
-          renderForm={(slot) => <GoalForm {...slot} kind="goal" />}
+          renderForm={(slot) => <GoalForm {...slot} />}
         />
       </div>
     </div>

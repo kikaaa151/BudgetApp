@@ -2,7 +2,10 @@
   "validation": {
     "amountNegative": "Suma nemôže byť záporná. Zadaj 0 alebo viac.",
     "datePast": "Termín musí byť v budúcnosti. Vyber neskorší dátum alebo pole nechaj prázdne.",
-    "savedOverTarget": "Nasporená suma je vyššia ako cieľ. Zvýš cieľovú sumu alebo oprav nasporenú."
+    "savedOverTarget": "Nasporená suma je vyššia ako cieľ. Zvýš cieľovú sumu alebo oprav nasporenú.",
+    "dateFuture": "Dátum nemôže byť v budúcnosti. Zapíš sumu, až keď príde.",
+    "dateTooOld": "Dátum je príliš starý. Zadaj dátum z posledného roka.",
+    "noteTooLong": "Poznámka môže mať najviac 200 znakov."
   },
   "income": {
     "title": "Príjmy",
@@ -64,7 +67,18 @@
       "add": "Nastaviť rezervu",
       "editTitle": "Upraviť rezervu",
       "target": "Cieľová suma rezervy",
-      "targetHint": "Často sa uvádzajú 3 až 6 mesačných výdavkov."
+      "size": "Výška rezervy",
+      "months_one": "{{count}} mesiac",
+      "months_few": "{{count}} mesiace",
+      "months_many": "{{count}} mesiaca",
+      "months_other": "{{count}} mesiacov",
+      "recommended": "odporúčané",
+      "custom": "Vlastná suma",
+      "essentialHint": "Nevyhnutné výdavky = fixné výdavky + jedlo, doprava, zdravie. Teraz {{amount}} mesačne.",
+      "monthsMeta_one": "{{count}} mesiac nevyhnutných výdavkov",
+      "monthsMeta_few": "{{count}} mesiace nevyhnutných výdavkov",
+      "monthsMeta_many": "{{count}} mesiaca nevyhnutných výdavkov",
+      "monthsMeta_other": "{{count}} mesiacov nevyhnutných výdavkov"
     },
     "goal": {
       "title": "Ciele",
@@ -141,5 +155,37 @@
       "goals": "Ciele a rezerva",
       "categories": "Kategórie"
     }
+  },
+  "receipts": {
+    "title": "Nepravidelný príjem v tomto období",
+    "period": "Obdobie {{from}} – {{to}}.",
+    "rule": "Do rozpočtu rátame len istú sumu. Čo príde navyše, najprv pokryje fixné výdavky, na ktoré istý príjem nestačí. Zvyšok rozdelíme podľa pomeru v časti Sporenie.",
+    "expected": "Istá suma {{amount}}",
+    "extra": "navyše {{amount}}",
+    "missing": "do istej sumy chýba {{amount}}",
+    "none": "V tomto období zatiaľ nič nie je zapísané.",
+    "listLabel": "Prijaté sumy: {{name}}",
+    "noNote": "Bez poznámky",
+    "add": "Zapísať prijatú sumu",
+    "addFor": "Zapísať prijatú sumu: {{name}}",
+    "editTitle": "Upraviť prijatú sumu",
+    "source": "Príjem: {{name}}",
+    "amount": "Prijatá suma",
+    "date": "Dátum prijatia",
+    "dateHint": "Do rozpočtu sa ráta, čo príde od {{from}} do {{to}}.",
+    "note": "Poznámka",
+    "noteHint": "Nepovinné, napr. za čo platba prišla.",
+    "submitAdd": "Zapísať",
+    "delete": "Zmazať záznam",
+    "deleteConfirm": "Naozaj zmazať tento záznam?",
+    "deleteYes": "Áno, zmazať",
+    "deleteNo": "Nie, ponechať"
+  },
+  "windfall": {
+    "label": "Ako rozdeliť nepravidelný príjem navyše",
+    "split": "{{savings}} sporenie / {{spending}} míňanie",
+    "allSpending": "všetko na míňanie",
+    "allSavings": "všetko do sporenia",
+    "hint": "Platí pre sumu nad istý príjem, ktorá zostane po pokrytí fixných výdavkov."
   }
 }

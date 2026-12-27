@@ -1,7 +1,7 @@
 import type { BudgetResult, Suggestion } from '../../core/budget'
 import type { Cents } from '../../core/money'
 import { parseAmount } from '../../core/money'
-import type { IsoDate } from '../../core/period'
+import { addDays, type IsoDate } from '../../core/period'
 import { DEFAULT_CATEGORY_KEYS, DEFAULT_CATEGORY_SETUP, type DefaultCategoryKey, type Frequency, type IncomeSource } from '../../core/types'
 import type { CategoryRow, ExpenseRow, RecurringRow } from '../../data/types'
 
@@ -22,6 +22,9 @@ export type ValidationError =
   | 'date'
   | 'datePast'
   | 'savedOverTarget'
+  | 'dateFuture'
+  | 'dateTooOld'
+  | 'noteTooLong'
 
 export type Result<T> = { ok: true; value: T } | { ok: false; error: ValidationError }
 
@@ -66,6 +69,29 @@ export function validateSaved(raw: string, targetCents: Cents | null): Result<Ce
   if (targetCents !== null && saved.value > targetCents) return fail('savedOverTarget')
   return saved
 }
+
+export const MAX_NOTE_LENGTH = 200
+export const RECEIPT_MAX_AGE_DAYS = 366
+
+export function minReceiptDate(today: IsoDate): IsoDate {
+  return addDays(today, -RECEIPT_MAX_AGE_DAYS)
+}
+
+export function validateReceiptDate(raw: string, today: IsoDate): Result<IsoDate> {
+  const text = raw.trim()
+  if (!text) return fail('required')
+  if (!isIsoDate(text)) return fail('date')
+  if (text > today) return fail('dateFuture')
+  if (text < minReceiptDate(today)) return fail('dateTooOld')
+  return ok(text)
+}
+
+export function validateNote(raw: string): Result<string> {
+  const note = raw.trim().replace(/\s+/g, ' ')
+  return note.length > MAX_NOTE_LENGTH ? fail('noteTooLong') : ok(note)
+}
+
+export const WINDFALL_STEP = 5
 
 export function clampPayday(day: number): number {
   if (!Number.isFinite(day)) return DEFAULT_PAYDAY

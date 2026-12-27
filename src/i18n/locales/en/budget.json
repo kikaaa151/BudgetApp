@@ -2,7 +2,10 @@
   "validation": {
     "amountNegative": "The amount can't be negative. Enter 0 or more.",
     "datePast": "The deadline must be in the future. Pick a later date or leave the field empty.",
-    "savedOverTarget": "The saved amount is higher than the target. Raise the target or correct the saved amount."
+    "savedOverTarget": "The saved amount is higher than the target. Raise the target or correct the saved amount.",
+    "dateFuture": "The date can't be in the future. Record the amount once it arrives.",
+    "dateTooOld": "The date is too old. Enter a date from the last year.",
+    "noteTooLong": "The note can have at most 200 characters."
   },
   "income": {
     "title": "Income",
@@ -64,7 +67,14 @@
       "add": "Set up emergency fund",
       "editTitle": "Edit emergency fund",
       "target": "Target amount",
-      "targetHint": "A common rule is 3 to 6 months of expenses."
+      "size": "Size of the emergency fund",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} months",
+      "recommended": "recommended",
+      "custom": "Custom amount",
+      "essentialHint": "Essential expenses = fixed costs + food, transport, health. Currently {{amount}} a month.",
+      "monthsMeta_one": "{{count}} month of essential expenses",
+      "monthsMeta_other": "{{count}} months of essential expenses"
     },
     "goal": {
       "title": "Goals",
@@ -137,5 +147,37 @@
       "goals": "Goals and emergency fund",
       "categories": "Categories"
     }
+  },
+  "receipts": {
+    "title": "Irregular income this period",
+    "period": "Period {{from}} – {{to}}.",
+    "rule": "The budget only counts the sure amount. Anything extra first covers fixed costs the sure income doesn't cover. The rest is split by the ratio in the Savings section.",
+    "expected": "Sure amount {{amount}}",
+    "extra": "{{amount}} extra",
+    "missing": "{{amount}} short of the sure amount",
+    "none": "Nothing recorded this period yet.",
+    "listLabel": "Received amounts: {{name}}",
+    "noNote": "No note",
+    "add": "Record received amount",
+    "addFor": "Record received amount: {{name}}",
+    "editTitle": "Edit received amount",
+    "source": "Income: {{name}}",
+    "amount": "Amount received",
+    "date": "Date received",
+    "dateHint": "The budget counts what arrives from {{from}} to {{to}}.",
+    "note": "Note",
+    "noteHint": "Optional, e.g. what the payment was for.",
+    "submitAdd": "Record",
+    "delete": "Delete entry",
+    "deleteConfirm": "Really delete this entry?",
+    "deleteYes": "Yes, delete",
+    "deleteNo": "No, keep it"
+  },
+  "windfall": {
+    "label": "How to split extra irregular income",
+    "split": "{{savings}} savings / {{spending}} spending",
+    "allSpending": "all to spending",
+    "allSavings": "all to savings",
+    "hint": "Applies to the amount above the sure income that is left after fixed costs are covered."
   }
 }

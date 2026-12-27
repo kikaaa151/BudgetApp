@@ -8,10 +8,34 @@ import {
   incomeType,
   validateAmount,
   validateName,
+  validateNote,
+  validateReceiptDate,
   validateSaved,
   validateTargetDate,
   usefulSuggestions,
 } from './forms'
+
+describe('validateReceiptDate', () => {
+  it('accepts today and dates up to a year back', () => {
+    expect(validateReceiptDate('2026-12-27', '2026-12-27')).toEqual({ ok: true, value: '2026-12-27' })
+    expect(validateReceiptDate('2025-12-26', '2026-12-27').ok).toBe(true)
+  })
+  it('rejects empty, invalid, future and too old dates', () => {
+    expect(validateReceiptDate('', '2026-12-27')).toEqual({ ok: false, error: 'required' })
+    expect(validateReceiptDate('2026-02-30', '2026-12-27')).toEqual({ ok: false, error: 'date' })
+    expect(validateReceiptDate('2026-12-28', '2026-12-27')).toEqual({ ok: false, error: 'dateFuture' })
+    expect(validateReceiptDate('2025-12-25', '2026-12-27')).toEqual({ ok: false, error: 'dateTooOld' })
+  })
+})
+
+describe('validateNote', () => {
+  it('is optional, trims and allows at most 200 chars', () => {
+    expect(validateNote('  ')).toEqual({ ok: true, value: '' })
+    expect(validateNote(' Peter,  4 h ')).toEqual({ ok: true, value: 'Peter, 4 h' })
+    expect(validateNote('a'.repeat(200)).ok).toBe(true)
+    expect(validateNote('a'.repeat(201))).toEqual({ ok: false, error: 'noteTooLong' })
+  })
+})
 
 describe('validateName', () => {
   it('trims and collapses whitespace', () => {

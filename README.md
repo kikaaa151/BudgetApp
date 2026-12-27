@@ -30,12 +30,15 @@ príjem      = pravidelné + nepravidelné (istá suma) + ročné / 12 (nadol)
 fixné       = mesačné + ročné / 12 (nahor)
 sporenie    = príjem × % (zaokrúhlené na cent)
 na míňanie  = príjem − fixné − sporenie
+prebytok    = prijaté nepravidelné − istá suma  →  nekryté fixné, potom 70 % sporenie / 30 % míňanie
 ```
 
 - **Rozdelenie medzi kategórie:** váha = priorita (nízka 1, stredná 2, vysoká 3) × podiel kategórie. Kategória dostane väčšiu z hodnôt *vážený podiel* alebo *minimum*. Súčet limitov sedí na cent (metóda najväčšieho zvyšku).
 - **Keď sa % nedá dosiahnuť,** appka použije najvyššie reálne % a ponúkne zmeny: znížiť sporenie, znížiť minimá, znížiť fixné výdavky alebo o koľko by musel stúpnuť príjem. Záporné limity nevzniknú.
 - **Počas obdobia:** denný limit = zostatok ÷ zvyšné dni. Prečerpanie kategórie sa dorovná z kategórií s nízkou, potom strednou prioritou; upozornenia a percentá sa počítajú z upraveného limitu (vyčerpaný darca je označený).
-- **Sporenie po cieľoch:** najprv ciele s termínom (potrebná mesačná suma), potom rezerva, potom ostatné ciele.
+- **Sporenie po cieľoch:** 1) mini rezerva vo výške 1 mesiaca nevyhnutných výdavkov, 2) ciele s termínom (potrebná mesačná suma), 3) zvyšok rezervy, 4) ciele bez termínu, 5) navyše ciele s termínom. Keď sa termín nedá stihnúť, appka ukáže, koľko mesačne chýba a kedy by sa cieľ pri súčasnom tempe dosiahol.
+- **Rezerva:** predvolene 3 mesiace *nevyhnutných výdavkov* (fixné + jedlo, doprava, zdravie), nie príjmu. Na výber 1, 3 alebo 6 mesiacov alebo vlastná suma; pri nepravidelnom príjme appka odporučí 6.
+- **Nepravidelný príjem:** rozpočet počíta iba s istou sumou. Keď v období reálne príde viac, prebytok najprv dorovná fixné výdavky, ktoré istý príjem nepokryje, a zvyšok sa rozdelí 70 % sporenie / 30 % míňanie (pomer sa dá meniť 0–100 %).
 - Obdobie začína dňom výplaty; ak výplata pripadne na 29.–31., v kratších mesiacoch sa berie posledný deň.
 
 Testy pokrývajú nulový príjem, fixné > príjem, 0 % a 80 %, zaokrúhľovanie, február, prelom roka a zhodu `príjem = fixné + sporenie + Σ limitov` na 500 náhodných rozpočtoch.
@@ -106,7 +109,9 @@ Prístup k dátam ide cez rozhranie `Repository` ([src/data/repository.ts](src/d
 supabase/
   config.toml                                  # auth: e-mail, GitHub, Google, redirect URL
   migrations/20261227000000_init.sql           # tabuľky, RLS, keep_newest trigger, pg_cron
+  migrations/20261227020000_windfall_reserve.sql # income_receipts, profiles.windfall_savings_pct, goals.reserve_months
   tests/database/rls.test.sql                  # 48 pgTAP testov: cudzie dáta sa nedajú čítať ani meniť
+  tests/database/income_receipts.test.sql      # 15 pgTAP testov pre prijaté nepravidelné príjmy
   functions/delete-account/index.ts            # zmazanie účtu (secret key iba na serveri)
 ```
 

@@ -120,15 +120,21 @@ for (const theme of themes) {
     await shot('3-savings')
     await next()
 
-    // 4 goals
+    // 4 goals: reserve preselects the recommended 6 months (irregular income); custom amount shows validation
     await page.getByText('Krok 4 z 5').waitFor()
     await button('Nastaviť rezervu').click()
+    await page.getByRole('radio', { name: /^6 mesiacov · odporúčané/ }).waitFor()
+    if (!(await page.getByRole('radio', { name: /^6 mesiacov · odporúčané/ }).isChecked())) throw new Error('recommended reserve not preselected')
+    await shot('4-reserve')
+    await page.getByLabel('Vlastná suma').check()
     await page.getByLabel('Cieľová suma rezervy').fill('5000')
     await page.getByLabel('Už nasporené').fill('6000')
     await button('Nastaviť rezervu').last().click()
     await shot('4-goals-error')
+    await page.getByRole('radio', { name: /^6 mesiacov/ }).check()
     await page.getByLabel('Už nasporené').fill('500')
     await button('Nastaviť rezervu').last().click()
+    await page.getByText(/6 mesiacov nevyhnutných výdavkov/).waitFor()
     await button('Pridať cieľ').click()
     await page.getByLabel('Názov cieľa').fill('Dovolenka')
     await page.getByLabel('Cieľová suma', { exact: true }).fill('1200')
