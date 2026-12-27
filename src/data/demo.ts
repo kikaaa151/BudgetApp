@@ -1,6 +1,7 @@
+import { dueItems, paymentId } from '../core/cash'
 import { addDays, periodFor, previousPeriods, type IsoDate } from '../core/period'
 import { DEFAULT_CATEGORY_KEYS, DEFAULT_CATEGORY_SETUP, type DefaultCategoryKey } from '../core/types'
-import type { AppData, CategoryRow, ExpenseRow } from './types'
+import type { AppData, CategoryRow, ExpenseRow, FixedRow } from './types'
 
 export const DEMO_PAYDAY = 2
 
@@ -84,9 +85,19 @@ export function buildDemoData(today: IsoDate): AppData {
     source: 'manual',
     recurringId: null,
     importHash: null,
+    accountId: amountCents < 1_500 && key === 'food' ? 'demo-acc-cash' : 'demo-acc-bank',
+    balanceAt: null,
   })
 
   const current = periodFor(today, DEMO_PAYDAY)
+  const fixed: FixedRow[] = [
+    { ...row('demo-fix-rent'), name: 'Nájom 2-izbový byt, Ružinov', amountCents: 65_000, frequency: 'monthly', dueDay: 5, dueMonth: null },
+    { ...row('demo-fix-energy'), name: 'Elektrina a plyn – ZSE', amountCents: 9_460, frequency: 'monthly', dueDay: 15, dueMonth: null },
+    { ...row('demo-fix-internet'), name: 'Internet Orange Optik', amountCents: 1_990, frequency: 'monthly', dueDay: 20, dueMonth: null },
+    { ...row('demo-fix-phone'), name: 'Mobil 4ka paušál', amountCents: 1_299, frequency: 'monthly', dueDay: 28, dueMonth: null },
+    { ...row('demo-fix-loan'), name: 'Splátka telefónu', amountCents: 2_450, frequency: 'monthly', dueDay: 1, dueMonth: null },
+    { ...row('demo-fix-insurance'), name: 'PZP a havarijné poistenie auta', amountCents: 31_200, frequency: 'yearly', dueDay: 10, dueMonth: 3 },
+  ]
   const expenses: ExpenseRow[] = CURRENT.map(([day, key, cents, text], i) => [addDays(current.start, day), key, cents, text, i] as const)
     .filter(([date]) => date <= today)
     .map(([date, key, cents, text, i]) => expense(`demo-exp-c${i}`, date, key, cents, text))
@@ -132,15 +143,25 @@ export function buildDemoData(today: IsoDate): AppData {
         amountCents: [12_000, 12_500][i]!,
         receivedOn,
         note: ['Doučovanie – Peter, 4 hodiny', 'Doučovanie – Ema, príprava na maturitu'][i]!,
+        accountId: 'demo-acc-bank',
+        balanceAt: null,
       })),
-    fixed_expenses: [
-      { ...row('demo-fix-rent'), name: 'Nájom 2-izbový byt, Ružinov', amountCents: 65_000, frequency: 'monthly' },
-      { ...row('demo-fix-energy'), name: 'Elektrina a plyn – ZSE', amountCents: 9_460, frequency: 'monthly' },
-      { ...row('demo-fix-internet'), name: 'Internet Orange Optik', amountCents: 1_990, frequency: 'monthly' },
-      { ...row('demo-fix-phone'), name: 'Mobil 4ka paušál', amountCents: 1_299, frequency: 'monthly' },
-      { ...row('demo-fix-loan'), name: 'Splátka telefónu', amountCents: 2_450, frequency: 'monthly' },
-      { ...row('demo-fix-insurance'), name: 'PZP a havarijné poistenie auta', amountCents: 31_200, frequency: 'yearly' },
+    accounts: [
+      { ...row('demo-acc-bank'), name: 'Bežný účet Tatra banka', kind: 'bank', balanceCents: 61_240, asOf: stamp },
+      { ...row('demo-acc-cash'), name: 'Hotovosť v peňaženke', kind: 'cash', balanceCents: 3_820, asOf: stamp },
     ],
+    fixed_expenses: fixed,
+    fixed_payments: dueItems(fixed, [], current, today)
+      .filter((item) => item.dueDate < today)
+      .map((item) => ({
+        ...row(paymentId(item.fixedId, item.dueDate)),
+        fixedId: item.fixedId,
+        dueDate: item.dueDate,
+        amountCents: item.amountCents,
+        paidOn: item.dueDate,
+        accountId: 'demo-acc-bank',
+        balanceAt: null,
+      })),
     categories,
     goals: [
       {

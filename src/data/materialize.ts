@@ -1,13 +1,15 @@
 import { dueOccurrences } from '../core/recurring'
 import type { IsoDate } from '../core/period'
+import { balanceLink } from './accounts'
 import type { AppData, ExpenseRow, RecurringRow } from './types'
 
 export function materializeRecurring(
-  data: Pick<AppData, 'recurring_payments' | 'expenses'>,
+  data: Pick<AppData, 'recurring_payments' | 'expenses'> & Partial<Pick<AppData, 'accounts'>>,
   today: IsoDate,
   stamp: string,
 ): { expenses: ExpenseRow[]; recurring: RecurringRow[] } {
   const existing = new Set(data.expenses.map((e) => e.id))
+  const accounts = data.accounts ?? []
   const expenses: ExpenseRow[] = []
   const recurring: RecurringRow[] = []
   for (const rule of data.recurring_payments) {
@@ -27,6 +29,7 @@ export function materializeRecurring(
         source: 'recurring',
         recurringId: rule.id,
         importHash: null,
+        ...balanceLink(accounts, date, stamp, { mode: 'statement' }),
       })
     }
     recurring.push({ ...rule, occurrences: rule.occurrences + dates.length, updatedAt: stamp })

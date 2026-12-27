@@ -21,10 +21,29 @@ export interface Profile {
 }
 
 export type IncomeRow = IncomeSource & Row
-export type FixedRow = FixedExpense & Row
+export type FixedRow = FixedExpense & Row & { dueDay: number; dueMonth: number | null }
 export type CategoryRow = CategoryConfig & Row
 
-export interface IncomeReceiptRow extends Row {
+interface BalanceLink {
+  accountId: string | null
+  balanceAt: string | null
+}
+
+export interface AccountRow extends Row {
+  name: string
+  kind: 'bank' | 'cash'
+  balanceCents: Cents
+  asOf: string
+}
+
+export interface FixedPaymentRow extends Row, BalanceLink {
+  fixedId: string
+  dueDate: IsoDate
+  amountCents: Cents
+  paidOn: IsoDate
+}
+
+export interface IncomeReceiptRow extends Row, BalanceLink {
   sourceId: string
   amountCents: Cents
   receivedOn: IsoDate
@@ -40,7 +59,7 @@ export interface GoalRow extends Row {
   reserveMonths: 1 | 3 | 6 | null
 }
 
-export interface ExpenseRow extends Row {
+export interface ExpenseRow extends Row, BalanceLink {
   amountCents: Cents
   description: string
   categoryId: string
@@ -76,9 +95,11 @@ export interface ClosureRow extends Row {
 }
 
 export interface Tables {
+  accounts: AccountRow
   income_sources: IncomeRow
   income_receipts: IncomeReceiptRow
   fixed_expenses: FixedRow
+  fixed_payments: FixedPaymentRow
   categories: CategoryRow
   goals: GoalRow
   expenses: ExpenseRow
@@ -99,6 +120,8 @@ export const TABLES: readonly TableName[] = [
   'expenses',
   'classifier_corrections',
   'period_closures',
+  'accounts',
+  'fixed_payments',
 ]
 
 export type AppData = { profile: Profile | null } & { [K in TableName]: Tables[K][] }
@@ -106,9 +129,11 @@ export type AppData = { profile: Profile | null } & { [K in TableName]: Tables[K
 export function emptyData(): AppData {
   return {
     profile: null,
+    accounts: [],
     income_sources: [],
     income_receipts: [],
     fixed_expenses: [],
+    fixed_payments: [],
     categories: [],
     goals: [],
     expenses: [],

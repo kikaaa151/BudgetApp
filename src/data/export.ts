@@ -1,6 +1,6 @@
 import type { AppData } from './types'
 
-export const EXPORT_SCHEMA_VERSION = 2
+export const EXPORT_SCHEMA_VERSION = 3
 export const CSV_BOM = '\uFEFF'
 export const CSV_HEADER = ['date', 'amount', 'description', 'category', 'source'] as const
 

@@ -13,6 +13,8 @@ function expense(patch: Partial<ExpenseRow>): ExpenseRow {
     source: 'manual',
     recurringId: null,
     importHash: null,
+    accountId: null,
+    balanceAt: null,
     ...patch,
   }
 }

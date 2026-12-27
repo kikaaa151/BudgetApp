@@ -1,4 +1,5 @@
 import { computeBudget } from '../core/budget'
+import { cashForecast, dueItems, type CashForecast, type DueItem } from '../core/cash'
 import { computePace, sortByUsage, type CategoryPace, type PaceResult } from '../core/pacing'
 import { periodFor, type IsoDate, type Period } from '../core/period'
 import {
@@ -12,12 +13,23 @@ import { spendingTrend, type TrendPoint } from '../core/trend'
 import type { BudgetInput, Priority } from '../core/types'
 import { applyWindfall, DEFAULT_WINDFALL_SAVINGS_PCT, type PeriodBudget } from '../core/windfall'
 import type { AppData, ExpenseRow, GoalRow } from './types'
+import { balances } from './accounts'
+
+export interface CashState {
+  balances: Map<string, number>
+  totalBalanceCents: number
+  items: DueItem[]
+  forecast: CashForecast
+  balanceAsOf: string | null
+}
 
 export interface Dashboard {
   input: BudgetInput
   budget: PeriodBudget
   period: Period
   pace: PaceResult
+  todayCents: number
+  cash: CashState | null
   categoriesByUsage: CategoryPace[]
   essentialMonthlyCents: number
   recommendedReserveMonths: number
@@ -50,6 +62,15 @@ export function effectiveGoals(goals: readonly GoalRow[], essentialMonthly: numb
   )
 }
 
+export function cashState(data: AppData, period: Period, today: IsoDate): CashState | null {
+  if (!data.accounts.length) return null
+  const all = balances(data)
+  const totalBalanceCents = [...all.values()].reduce((s, b) => s + b, 0)
+  const items = dueItems(data.fixed_expenses, data.fixed_payments, period, today)
+  const asOf = data.accounts.map((a) => a.asOf).sort()[0] ?? null
+  return { balances: all, totalBalanceCents, items, forecast: cashForecast(totalBalanceCents, items, today, period), balanceAsOf: asOf }
+}
+
 export function buildDashboard(data: AppData, today: IsoDate): Dashboard {
   const payday = data.profile?.payday ?? 1
   const input = budgetInput(data)
@@ -74,11 +95,14 @@ export function buildDashboard(data: AppData, today: IsoDate): Dashboard {
     .slice(0, 5)
   const essential = essentialMonthlyCents(base.fixedCents, base.allocations, data.categories)
   const goals = effectiveGoals(data.goals, essential)
+  const cash = cashState(data, period, today)
   return {
     input,
     budget,
     period,
     pace,
+    todayCents: cash ? Math.min(pace.dailyCents, cash.forecast.dailyCents) : pace.dailyCents,
+    cash,
     categoriesByUsage: sortByUsage(pace.categories),
     essentialMonthlyCents: essential,
     recommendedReserveMonths: recommendedReserveMonths(data.income_sources.some((s) => s.kind === 'irregular')),

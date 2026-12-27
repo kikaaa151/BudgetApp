@@ -12,6 +12,7 @@ const cents = z.number().int().min(0).max(MAX_CENTS)
 const positiveCents = z.number().int().min(1).max(MAX_CENTS)
 const frequency = z.enum(['monthly', 'yearly'])
 const row = { id, updatedAt: stamp }
+const balanceLink = { accountId: id.nullable(), balanceAt: stamp.nullable() }
 
 const profile = z.object({
   payday: z.number().int().min(1).max(31),
@@ -25,8 +26,17 @@ const profile = z.object({
 
 const tables = {
   income_sources: z.object({ ...row, name: z.string().min(1).max(100), amountCents: cents, frequency, kind: z.enum(['regular', 'irregular']) }),
-  income_receipts: z.object({ ...row, sourceId: id, amountCents: positiveCents, receivedOn: isoDate, note: z.string().max(200) }),
-  fixed_expenses: z.object({ ...row, name: z.string().min(1).max(100), amountCents: cents, frequency }),
+  income_receipts: z.object({ ...row, ...balanceLink, sourceId: id, amountCents: positiveCents, receivedOn: isoDate, note: z.string().max(200) }),
+  accounts: z.object({ ...row, name: z.string().min(1).max(100), kind: z.enum(['bank', 'cash']), balanceCents: z.number().int().min(-MAX_CENTS).max(MAX_CENTS), asOf: stamp }),
+  fixed_payments: z.object({ ...row, ...balanceLink, fixedId: id, dueDate: isoDate, amountCents: cents, paidOn: isoDate }),
+  fixed_expenses: z.object({
+    ...row,
+    name: z.string().min(1).max(100),
+    amountCents: cents,
+    frequency,
+    dueDay: z.number().int().min(1).max(31),
+    dueMonth: z.number().int().min(1).max(12).nullable(),
+  }),
   categories: z.object({
     ...row,
     key: z.enum(DEFAULT_CATEGORY_KEYS).optional(),
@@ -46,6 +56,7 @@ const tables = {
   }),
   expenses: z.object({
     ...row,
+    ...balanceLink,
     amountCents: positiveCents,
     description: z.string().max(200),
     categoryId: id,
@@ -84,6 +95,8 @@ const backupSchema = z.object({
     profile: profile.nullable(),
     income_sources: z.array(tables.income_sources),
     income_receipts: z.array(tables.income_receipts),
+    accounts: z.array(tables.accounts),
+    fixed_payments: z.array(tables.fixed_payments),
     fixed_expenses: z.array(tables.fixed_expenses),
     categories: z.array(tables.categories),
     goals: z.array(tables.goals),
@@ -105,6 +118,26 @@ export interface ParsedBackup {
 export type BackupResult = { ok: true; backup: ParsedBackup } | { ok: false; error: BackupError; detail?: string }
 
 type Json = Record<string, unknown>
+
+function migrateV2(raw: Json): Json {
+  const data = (raw.data ?? {}) as Json
+  const payday = ((data.profile as Json | null | undefined)?.payday as number | undefined) ?? 1
+  const unlinked = (rows: unknown) => (Array.isArray(rows) ? rows.map((r: Json) => ({ accountId: null, balanceAt: null, ...r })) : rows)
+  return {
+    ...raw,
+    schemaVersion: 3,
+    data: {
+      ...data,
+      accounts: data.accounts ?? [],
+      fixed_payments: data.fixed_payments ?? [],
+      fixed_expenses: Array.isArray(data.fixed_expenses)
+        ? data.fixed_expenses.map((f: Json) => ({ dueDay: payday, dueMonth: f.frequency === 'yearly' ? 1 : null, ...f }))
+        : data.fixed_expenses,
+      expenses: unlinked(data.expenses),
+      income_receipts: unlinked(data.income_receipts),
+    },
+  }
+}
 
 function migrateV1(raw: Json): Json {
   const data = (raw.data ?? {}) as Json
@@ -129,7 +162,8 @@ export function parseBackup(text: string): BackupResult {
     return { ok: false, error: 'json' }
   }
   const version = (raw as { schemaVersion?: unknown } | null)?.schemaVersion
-  if (version === 1) raw = migrateV1(raw as Json)
+  if (version === 1) raw = migrateV2(migrateV1(raw as Json))
+  else if (version === 2) raw = migrateV2(raw as Json)
   else if (version !== EXPORT_SCHEMA_VERSION) return { ok: false, error: 'version', detail: String(version ?? '') }
 
   const parsed = backupSchema.safeParse(raw)
@@ -146,11 +180,16 @@ export function parseBackup(text: string): BackupResult {
   const categoryIds = new Set(data.categories.map((c) => c.id))
   const recurringIds = new Set(data.recurring_payments.map((r) => r.id))
   const incomeIds = new Set(data.income_sources.map((s) => s.id))
+  const fixedIds = new Set(data.fixed_expenses.map((f) => f.id))
+  const accountIds = new Set(data.accounts.map((a) => a.id))
+  const badAccount = (r: { id: string; accountId: string | null }) => r.accountId !== null && !accountIds.has(r.accountId)
   const broken =
     data.expenses.find((e) => !categoryIds.has(e.categoryId) || (e.recurringId !== null && !recurringIds.has(e.recurringId))) ??
     data.recurring_payments.find((r) => !categoryIds.has(r.categoryId)) ??
     data.classifier_corrections.find((c) => !categoryIds.has(c.categoryId)) ??
-    data.income_receipts.find((r) => !incomeIds.has(r.sourceId))
+    data.income_receipts.find((r) => !incomeIds.has(r.sourceId)) ??
+    data.fixed_payments.find((p) => !fixedIds.has(p.fixedId)) ??
+    [...data.expenses, ...data.income_receipts, ...data.fixed_payments].find(badAccount)
   if (broken) return { ok: false, error: 'references', detail: broken.id }
 
   const counts = Object.fromEntries(TABLES.map((t) => [t, data[t].length])) as Record<TableName, number>
