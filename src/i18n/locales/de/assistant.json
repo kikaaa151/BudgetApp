@@ -1,0 +1,78 @@
+{
+  "format": {
+    "pct": "{{value}} %"
+  },
+  "deficit": "Dein Einkommen deckt gerade nicht einmal die Fixkosten, deshalb bleibt für laufende Ausgaben nichts übrig. Es fehlen {{shortfall}}.",
+  "afford": {
+    "yes": "Ja, {{amount}} kannst du dir leisten. Danach bleiben dir {{left}}, also {{daily}} pro Tag.",
+    "yesCategory": "Ja, {{amount}} kannst du dir leisten. In {{category}} bleiben dir danach {{left}}, also {{daily}} pro Tag.",
+    "tight": "Das geht, wird aber knapp. Nach {{amount}} bleiben dir {{left}} und nur noch {{daily}} pro Tag.",
+    "tightCategory": "Das geht, wird aber knapp. Nach {{amount}} bleiben dir in {{category}} noch {{left}}, also {{daily}} pro Tag.",
+    "no": "Lieber nicht. Bis zum Ende des Zeitraums hast du noch {{available}}, das reicht nicht für {{amount}}.",
+    "noCategory": "Lieber nicht. In {{category}} hast du noch {{available}}, das reicht nicht für {{amount}}."
+  },
+  "category": {
+    "left": "In {{category}} bleiben dir {{left}}, das sind {{daily}} pro Tag.",
+    "warning": "Du hast schon {{used}} des Limits verbraucht.",
+    "exceeded": "Das Limit in dieser Kategorie ist bereits überschritten."
+  },
+  "today": "Heute kannst du {{daily}} ausgeben. Tage bis zum Ende des Zeitraums: {{days}}.",
+  "week": "Für die nächste Woche hast du {{weekly}} zur Verfügung.",
+  "totalLeft": "Bis zum Ende des Zeitraums bleiben dir {{left}}. Ausgegeben hast du {{spent}} von {{limit}}.",
+  "whatif": {
+    "savings": {
+      "ok": "Bei {{pct}} Sparquote würdest du monatlich {{savings}} zurücklegen und {{spendable}} zum Ausgeben haben.",
+      "reduced": "{{pct}} Sparquote ist mit deinen Mindestausgaben nicht möglich. Realistisch sind höchstens {{max}}: monatlich {{savings}} gespart und {{spendable}} zum Ausgeben.",
+      "belowMinimums": "Sparen ist gerade nicht möglich, das Geld nach den Fixkosten deckt nicht einmal die Mindestbeträge der Kategorien. Realistisch sind höchstens {{max}}.",
+      "deficit": "Sparen ist gerade nicht möglich, dein Einkommen deckt nicht einmal die Fixkosten. Realistisch sind höchstens {{max}}.",
+      "capped": "Die höchste einstellbare Sparquote ist {{max}}."
+    },
+    "income": {
+      "ok": "Mit einem Einkommen von {{income}} würdest du monatlich {{savings}} sparen ({{pct}}) und {{spendable}} zum Ausgeben haben.",
+      "reduced": "Mit einem Einkommen von {{income}} wären {{requested}} Sparquote nicht möglich, realistisch wären höchstens {{max}}. Du würdest monatlich {{savings}} sparen und {{spendable}} zum Ausgeben haben.",
+      "belowMinimums": "Mit einem Einkommen von {{income}} würde das Geld nach den Fixkosten die Mindestbeträge der Kategorien nicht decken. Es würden {{shortfall}} fehlen.",
+      "deficit": "Mit einem Einkommen von {{income}} wären nicht einmal die Fixkosten gedeckt. Es würden {{shortfall}} fehlen."
+    },
+    "diff": {
+      "more": "Das sind {{diff}} mehr zum Ausgeben als jetzt.",
+      "less": "Das sind {{diff}} weniger zum Ausgeben als jetzt.",
+      "same": "Dein Geld zum Ausgeben bliebe gleich."
+    }
+  },
+  "savings": {
+    "planned": "In diesem Zeitraum sind {{savings}} Sparen geplant ({{pct}}).",
+    "none": "In diesem Zeitraum ist kein Sparen geplant.",
+    "reduced": "Eingestellt sind {{requested}}, realistisch sind aber {{pct}}.",
+    "total": "Insgesamt hast du bisher {{saved}} zurückgelegt."
+  },
+  "help": {
+    "intro": "Du kannst mich zum Beispiel fragen:",
+    "example1": "Kann ich mir etwas für 60 € kaufen?",
+    "example2": "Wie viel bleibt für Essen?",
+    "example3": "Wie viel kann ich heute ausgeben?",
+    "example4": "Wie viel bleibt mir diesen Monat?",
+    "example5": "Was wäre, wenn ich 30 % spare?",
+    "example6": "Was wäre, wenn ich 200 € mehr verdiene?"
+  },
+  "screen": {
+    "title": "Assistent",
+    "inputLabel": "Frage",
+    "placeholder": "Z. B. Kann ich mir etwas für 60 € kaufen?",
+    "send": "Senden",
+    "example1": "Wie viel kann ich heute ausgeben?",
+    "example2": "Wie viel bleibt für Essen?",
+    "example3": "Was wäre, wenn ich 30 % spare?",
+    "empty": "Frag etwas zu deinem Budget, zum Beispiel ob du dir etwas leisten kannst oder wie viel dir noch bleibt.",
+    "disclaimer": "Die Antworten werden aus deinem Budget berechnet und sind keine Finanzberatung.",
+    "llm": {
+      "title": "Natürlichere Antworten (optional)",
+      "description": "Mit deiner Zustimmung wird einmalig ein kleines Sprachmodell (~{{mb}} MB) in deinen Browser geladen. Es formuliert die Antworten nur um, rechnet nichts und ändert keine Daten.",
+      "download": "Modell herunterladen (~{{mb}} MB)",
+      "cancel": "Abbrechen",
+      "downloading": "Modell wird geladen… {{pct}} %",
+      "ready": "Das Modell ist bereit. Die Antworten klingen jetzt natürlicher.",
+      "unsupported": "Dieser Browser unterstützt kein WebGPU. Der Assistent funktioniert weiterhin ohne Modell.",
+      "error": "Das Modell konnte nicht geladen werden. Der Assistent funktioniert weiterhin ohne Modell."
+    }
+  }
+}

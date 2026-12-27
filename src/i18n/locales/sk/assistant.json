@@ -1,0 +1,78 @@
+{
+  "format": {
+    "pct": "{{value}} %"
+  },
+  "deficit": "Príjem teraz nepokryje ani pevné výdavky, takže na bežné míňanie nič nezostáva. Chýba {{shortfall}}.",
+  "afford": {
+    "yes": "Áno, {{amount}} si môžeš dovoliť. Potom ti zostane {{left}} a denne budeš mať {{daily}}.",
+    "yesCategory": "Áno, {{amount}} si môžeš dovoliť. V kategórii {{category}} ti potom zostane {{left}}, teda {{daily}} na deň.",
+    "tight": "Dá sa to, ale bude to tesné. Po výdavku {{amount}} ti zostane {{left}} a denne už len {{daily}}.",
+    "tightCategory": "Dá sa to, ale bude to tesné. V kategórii {{category}} ti po výdavku {{amount}} zostane {{left}}, teda {{daily}} na deň.",
+    "no": "Teraz radšej nie. Do konca obdobia ti zostáva {{available}}, čo na {{amount}} nestačí.",
+    "noCategory": "Teraz radšej nie. V kategórii {{category}} ti zostáva {{available}}, čo na {{amount}} nestačí."
+  },
+  "category": {
+    "left": "V kategórii {{category}} ti zostáva {{left}}, to je {{daily}} na deň.",
+    "warning": "Z limitu máš minuté už {{used}}.",
+    "exceeded": "Limit v tejto kategórii je už prekročený."
+  },
+  "today": "Dnes môžeš minúť {{daily}}. Dní do konca obdobia: {{days}}.",
+  "week": "Na najbližší týždeň máš k dispozícii {{weekly}}.",
+  "totalLeft": "Do konca obdobia ti zostáva {{left}}. Minuté máš {{spent}} z {{limit}}.",
+  "whatif": {
+    "savings": {
+      "ok": "Pri sporení {{pct}} by sa mesačne odložilo {{savings}} a na míňanie by zostalo {{spendable}}.",
+      "reduced": "Sporenie {{pct}} sa pri tvojich minimálnych výdavkoch nedá. Reálne maximum je {{max}}: mesačne by sa odložilo {{savings}} a na míňanie by zostalo {{spendable}}.",
+      "belowMinimums": "Sporiť sa teraz nedá, peniaze po pevných výdavkoch nepokryjú ani minimá kategórií. Reálne maximum je {{max}}.",
+      "deficit": "Sporiť sa teraz nedá, príjem nepokryje ani pevné výdavky. Reálne maximum je {{max}}.",
+      "capped": "Najvyššie sporenie, ktoré sa dá nastaviť, je {{max}}."
+    },
+    "income": {
+      "ok": "S príjmom {{income}} by sa mesačne odložilo {{savings}} ({{pct}}) a na míňanie by zostalo {{spendable}}.",
+      "reduced": "S príjmom {{income}} by sporenie {{requested}} nevyšlo, reálne maximum by bolo {{max}}. Mesačne by sa odložilo {{savings}} a na míňanie by zostalo {{spendable}}.",
+      "belowMinimums": "S príjmom {{income}} by peniaze po pevných výdavkoch nepokryli minimá kategórií. Chýbalo by {{shortfall}}.",
+      "deficit": "S príjmom {{income}} by si nepokryl ani pevné výdavky. Chýbalo by {{shortfall}}."
+    },
+    "diff": {
+      "more": "To je o {{diff}} viac na míňanie ako teraz.",
+      "less": "To je o {{diff}} menej na míňanie ako teraz.",
+      "same": "Na míňanie by sa nič nezmenilo."
+    }
+  },
+  "savings": {
+    "planned": "V tomto období máš naplánované sporenie {{savings}} ({{pct}}).",
+    "none": "V tomto období nemáš naplánované žiadne sporenie.",
+    "reduced": "Nastavené máš {{requested}}, reálne sa však dá {{pct}}.",
+    "total": "Celkovo máš zatiaľ odložené {{saved}}."
+  },
+  "help": {
+    "intro": "Môžeš sa ma opýtať napríklad:",
+    "example1": "Môžem si kúpiť niečo za 60 €?",
+    "example2": "Koľko mi ostalo na jedlo?",
+    "example3": "Koľko môžem dnes minúť?",
+    "example4": "Koľko mi ostalo tento mesiac?",
+    "example5": "Čo ak chcem šetriť 30 %?",
+    "example6": "Čo ak budem zarábať o 200 € viac?"
+  },
+  "screen": {
+    "title": "Asistent",
+    "inputLabel": "Otázka",
+    "placeholder": "Napr. Môžem si kúpiť niečo za 60 €?",
+    "send": "Poslať",
+    "example1": "Koľko môžem dnes minúť?",
+    "example2": "Koľko mi ostalo na jedlo?",
+    "example3": "Čo ak chcem šetriť 30 %?",
+    "empty": "Opýtaj sa na svoj rozpočet, napríklad či si môžeš niečo kúpiť alebo koľko ti ešte zostáva.",
+    "disclaimer": "Odpovede sú vypočítané z tvojho rozpočtu a nie sú finančným poradenstvom.",
+    "llm": {
+      "title": "Prirodzenejšie odpovede (voliteľné)",
+      "description": "Po tvojom súhlase sa do prehliadača jednorazovo stiahne malý jazykový model (~{{mb}} MB). Model len preformuluje text odpovedí, nič nepočíta a nemení žiadne údaje.",
+      "download": "Stiahnuť model (~{{mb}} MB)",
+      "cancel": "Zrušiť",
+      "downloading": "Sťahujem model… {{pct}} %",
+      "ready": "Model je pripravený. Odpovede budú znieť prirodzenejšie.",
+      "unsupported": "Tento prehliadač nepodporuje WebGPU. Asistent funguje ďalej bez modelu.",
+      "error": "Model sa nepodarilo načítať. Asistent funguje ďalej bez neho."
+    }
+  }
+}

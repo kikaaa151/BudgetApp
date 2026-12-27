@@ -1,0 +1,78 @@
+{
+  "format": {
+    "pct": "{{value}}%"
+  },
+  "deficit": "Your income doesn't cover your fixed costs right now, so there's nothing left for everyday spending. You're short {{shortfall}}.",
+  "afford": {
+    "yes": "Yes, you can afford {{amount}}. You'll have {{left}} left, which is {{daily}} a day.",
+    "yesCategory": "Yes, you can afford {{amount}}. You'll have {{left}} left in {{category}}, which is {{daily}} a day.",
+    "tight": "You can, but it will be tight. After spending {{amount}} you'll have {{left}} left and only {{daily}} a day.",
+    "tightCategory": "You can, but it will be tight. After spending {{amount}} you'll have {{left}} left in {{category}}, which is {{daily}} a day.",
+    "no": "Better not right now. You have {{available}} left until the end of the period, which isn't enough for {{amount}}.",
+    "noCategory": "Better not right now. You have {{available}} left in {{category}}, which isn't enough for {{amount}}."
+  },
+  "category": {
+    "left": "You have {{left}} left in {{category}}, which is {{daily}} a day.",
+    "warning": "You've already used {{used}} of the limit.",
+    "exceeded": "You've gone over the limit in this category."
+  },
+  "today": "You can spend {{daily}} today. Days left in this period: {{days}}.",
+  "week": "You have {{weekly}} for the coming week.",
+  "totalLeft": "You have {{left}} left until the end of the period. You've spent {{spent}} of {{limit}}.",
+  "whatif": {
+    "savings": {
+      "ok": "Saving {{pct}} would put aside {{savings}} a month and leave {{spendable}} for spending.",
+      "reduced": "Saving {{pct}} isn't possible with your minimum expenses. The realistic maximum is {{max}}: {{savings}} a month saved and {{spendable}} for spending.",
+      "belowMinimums": "Saving isn't possible right now, since the money left after fixed costs doesn't cover your category minimums. The realistic maximum is {{max}}.",
+      "deficit": "Saving isn't possible right now, since your income doesn't cover your fixed costs. The realistic maximum is {{max}}.",
+      "capped": "The highest savings rate you can set is {{max}}."
+    },
+    "income": {
+      "ok": "With an income of {{income}} you'd save {{savings}} a month ({{pct}}) and have {{spendable}} for spending.",
+      "reduced": "With an income of {{income}} saving {{requested}} wouldn't work, the realistic maximum would be {{max}}. You'd save {{savings}} a month and have {{spendable}} for spending.",
+      "belowMinimums": "With an income of {{income}} the money left after fixed costs wouldn't cover your category minimums. You'd be short {{shortfall}}.",
+      "deficit": "With an income of {{income}} you wouldn't cover your fixed costs. You'd be short {{shortfall}}."
+    },
+    "diff": {
+      "more": "That's {{diff}} more for spending than now.",
+      "less": "That's {{diff}} less for spending than now.",
+      "same": "Your spending money would stay the same."
+    }
+  },
+  "savings": {
+    "planned": "This period you plan to save {{savings}} ({{pct}}).",
+    "none": "You have no savings planned for this period.",
+    "reduced": "You set {{requested}}, but only {{pct}} is realistic.",
+    "total": "So far you've put aside {{saved}} in total."
+  },
+  "help": {
+    "intro": "You can ask me things like:",
+    "example1": "Can I buy something for €60?",
+    "example2": "How much is left for food?",
+    "example3": "How much can I spend today?",
+    "example4": "How much is left this month?",
+    "example5": "What if I save 30%?",
+    "example6": "What if I earn €200 more?"
+  },
+  "screen": {
+    "title": "Assistant",
+    "inputLabel": "Question",
+    "placeholder": "E.g. Can I buy something for €60?",
+    "send": "Send",
+    "example1": "How much can I spend today?",
+    "example2": "How much is left for food?",
+    "example3": "What if I save 30%?",
+    "empty": "Ask about your budget, for example whether you can afford something or how much you have left.",
+    "disclaimer": "Answers are calculated from your budget and are not financial advice.",
+    "llm": {
+      "title": "More natural answers (optional)",
+      "description": "With your consent, a small language model (~{{mb}} MB) is downloaded to your browser once. It only rephrases the answers and never calculates or changes any data.",
+      "download": "Download model (~{{mb}} MB)",
+      "cancel": "Cancel",
+      "downloading": "Downloading model… {{pct}}%",
+      "ready": "The model is ready. Answers will sound more natural.",
+      "unsupported": "This browser doesn't support WebGPU. The assistant keeps working without the model.",
+      "error": "The model couldn't be loaded. The assistant keeps working without it."
+    }
+  }
+}

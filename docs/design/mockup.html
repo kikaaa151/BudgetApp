@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Návrh vizuálneho smeru – Budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f5f2; --surface: #ffffff; --text: #1c1b19; --muted: #5d5a55; --line: #e3e0da; --line-strong: #cfcbc3;
+  --accent: #1e5a96; --accent-text: #ffffff; --accent-soft: #e6eef7;
+  --ok: #2c7a4b; --warn: #9a5800; --danger: #b3261e; --track: #ebe8e2;
+  --r-sm: 6px; --r-lg: 12px;
+  --fs-xs: 12px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 20px; --fs-xl: 32px;
+}
+.dark {
+  --bg: #121315; --surface: #1a1c1f; --text: #ebe9e5; --muted: #a29f99; --line: #2a2d31; --line-strong: #3a3e43;
+  --accent: #8ab4e6; --accent-text: #0f1a26; --accent-soft: #1b2a3a;
+  --ok: #6cc08b; --warn: #e2a85c; --danger: #f2877d; --track: #26292d;
+}
+* { box-sizing: border-box; margin: 0; }
+body { font-family: 'IBM Plex Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: var(--fs-md); line-height: 1.5; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.muted { color: var(--muted); }
+.xs { font-size: var(--fs-xs); } .sm { font-size: var(--fs-sm); } .lg { font-size: var(--fs-lg); }
+.w5 { font-weight: 500; } .w6 { font-weight: 600; }
+svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg.s { width: 16px; height: 16px; }
+.app { min-height: 100vh; display: grid; grid-template-columns: 1fr; }
+.side { display: none; }
+main { padding: 16px 16px 96px; max-width: 1120px; width: 100%; margin: 0 auto; }
+.period { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0 24px; }
+.today h1 { font-size: var(--fs-sm); font-weight: 500; color: var(--muted); }
+.today .big { font-size: var(--fs-xl); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; margin: 4px 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--r-sm); font: inherit; font-weight: 500; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--accent); color: var(--accent-text); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--line-strong); }
+.add { width: 100%; margin: 24px 0 8px; }
+section { border-top: 1px solid var(--line); padding: 24px 0; }
+h2 { font-size: var(--fs-md); font-weight: 600; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: baseline; }
+h2 a { font-size: var(--fs-sm); font-weight: 500; color: var(--accent); text-decoration: none; }
+.rows { list-style: none; padding: 0; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.bar { grid-column: 1 / -1; height: 4px; background: var(--track); border-radius: 2px; overflow: hidden; margin-top: 6px; }
+.bar > i { display: block; height: 100%; background: var(--muted); }
+.bar.warn > i { background: var(--warn); } .bar.danger > i { background: var(--danger); }
+.status { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; font-size: var(--fs-sm); margin-top: 4px; }
+.status.warn { color: var(--warn); } .status.danger { color: var(--danger); } .status.ok { color: var(--ok); }
+.chart { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; height: 120px; position: relative; margin: 8px 0 4px; }
+.chart b { display: block; background: var(--line-strong); border-radius: 2px 2px 0 0; }
+.chart b.cur { background: var(--accent); }
+.chart .avg { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--muted); }
+.axis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; text-align: center; }
+.exp { grid-template-columns: 48px 1fr auto; }
+.exp .d { color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); }
+.nav a { min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: var(--fs-xs); color: var(--muted); text-decoration: none; }
+.nav a[aria-current] { color: var(--accent); font-weight: 500; }
+.sheet-wrap { min-height: 100vh; background: rgb(0 0 0 / .35); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--surface); width: 100%; max-width: 480px; border-radius: var(--r-lg) var(--r-lg) 0 0; padding: 16px 16px 24px; }
+.sheet header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; }
+.sheet h1 { font-size: var(--fs-lg); font-weight: 600; }
+.field { display: grid; gap: 4px; margin-bottom: 16px; }
+label, legend { font-size: var(--fs-sm); font-weight: 500; }
+input { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-sm); min-height: 44px; padding: 8px 12px; width: 100%; }
+.amount { position: relative; }
+.amount input { font-size: var(--fs-xl); font-weight: 600; padding-right: 40px; text-align: right; font-variant-numeric: tabular-nums; min-height: 64px; }
+.amount span { position: absolute; right: 12px; bottom: 14px; color: var(--muted); font-size: var(--fs-lg); }
+.err input { border-color: var(--danger); } .err .msg { color: var(--danger); font-size: var(--fs-sm); display: flex; gap: 6px; align-items: center; }
+fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-strong); border-radius: var(--r-sm); overflow: hidden; margin-top: 4px; }
+.opt { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; font-size: var(--fs-sm); font-weight: 400; border-bottom: 1px solid var(--line); cursor: pointer; }
+.opt:nth-child(odd) { border-right: 1px solid var(--line); }
+.opt input { width: 16px; min-height: 0; accent-color: var(--accent); }
+.opt.sel { background: var(--accent-soft); font-weight: 500; }
+.suggest { font-size: var(--fs-sm); color: var(--muted); margin-top: 4px; }
+.actions { display: grid; grid-template-columns: auto 1fr; gap: 8px; margin-top: 8px; }
+@media (min-width: 1024px) {
+  .app { grid-template-columns: 232px 1fr; }
+  .side { display: flex; flex-direction: column; gap: 4px; padding: 24px 16px; border-right: 1px solid var(--line); background: var(--surface); }
+  .side strong { font-size: var(--fs-md); padding: 0 12px 24px; }
+  .side a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: var(--r-sm); color: var(--text); text-decoration: none; font-size: var(--fs-sm); }
+  .side a[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  .nav { display: none; }
+  main { padding: 32px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 64px; align-content: start; }
+  .period, .lead { grid-column: 1 / -1; }
+  .lead { display: flex; justify-content: space-between; align-items: end; padding-bottom: 24px; }
+  .add { width: auto; margin: 0; }
+  .sheet-wrap { align-items: center; }
+  .sheet { border-radius: var(--r-lg); padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const ic = {
+  home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  list: '<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  set: '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+  warn: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  over: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+  ok: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+}
+const i = (n, c = 'i') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ic[n]}</svg>`
+const eur = (c) => new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' }).format(c / 100)
+const cats = [
+  ['Jedlo a potraviny', 35127, 42000, 'warn', 'Pozor, minuté 84 %'],
+  ['Doprava', 9840, 16000],
+  ['Domácnosť', 10415, 9000, 'danger', 'Prečerpané o 14,15 € · pokryté zo Zábavy'],
+  ['Zdravie', 2390, 8000],
+  ['Zábava', 6180, 12000, '', 'Limit znížený na 105,85 €'],
+  ['Oblečenie', 0, 7000],
+  ['Iné', 3898, 6000],
+]
+const catRows = cats.map(([n, s, l, st, msg]) => `
+  <li class="row"><span class="w5">${n}</span><span class="num sm"><span class="w5">${eur(s)}</span> <span class="muted">z ${eur(l)}</span></span>
+  <div class="bar ${st || ''}" role="progressbar" aria-label="${n}" aria-valuenow="${Math.round(s / l * 100)}"><i style="width:${Math.min(100, s / l * 100)}%"></i></div>
+  ${msg ? `<span class="status ${st || ''}">${st === 'warn' ? i('warn', 'i s') : st === 'danger' ? i('over', 'i s') : ''}<span class="${st ? '' : 'muted'}">${msg}</span></span>` : ''}</li>`).join('')
+const trend = [['júl', 91200], ['aug', 103400], ['sep', 87600], ['okt', 95800], ['nov', 101200], ['dec', 67850]]
+const max = 110000
+const exps = [
+  ['27. 12.', 'LIDL SK s.r.o. Bratislava-Ružinov', 'Jedlo a potraviny', 2347],
+  ['27. 12.', 'Bolt – jazda Hlavná stanica → Petržalka', 'Doprava', 790],
+  ['26. 12.', 'Dr.Max lekáreň, Aupark', 'Zdravie', 1235],
+  ['24. 12.', 'Darček pre Martinu – kníhkupectvo Martinus', 'Iné', 1899],
+]
+const nav = () => [['home', 'Prehľad', 1], ['list', 'Výdavky'], ['chat', 'Asistent'], ['set', 'Nastavenia']]
+  .map(([k, t, c]) => `<a href="#" ${c ? 'aria-current="page"' : ''}>${i(k)}<span>${t}</span></a>`).join('')
+const dashboard = `
+<div class="app">
+  <nav class="side" aria-label="Hlavná navigácia"><strong>Rozpočet</strong>${nav()}</nav>
+  <main>
+    <div class="period sm"><span class="muted">Obdobie 2. 12. – 1. 1.</span><span class="muted">ešte 6 dní</span></div>
+    <div class="lead today">
+      <div><h1>Dnes môžeš minúť</h1><p class="big">53,58 €</p><p class="sm muted">Do výplaty zostáva <span class="num w5" style="color:var(--text)">321,50 €</span></p></div>
+      <button class="btn btn-primary add">${i('plus')}Pridať výdavok</button>
+    </div>
+    <div><section><h2>Kategórie <a href="#">Upraviť limity</a></h2><ul class="rows">${catRows}</ul></section></div>
+    <div>
+      <section><h2>Sporenie</h2><ul class="rows">
+        <li class="row"><span>Tento mesiac odložíš</span><span class="num w5">286,00 €</span><span class="xs muted" style="grid-column:1/-1">20 % z peňazí po fixných výdavkoch</span></li>
+        <li class="row"><span>Rezerva</span><span class="num sm"><span class="w5">2 140,00 €</span> <span class="muted">z 6 000,00 €</span></span><div class="bar"><i style="width:35.6%"></i></div></li>
+        <li class="row"><span>Dovolenka Chorvátsko</span><span class="num sm"><span class="w5">0,00 €</span> <span class="muted">z 1 200,00 €</span></span><span class="status ok">${i('ok', 'i s')}<span>Stíhaš, do júla treba 172 € mesačne</span></span></li>
+      </ul></section>
+      <section><h2>Výdavky za 6 mesiacov</h2>
+        <p class="sm muted">Tento mesiac zatiaľ 678,50 €, priemer 957,08 €.</p>
+        <div class="chart" role="img" aria-label="Výdavky júl až december">${trend.map(([m, v], k) => `<b class="${k === 5 ? 'cur' : ''}" style="height:${v / max * 100}%"></b>`).join('')}<span class="avg" style="bottom:${95708 / max * 100}%"></span></div>
+        <div class="axis xs muted">${trend.map(([m]) => `<span>${m}</span>`).join('')}</div>
+      </section>
+      <section><h2>Posledné výdavky <a href="#">Všetky</a></h2><ul class="rows">
+        ${exps.map(([d, t, c, a]) => `<li class="row exp"><span class="d">${d}</span><span><span class="sm w5">${t}</span><br><span class="xs muted">${c}</span></span><span class="num sm w5">${eur(a)}</span></li>`).join('')}
+      </ul></section>
+    </div>
+  </main>
+  <nav class="nav" aria-label="Hlavná navigácia">${nav()}</nav>
+</div>`
+const sheet = `
+<div class="sheet-wrap">
+  <div class="sheet" role="dialog" aria-labelledby="t">
+    <header><h1 id="t">Pridať výdavok</h1><button class="btn btn-ghost" aria-label="Zavrieť" style="padding:0 12px;border:0">${i('x')}</button></header>
+    <div class="field amount"><label for="a">Suma</label><input id="a" inputmode="decimal" value="12,40"><span>€</span></div>
+    <div class="field"><label for="p">Popis</label><input id="p" value="Kaviareň Foxford, Panská"><span class="suggest">Navrhnutá kategória: <span class="w5" style="color:var(--text)">Jedlo a potraviny</span> (istota 91 %)</span></div>
+    <fieldset><legend>Kategória</legend><div class="opts">
+      ${['Jedlo a potraviny', 'Doprava', 'Domácnosť', 'Zdravie', 'Zábava', 'Oblečenie', 'Iné'].map((c, k) => `<label class="opt ${k === 0 ? 'sel' : ''}"><input type="radio" name="c" ${k === 0 ? 'checked' : ''}>${c}</label>`).join('')}
+    </div></fieldset>
+    <div class="field err"><label for="d">Dátum</label><input id="d" value="32. 12. 2026" aria-invalid="true" aria-describedby="de"><span class="msg" id="de">${i('over', 'i s')}Taký dátum neexistuje. Zadaj ho v tvare 27. 12. 2026.</span></div>
+    <div class="actions"><button class="btn btn-ghost">Zrušiť</button><button class="btn btn-primary">Pridať výdavok</button></div>
+  </div>
+</div>`
+const p = new URLSearchParams(location.search)
+if (p.get('theme') === 'dark') document.documentElement.classList.add('dark')
+document.getElementById('root').innerHTML = p.get('screen') === 'add' ? sheet : dashboard
+</script>
+</body>
+</html>
