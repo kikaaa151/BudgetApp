@@ -16,7 +16,7 @@
   "filters": {
     "label": "Filtre",
     "search": "Hľadať v popise",
-    "searchPlaceholder": "napríklad Lidl",
+    "searchPlaceholder": "Hľadať v popise",
     "category": "Kategória",
     "allCategories": "Všetky kategórie",
     "clear": "Zrušiť filtre"
@@ -30,7 +30,8 @@
     "today": "Dnes",
     "yesterday": "Včera",
     "fromRecurring": "opakovaná platba",
-    "fromImport": "import"
+    "fromImport": "import",
+    "dayTotal": "Spolu za deň {{amount}}"
   },
   "empty": {
     "title": "V tomto období zatiaľ nemáš žiadne výdavky.",

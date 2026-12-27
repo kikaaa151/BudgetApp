@@ -11,7 +11,7 @@
     "test": "vitest run",
     "typecheck": "tsc -b",
     "test:e2e": "playwright test",
-    "audit:ui": "node scripts/ui-audit.mjs dashboard,expenses,expenses/recurring,expenses/import,assistant,settings,settings/budget,privacy",
+    "audit:ui": "node scripts/ui-audit.mjs dashboard,expenses,expenses/recurring,expenses/import,assistant,settings,settings/accounts,settings/income,settings/fixed,settings/savings,settings/goals,settings/categories,settings/appearance,settings/account,settings/data,privacy",
     "icons": "node scripts/icons.mjs",
     "eval:classifier": "tsx scripts/eval-classifier.ts"
   },

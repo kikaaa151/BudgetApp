@@ -14,7 +14,7 @@
   "filters": {
     "label": "Filters",
     "search": "Search description",
-    "searchPlaceholder": "for example Lidl",
+    "searchPlaceholder": "Search description",
     "category": "Category",
     "allCategories": "All categories",
     "clear": "Clear filters"
@@ -28,7 +28,8 @@
     "today": "Today",
     "yesterday": "Yesterday",
     "fromRecurring": "recurring payment",
-    "fromImport": "import"
+    "fromImport": "import",
+    "dayTotal": "Day total {{amount}}"
   },
   "empty": {
     "title": "No expenses in this period yet.",

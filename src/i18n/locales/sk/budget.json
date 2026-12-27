@@ -25,9 +25,9 @@
       "yearly": "Suma za rok"
     },
     "hint": {
-      "regular": "Čistá suma, ktorá ti príde na účet, napr. mzda.",
-      "irregular": "Napr. brigády alebo honoráre. Zadaj minimum, s ktorým môžeš rátať aj v slabom mesiaci. Čo príde navyše, je bonus.",
-      "yearly": "Napr. 13. plat alebo ročné prémie. Do mesačného rozpočtu rátame dvanástinu."
+      "regular": "Čistá suma, ktorá ti príde na účet.",
+      "irregular": "Minimum, s ktorým môžeš rátať aj v slabom mesiaci.",
+      "yearly": "Do mesačného rozpočtu rátame dvanástinu."
     },
     "meta": {
       "regular": "Pravidelný, mesačne",
@@ -58,8 +58,8 @@
     "dueMonth": "Mesiac splatnosti",
     "dayOption": "{{day}}.",
     "dueDayHint": {
-      "monthly": "Deň v mesiaci, keď platba odchádza. Podľa neho ukážeme, čo treba zaplatiť do výplaty.",
-      "yearly": "Deň a mesiac, keď platbu platíš. Podľa neho ukážeme, kedy ju treba zaplatiť."
+      "monthly": "Deň, keď platba odchádza.",
+      "yearly": "Deň a mesiac, keď platbu platíš."
     },
     "dueDayShortMonth": "V kratších mesiacoch rátame s posledným dňom mesiaca.",
     "dueMonthly": "splatné {{day}}.",
@@ -73,7 +73,6 @@
     "savedHint": "Nepovinné. Ak zatiaľ nič, nechaj prázdne.",
     "reserve": {
       "title": "Finančná rezerva",
-      "lead": "Peniaze na nečakané výdavky, napríklad opravu auta alebo výpadok príjmu.",
       "add": "Nastaviť rezervu",
       "editTitle": "Upraviť rezervu",
       "target": "Cieľová suma rezervy",
@@ -92,7 +91,6 @@
     },
     "goal": {
       "title": "Ciele",
-      "lead": "Na čo si šetríš. Ciele s termínom dostanú zo sporenia prednostne.",
       "add": "Pridať cieľ",
       "editTitle": "Upraviť cieľ",
       "name": "Názov cieľa",
@@ -152,25 +150,12 @@
   },
   "payday": {
     "label": "Deň výplaty",
-    "hint": "Rozpočet beží od výplaty do výplaty. Ak chodí výplata 29. až 31., v kratších mesiacoch rátame s posledným dňom mesiaca.",
+    "hint": "Rozpočet beží od výplaty do výplaty.",
     "day": "{{day}}. deň v mesiaci"
-  },
-  "settings": {
-    "title": "Rozpočet",
-    "back": "Nastavenia",
-    "sections": {
-      "income": "Príjem",
-      "fixed": "Fixné výdavky",
-      "savings": "Sporenie",
-      "goals": "Ciele a rezerva",
-      "categories": "Kategórie",
-      "accounts": "Zostatok na účte a v hotovosti"
-    }
   },
   "receipts": {
     "title": "Nepravidelný príjem v tomto období",
     "period": "Obdobie {{from}} – {{to}}.",
-    "rule": "Do rozpočtu rátame len istú sumu. Čo príde navyše, najprv pokryje fixné výdavky, na ktoré istý príjem nestačí. Zvyšok rozdelíme podľa pomeru v časti Sporenie.",
     "expected": "Istá suma {{amount}}",
     "extra": "navyše {{amount}}",
     "missing": "do istej sumy chýba {{amount}}",
@@ -194,7 +179,7 @@
     "account": "Prišlo na"
   },
   "windfall": {
-    "label": "Ako rozdeliť nepravidelný príjem navyše",
+    "label": "Časť do sporenia",
     "split": "{{savings}} sporenie / {{spending}} míňanie",
     "allSpending": "všetko na míňanie",
     "allSavings": "všetko do sporenia",
@@ -202,7 +187,6 @@
   },
   "accounts": {
     "title": "Účty a hotovosť",
-    "lead": "Zadaj, koľko máš teraz na účte a v hotovosti. Od zostatku odpočítame výdavky a zaplatené fixné výdavky, aby si videl, koľko môžeš minúť do výplaty.",
     "add": "Pridať účet",
     "editTitle": "Upraviť účet",
     "update": "Aktualizovať zostatok",
@@ -223,7 +207,7 @@
     "balanceHint": "Suma práve teraz. Ak si v mínuse, napíš pred sumu mínus, napr. -120.",
     "balanceHintEdit": "Zostatok zadaný {{date}}. Ulož aktuálnu sumu, výdavky budeme odpočítavať od teraz.",
     "inUse": "Účet nemôžeš zmazať, sú k nemu priradené výdavky alebo platby.",
-    "empty": "Zatiaľ žiadny účet. Bez zostatku nevieme, či peniaze na účte vystačia do výplaty.",
+    "empty": "Bez zostatku nevieme, či peniaze vystačia do výplaty.",
     "total": "Spolu",
     "asOf": "zadané {{date}}",
     "paid": {

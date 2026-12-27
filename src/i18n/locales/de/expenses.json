@@ -14,7 +14,7 @@
   "filters": {
     "label": "Filter",
     "search": "In Beschreibung suchen",
-    "searchPlaceholder": "zum Beispiel Lidl",
+    "searchPlaceholder": "In Beschreibung suchen",
     "category": "Kategorie",
     "allCategories": "Alle Kategorien",
     "clear": "Filter zurücksetzen"
@@ -28,7 +28,8 @@
     "today": "Heute",
     "yesterday": "Gestern",
     "fromRecurring": "Dauerzahlung",
-    "fromImport": "Import"
+    "fromImport": "Import",
+    "dayTotal": "Tagessumme {{amount}}"
   },
   "empty": {
     "title": "In diesem Zeitraum hast du noch keine Ausgaben.",

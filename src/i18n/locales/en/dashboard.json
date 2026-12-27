@@ -2,6 +2,7 @@
   "todayTitle": "You can spend today",
   "meta_one": "{{count}} day left until payday on {{date}}",
   "meta_other": "{{count}} days left until payday on {{date}}",
+  "left": "{{remaining}} of {{total}} left until payday.",
   "uncovered": "Spending is {{amount}} over the whole budget. The difference will come out of your savings.",
   "status": {
     "deficit": "Your income doesn't cover fixed costs, {{amount}} is missing. Adjust your income or fixed costs.",
@@ -12,15 +13,15 @@
   "categories": {
     "title": "Categories",
     "edit": "Edit limits",
-    "amount": "{{spent}} of {{limit}}",
     "of": "of {{limit}}",
     "progress": "{{name}}: {{pct}} of limit spent",
-    "covered": "Topped up by {{amount}} from {{from}}.",
-    "exceeded": "Overspent by {{amount}}, other categories can't cover it anymore.",
-    "exhausted": "Used up, nothing left.",
-    "warning": "Careful, {{pct}} spent.",
-    "gave": "Original limit {{original}}, {{amount}} moved to {{to}}.",
-    "empty": "You don't have any categories yet."
+    "exceeded": "Overspent by {{amount}}",
+    "exhausted": "Used up",
+    "warning": "{{pct}} spent",
+    "empty": "You don't have any categories yet.",
+    "received": "+{{amount}} from {{from}}",
+    "gave": "−{{amount}} to {{to}}",
+    "remaining": "{{amount}} left"
   },
   "savings": {
     "title": "Savings",
@@ -28,12 +29,10 @@
     "fixed": "Fixed costs",
     "savings": "Savings {{pct}} of income",
     "spendable": "To spend",
-    "splitTitle": "Where {{amount}} goes this month",
-    "reserveNote": "Saved {{saved}} of {{target}}.",
-    "goalNote": "Saved {{saved}} of {{target}}, due {{date}}.",
-    "goalNoDate": "Saved {{saved}} of {{target}}.",
-    "onTrack": "On track, {{amount}} a month needed.",
-    "behind": "You won't make the {{date}} deadline, {{amount}} a month short.",
+    "goalNote": "{{saved}} of {{target}} · by {{date}}",
+    "goalNoDate": "{{saved}} of {{target}}",
+    "onTrack": "On track.",
+    "behind": "Behind, {{amount}} a month short.",
     "progress": "{{name}}: {{pct}} saved",
     "unassigned": "Unassigned",
     "noGoals": "You haven't set a goal or an emergency fund.",
@@ -43,12 +42,17 @@
     "extraSavings": "of which to savings",
     "extraSpending": "of which to spending",
     "savingsWithExtra": "Savings {{pct}} of income and part of the extra",
-    "reserveMonths_one": "{{count}} month of essential expenses.",
-    "reserveMonths_other": "{{count}} months of essential expenses.",
     "miniFirst": "First 1 month of essential expenses ({{amount}}).",
     "projected": "At this pace you'll reach it in {{date}}.",
     "nothingLeft": "Nothing is left for it right now.",
-    "done": "Done"
+    "done": "Done",
+    "thisMonth": "This month you'll put aside",
+    "extraNote": "including {{amount}} extra from irregular income",
+    "how": "How it's calculated",
+    "edit": "Edit",
+    "editGoals": "Edit goals",
+    "reserveNote_one": "{{saved}} of {{target}} · {{count}} month of expenses",
+    "reserveNote_other": "{{saved}} of {{target}} · {{count}} months of expenses"
   },
   "trend": {
     "title": "Spending more than usual?",
@@ -86,6 +90,9 @@
     "pickTitle": "Paid: {{name}}",
     "pickLead": "{{amount}}, due {{date}}.",
     "paidFrom": "Paid from",
-    "markPaid": "Mark as paid"
+    "markPaid": "Mark as paid",
+    "paidSection": "Paid ({{count}})",
+    "paidListLabel": "Paid payments",
+    "balance": "Account balance {{amount}}"
   }
 }

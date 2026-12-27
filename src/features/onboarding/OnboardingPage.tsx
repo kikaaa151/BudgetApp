@@ -115,7 +115,7 @@ export default function OnboardingPage() {
     income: (
       <>
         <IncomeEditor onDraftChange={onDraftChange} openAddWhenEmpty />
-        <div className="mt-8 border-t border-line pt-6">
+        <div className="mt-6 max-w-xs">
           <ProfilePaydayField />
         </div>
       </>

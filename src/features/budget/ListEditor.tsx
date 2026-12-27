@@ -2,6 +2,7 @@ import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button'
+import { Panel } from '../../ui/layout'
 import { StatusNote } from '../../ui/primitives'
 
 export interface EditorProps {
@@ -60,9 +61,9 @@ export function ListEditor<T extends { id: string }>({
     <div>
       {items.length === 0 && editing !== 'new' && empty ? <p className="pb-3 text-sm text-muted">{empty}</p> : null}
       {items.length > 0 ? (
-        <>
+        <Panel className="overflow-hidden">
           {header ? (
-            <div className="flex justify-between gap-3 border-b border-line pb-1 text-xs text-muted" aria-hidden>
+            <div className="flex justify-between gap-3 border-b border-line px-4 py-2 text-xs text-muted" aria-hidden>
               <span>{header.name}</span>
               <span className="pr-7">{header.amount}</span>
             </div>
@@ -71,7 +72,7 @@ export function ListEditor<T extends { id: string }>({
             {items.map((item) => {
               if (editing === item.id)
                 return (
-                  <li key={item.id} className="py-3">
+                  <li key={item.id} className="p-4">
                     {renderForm({ item, close, onDirty })}
                   </li>
                 )
@@ -81,13 +82,13 @@ export function ListEditor<T extends { id: string }>({
                   <button
                     type="button"
                     onClick={() => setEditing(item.id)}
-                    className="grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto_16px] items-center gap-x-3 py-3 text-left hover:bg-accent-soft"
+                    className="grid min-h-14 w-full grid-cols-[minmax(0,1fr)_auto_16px] items-center gap-x-3 px-4 py-3 text-left hover:bg-accent-soft focus-visible:-outline-offset-2"
                   >
                     <span className="min-w-0">
                       <span className="block font-medium break-words">{row.title}</span>
                       {row.meta ? <span className="block text-sm text-muted">{row.meta}</span> : null}
                     </span>
-                    <span className="text-right font-medium num">{row.amount}</span>
+                    <span className="text-right num">{row.amount}</span>
                     <Pencil className="size-4 text-muted" aria-hidden />
                     <span className="sr-only">{t('actions.edit')}</span>
                   </button>
@@ -96,15 +97,15 @@ export function ListEditor<T extends { id: string }>({
             })}
           </ul>
           {footer ? (
-            <div className="flex justify-between gap-3 border-t border-line-strong pt-2 text-sm font-semibold">
+            <div className="flex justify-between gap-3 border-t border-line-strong px-4 py-3 font-semibold">
               <span>{footer.label}</span>
               <span className="pr-7 num">{footer.amount}</span>
             </div>
           ) : null}
-        </>
+        </Panel>
       ) : null}
       {editing === 'new' ? (
-        <div className="pt-3">{renderForm({ item: null, close, onDirty })}</div>
+        <Panel className={`p-4 ${items.length ? 'mt-3' : ''}`}>{renderForm({ item: null, close, onDirty })}</Panel>
       ) : canAdd ? (
         <Button icon={Plus} className="mt-3" onClick={() => setEditing('new')}>
           {addLabel}
@@ -133,7 +134,7 @@ export function EntryForm({ title, submitLabel, busy, failed, onSubmit, onCancel
     onSubmit()
   }
   return (
-    <form noValidate onSubmit={submit} className="grid gap-4 rounded-lg border border-line-strong bg-surface p-4">
+    <form noValidate onSubmit={submit} className="grid gap-4">
       <p className="font-semibold">{title}</p>
       {children}
       {failed ? <StatusNote tone="danger">{t('states.saveError')}</StatusNote> : null}

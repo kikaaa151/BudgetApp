@@ -208,9 +208,8 @@ export function GoalsEditor({ onDraftChange, level = 3 }: Pick<EditorProps, 'onD
 
   return (
     <div className="grid gap-8">
-      <div>
-        <Heading className="text-base font-semibold">{t('goals.reserve.title')}</Heading>
-        <p className="mt-1 mb-2 text-sm text-muted">{t('goals.reserve.lead')}</p>
+      <section>
+        <Heading className="mb-2 text-base font-semibold">{t('goals.reserve.title')}</Heading>
         <ListEditor
           items={reserves}
           listLabel={t('goals.reserve.title')}
@@ -218,16 +217,15 @@ export function GoalsEditor({ onDraftChange, level = 3 }: Pick<EditorProps, 'onD
           canAdd={reserves.length === 0}
           onDraftChange={onReserveDraft}
           renderRow={(g) => ({
-            title: g.name,
-            meta: g.reserveMonths ? `${savedText(g)} · ${t('goals.reserve.monthsMeta', { count: g.reserveMonths })}` : savedText(g),
+            title: g.reserveMonths ? t('goals.reserve.monthsMeta', { count: g.reserveMonths }) : t('goals.reserve.custom'),
+            meta: savedText(g),
             amount: f.money(g.targetCents),
           })}
           renderForm={(slot) => <ReserveForm {...slot} />}
         />
-      </div>
-      <div>
-        <Heading className="text-base font-semibold">{t('goals.goal.title')}</Heading>
-        <p className="mt-1 mb-2 text-sm text-muted">{t('goals.goal.lead')}</p>
+      </section>
+      <section>
+        <Heading className="mb-2 text-base font-semibold">{t('goals.goal.title')}</Heading>
         <ListEditor
           items={goals}
           listLabel={t('goals.goal.title')}
@@ -240,7 +238,7 @@ export function GoalsEditor({ onDraftChange, level = 3 }: Pick<EditorProps, 'onD
           })}
           renderForm={(slot) => <GoalForm {...slot} />}
         />
-      </div>
+      </section>
     </div>
   )
 }

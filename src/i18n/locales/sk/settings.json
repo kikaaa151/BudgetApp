@@ -1,14 +1,5 @@
 {
   "title": "Nastavenia",
-  "budget": {
-    "title": "Rozpočet",
-    "edit": "Príjmy, výdavky, kategórie a sporenie",
-    "editHint": "Upraviť, z čoho sa počíta tvoj rozpočet",
-    "recurring": "Opakované platby",
-    "recurringHint": "Predplatné a pravidelné výdavky",
-    "import": "Import z banky",
-    "importHint": "Načítať výdavky z CSV súboru"
-  },
   "appearance": {
     "title": "Vzhľad a jazyk",
     "theme": "Farebný režim",
@@ -20,16 +11,20 @@
     "saveError": "Jazyk sa zmenil, ale nepodarilo sa ho uložiť do profilu. Skús to znova."
   },
   "data": {
-    "title": "Dáta",
-    "explanation": "Stiahni si zálohu všetkých dát alebo výdavky ako tabuľku pre Excel.",
+    "title": "Záloha a dáta",
     "exportJson": "Exportovať zálohu (JSON)",
     "exportCsv": "Exportovať výdavky (CSV)",
     "exportError": "Súbor sa nepodarilo vytvoriť. Skús to znova.",
-    "exported": "Súbor {{name}} je stiahnutý."
+    "exported": "Súbor {{name}} je stiahnutý.",
+    "summaryLocal": "Dáta sú iba v tomto prehliadači, preto si občas stiahni zálohu.",
+    "summaryCloud": "Dáta sú uložené v účte. Zálohu si môžeš stiahnuť kedykoľvek.",
+    "downloadTitle": "Stiahnuť",
+    "how1": "Záloha (JSON) obsahuje všetky dáta a dá sa z nej všetko obnoviť.",
+    "how2": "CSV obsahuje iba výdavky ako tabuľku, napríklad pre Excel. Na obnovu sa nedá použiť."
   },
   "restore": {
     "title": "Obnoviť zo zálohy",
-    "explanation": "Nahraj zálohu vo formáte JSON z tejto appky. Pred prepísaním uvidíš, čo obsahuje.",
+    "explanation": "Pred prepísaním uvidíš, čo záloha obsahuje.",
     "choose": "Vybrať súbor zálohy",
     "confirmTitle": "Nahradiť dáta zálohou?",
     "exportedAt": "Záloha z {{date}} obsahuje:",
@@ -60,11 +55,9 @@
     "offline": "Obnova do účtu potrebuje pripojenie na internet. Pripoj sa a skús to znova. Nič sa nezmenilo."
   },
   "account": {
-    "title": "Účet a dáta v zariadení",
     "demoTitle": "Ukážka",
     "demoText": "Prezeráš vymyslené dáta. Po ukončení ukážky sa zmažú.",
     "leaveDemo": "Ukončiť ukážku",
-    "localText": "Tvoje dáta sú uložené iba v tomto prehliadači.",
     "wipe": "Vymazať všetky dáta v zariadení",
     "wipeTitle": "Vymazať všetky dáta?",
     "wipeText": "Zmaže sa rozpočet, výdavky, ciele aj opravy kategórií v tomto prehliadači. Nedá sa to vrátiť. Ak si chceš dáta nechať, najprv si stiahni zálohu.",
@@ -74,11 +67,16 @@
     "confirm": "Vymazať dáta",
     "error": "Dáta sa nepodarilo vymazať. Skús to znova.",
     "login": "Prihlásiť sa",
-    "loginHint": "S účtom budeš mať dáta na všetkých svojich zariadeniach. Po prihlásení ti ponúkneme nahrať dáta z tohto zariadenia."
+    "loginHint": "S účtom budeš mať dáta na všetkých svojich zariadeniach. Po prihlásení ti ponúkneme nahrať dáta z tohto zariadenia.",
+    "pageTitle": "Účet",
+    "summaryCloud": "Prihlásený ako {{email}}.",
+    "summaryLocal": "Dáta sú uložené iba v tomto prehliadači.",
+    "summaryDemo": "Prezeráš ukážku s vymyslenými dátami.",
+    "loginTitle": "Prihlásenie",
+    "wipeSection": "Vymazať dáta",
+    "wipeHint": "Zmaže všetko v tomto prehliadači. Nedá sa to vrátiť."
   },
   "cloud": {
-    "title": "Účet",
-    "signedInAs": "Prihlásený e-mail",
     "syncText": "Dáta sa ukladajú v účte a kópia ostáva v tomto zariadení, takže appka funguje aj offline. Zmeny sa odošlú, keď budeš online.",
     "syncNow": "Synchronizovať teraz",
     "signOut": "Odhlásiť sa",
@@ -87,16 +85,16 @@
     "unsentText": "Zmeny, ktoré ešte nie sú v účte: {{count}}. Bez pripojenia sa nedajú odoslať. Ak sa odhlásiš teraz, stratia sa. Pripoj sa a počkaj na synchronizáciu.",
     "signOutAnyway": "Odhlásiť aj tak",
     "deleteTitle": "Zmazanie účtu",
-    "deleteText": "Zmaže sa účet a všetky dáta v ňom na serveri aj v tomto zariadení. Nedá sa to vrátiť. Ak si chceš dáta nechať, najprv si stiahni zálohu.",
+    "deleteText": "Zmaže účet a všetky dáta na serveri aj v tomto zariadení. Nedá sa to vrátiť.",
     "delete": "Zmazať účet a všetky dáta",
     "deleteConfirmTitle": "Zmazať účet a všetky dáta?",
     "deleteConfirmText": "Účet, rozpočet, výdavky, ciele aj opravy kategórií sa natrvalo zmažú zo servera aj z tohto zariadenia.",
     "deleteConfirm": "Zmazať účet",
-    "deleteError": "Účet sa nepodarilo zmazať. Skontroluj pripojenie a skús to znova."
+    "deleteError": "Účet sa nepodarilo zmazať. Skontroluj pripojenie a skús to znova.",
+    "syncTitle": "Synchronizácia"
   },
   "footer": {
     "notAdvice": "Nejde o finančné poradenstvo.",
-    "privacy": "Ochrana údajov",
     "version": "Verzia {{version}}"
   },
   "privacy": {
@@ -118,5 +116,93 @@
     "contactTitle": "Kontakt",
     "contact": "Kontakt nájdeš v repozitári projektu na GitHube.",
     "whereAccount": "Ak sa prihlásiš, dáta sa ukladajú v databáze v dátovom centre Supabase v Európe a kópia ostáva v tomto prehliadači, aby appka fungovala aj offline. Prístup k nim je obmedzený pravidlami na úrovni riadkov (row level security), takže vidíš iba svoje dáta. Na prihlásenie Supabase spracúva tvoj e-mail, pri prihlásení cez GitHub alebo Google aj základné údaje profilu od poskytovateľa."
+  },
+  "howItWorks": "Ako to funguje",
+  "groups": {
+    "money": "Peniaze",
+    "expenses": "Výdavky",
+    "app": "Appka"
+  },
+  "rows": {
+    "accounts": "Zostatok na účtoch",
+    "income": "Príjem",
+    "fixed": "Fixné výdavky",
+    "savings": "Sporenie",
+    "goals": "Ciele a rezerva",
+    "categories": "Kategórie a limity",
+    "recurring": "Opakované platby",
+    "import": "Import z banky",
+    "importHint": "Výdavky z CSV súboru",
+    "appearance": "Vzhľad a jazyk",
+    "account": "Účet",
+    "data": "Záloha a dáta",
+    "dataHint": "Stiahnuť alebo obnoviť zálohu",
+    "privacy": "Ochrana údajov",
+    "notSet": "Nezadaný",
+    "none": "Žiadne",
+    "perMonth": "{{amount}} mesačne",
+    "savingsValue": "{{pct}} · {{amount}}",
+    "local": "Iba v tomto zariadení",
+    "demo": "Ukážka",
+    "unpaid_one": "{{count}} nezaplatená",
+    "unpaid_few": "{{count}} nezaplatené",
+    "unpaid_many": "{{count}} nezaplatenej",
+    "unpaid_other": "{{count}} nezaplatených"
+  },
+  "pages": {
+    "accounts": {
+      "empty": "Zostatok zatiaľ nie je zadaný.",
+      "how1": "Zadaj, koľko máš teraz na účte a v hotovosti. Od zostatku odpočítame výdavky a zaplatené fixné výdavky, aby si videl, koľko môžeš minúť do výplaty.",
+      "how2": "Keď sa suma rozíde s bankou, zadaj aktuálny zostatok. Výdavky budeme odpočítavať od tej chvíle.",
+      "summary_one": "Na {{count}} účte máš {{amount}}.",
+      "summary_few": "Na {{count}} účtoch máš spolu {{amount}}.",
+      "summary_many": "Na {{count}} účtoch máš spolu {{amount}}.",
+      "summary_other": "Na {{count}} účtoch máš spolu {{amount}}."
+    },
+    "income": {
+      "summary": "Mesačne rátame s {{amount}}.",
+      "empty": "Zatiaľ žiadny príjem. Bez neho sa rozpočet nedá vypočítať.",
+      "how1": "Pravidelný príjem je čistá suma, ktorá ti príde na účet, napríklad mzda. Ročný príjem, napríklad 13. plat, rátame ako dvanástinu mesačne.",
+      "how2": "Pri nepravidelnom príjme rátame len istú sumu – minimum, ktoré príde aj v slabom mesiaci. Čo príde navyše, zapíš na tejto stránke. Najprv pokryje fixné výdavky, na ktoré istý príjem nestačí, zvyšok rozdelíme podľa nastavenia v Sporení.",
+      "how3": "Rozpočet beží od výplaty do výplaty. Ak chodí výplata 29. až 31., v kratších mesiacoch rátame s posledným dňom mesiaca."
+    },
+    "fixed": {
+      "summary": "Mesačne platíš {{amount}}.",
+      "empty": "Zatiaľ žiadne fixné výdavky.",
+      "how1": "Fixné výdavky sú platby, ktoré musíš zaplatiť každý mesiac alebo raz za rok: nájom, energie, poistky, splátky. Odpočítame ich z príjmu ešte pred sporením a míňaním.",
+      "how2": "Pri ročných platbách odkladáme každý mesiac dvanástinu. Podľa dňa splatnosti ukážeme na Prehľade, čo treba zaplatiť do výplaty.",
+      "summaryUnpaid_one": "Mesačne platíš {{amount}}. Do výplaty treba zaplatiť ešte {{count}} platbu.",
+      "summaryUnpaid_few": "Mesačne platíš {{amount}}. Do výplaty treba zaplatiť ešte {{count}} platby.",
+      "summaryUnpaid_many": "Mesačne platíš {{amount}}. Do výplaty treba zaplatiť ešte {{count}} platby.",
+      "summaryUnpaid_other": "Mesačne platíš {{amount}}. Do výplaty treba zaplatiť ešte {{count}} platieb."
+    },
+    "savings": {
+      "summary": "Odkladáš {{pct}} z príjmu, teda {{amount}} mesačne.",
+      "summaryNoIncome": "Odkladáš {{pct}} z príjmu.",
+      "advanced": "Pokročilé: nepravidelný príjem navyše",
+      "how1": "Sporenie odložíme hneď po výplate, ešte pred míňaním, a rozdelíme ho medzi rezervu a ciele.",
+      "how2": "Ak by pri zvolenom pomere chýbali peniaze na fixné výdavky alebo minimá kategórií, ukážeme, koľko reálne môžeš sporiť."
+    },
+    "goals": {
+      "summary": "Spolu nasporené {{saved}} z {{target}}.",
+      "empty": "Zatiaľ nemáš rezervu ani ciele.",
+      "how1": "Rezerva sú peniaze na nečakané výdavky, napríklad opravu auta alebo výpadok príjmu. Jej výšku počítame z nevyhnutných výdavkov.",
+      "how2": "Ciele sú veci, na ktoré si šetríš. Ciele s termínom dostanú zo sporenia prednostne."
+    },
+    "categories": {
+      "how1": "Peniaze na míňanie rozdelíme medzi kategórie podľa priority. Kategória s vyššou prioritou dostane väčší limit.",
+      "how2": "Minimum je suma, pod ktorú limit kategórie neklesne.",
+      "summary_one": "Na míňanie máš {{amount}} mesačne v {{count}} kategórii.",
+      "summary_few": "Na míňanie máš {{amount}} mesačne v {{count}} kategóriách.",
+      "summary_many": "Na míňanie máš {{amount}} mesačne v {{count}} kategóriách.",
+      "summary_other": "Na míňanie máš {{amount}} mesačne v {{count}} kategóriách.",
+      "summaryNoIncome_one": "{{count}} kategória. Limity uvidíš, keď zadáš príjem.",
+      "summaryNoIncome_few": "{{count}} kategórie. Limity uvidíš, keď zadáš príjem.",
+      "summaryNoIncome_many": "{{count}} kategórie. Limity uvidíš, keď zadáš príjem.",
+      "summaryNoIncome_other": "{{count}} kategórií. Limity uvidíš, keď zadáš príjem."
+    },
+    "appearance": {
+      "summary": "Farebný režim: {{theme}}. Jazyk: {{language}}."
+    }
   }
 }

@@ -53,16 +53,67 @@ export const audit = () => {
   return [...new Set(issues)]
 }
 
+/** Fakes one Supabase auth endpoint so the "e-mail sent" states can be audited without sending anything. */
+const fakeAuth = (page, path, status, body) =>
+  page.route(`**/auth/v1/${path}`, (route) =>
+    route.request().method() === 'OPTIONS'
+      ? route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*' } })
+      : route.fulfill({
+          status,
+          headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Expose-Headers': '*', 'Content-Type': 'application/json', 'X-Supabase-Api-Version': '2024-01-01' },
+          body: JSON.stringify(body),
+        }),
+  )
+const fillRegister = async (page) => {
+  await page.getByLabel('E-mail').fill('jana.novakova@example.com')
+  await page.getByLabel('Nové heslo').fill('dlhe-heslo-123')
+  await page.getByLabel('Heslo znova').fill('dlhe-heslo-123')
+  await page.getByRole('checkbox').check()
+  await page.getByRole('button', { name: 'Vytvoriť účet', exact: true }).click()
+}
+
 /** Screens to check; `prepare` brings the page into a state worth auditing (e.g. visible field errors). */
 const SCREENS = [
   { name: 'login', route: 'login' },
+  {
+    name: 'login-unconfirmed',
+    route: 'login',
+    prepare: async (page) => {
+      await fakeAuth(page, 'token*', 400, { code: 'email_not_confirmed', error_code: 'email_not_confirmed', msg: 'Email not confirmed' })
+      await page.getByLabel('E-mail').fill('jana.novakova@example.com')
+      await page.getByLabel('Heslo', { exact: true }).fill('heslo-123')
+      await page.getByRole('button', { name: 'Prihlásiť sa', exact: true }).click()
+      await page.getByRole('button', { name: 'Poslať potvrdzovací e-mail znova' }).waitFor()
+    },
+  },
   { name: 'register', route: 'register' },
   {
     name: 'register-errors',
     route: 'register',
     prepare: (page) => page.getByRole('button', { name: /Vytvoriť účet|Create account|Konto erstellen/ }).last().click(),
   },
+  {
+    name: 'register-sent',
+    route: 'register',
+    prepare: async (page) => {
+      const now = new Date().toISOString()
+      await fakeAuth(page, 'signup*', 200, { id: '00000000-0000-4000-8000-000000000001', aud: 'authenticated', role: 'authenticated', email: 'jana.novakova@example.com', app_metadata: {}, user_metadata: {}, identities: [{ id: '1' }], created_at: now, updated_at: now })
+      await fakeAuth(page, 'resend*', 429, { code: 'over_email_send_rate_limit', error_code: 'over_email_send_rate_limit', msg: 'rate limit' })
+      await fillRegister(page)
+      await page.getByText(/Poslali sme e-mail/).waitFor()
+    },
+  },
   { name: 'forgot', route: 'forgot' },
+  {
+    name: 'forgot-sent',
+    route: 'forgot',
+    prepare: async (page) => {
+      await fakeAuth(page, 'recover*', 200, {})
+      await page.getByLabel('E-mail').fill('jana.novakova@example.com')
+      await page.getByRole('button', { name: 'Poslať odkaz' }).click()
+      await page.getByText(/Poslali sme e-mail/).waitFor()
+    },
+  },
   { name: 'reset-password', route: 'reset-password' },
 ]
 

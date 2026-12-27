@@ -34,8 +34,9 @@ test('onboarding → dashboard → add expense (local data)', async ({ page }) =
 
   await page.waitForURL(/#\/dashboard/)
   await expect(page.getByRole('heading', { name: 'Dnes môžeš minúť' })).toBeVisible()
-  await expect(page.getByText('−400,00 €')).toBeVisible()
   await expect(page.getByText('950,00 €').first()).toBeVisible()
+  await page.getByText('Ako sa to počíta').click()
+  await expect(page.getByText('−400,00 €')).toBeVisible()
   const before = await page.locator('p.text-xl').first().innerText()
 
   await page.getByRole('button', { name: 'Pridať výdavok' }).filter({ visible: true }).first().click()

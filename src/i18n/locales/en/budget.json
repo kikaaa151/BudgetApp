@@ -25,9 +25,9 @@
       "yearly": "Amount per year"
     },
     "hint": {
-      "regular": "The net amount that reaches your account, e.g. your salary.",
-      "irregular": "E.g. side jobs or fees. Enter the minimum you can count on even in a weak month. Anything extra is a bonus.",
-      "yearly": "E.g. a 13th salary or yearly bonus. We count one twelfth towards the monthly budget."
+      "regular": "The net amount that reaches your account.",
+      "irregular": "The minimum you can count on even in a weak month.",
+      "yearly": "One twelfth counts towards the monthly budget."
     },
     "meta": {
       "regular": "Regular, monthly",
@@ -58,8 +58,8 @@
     "dueMonth": "Due month",
     "dayOption": "{{day}}",
     "dueDayHint": {
-      "monthly": "Day of the month the payment leaves your account. We use it to show what is due before payday.",
-      "yearly": "Day and month you pay it. We use it to show when it is due."
+      "monthly": "The day the payment goes out.",
+      "yearly": "The day and month you pay it."
     },
     "dueDayShortMonth": "In shorter months we use the last day of the month.",
     "dueMonthly": "due on day {{day}}",
@@ -73,7 +73,6 @@
     "savedHint": "Optional. Leave empty if you haven't saved anything yet.",
     "reserve": {
       "title": "Emergency fund",
-      "lead": "Money for unexpected costs, like a car repair or a gap in income.",
       "add": "Set up emergency fund",
       "editTitle": "Edit emergency fund",
       "target": "Target amount",
@@ -88,7 +87,6 @@
     },
     "goal": {
       "title": "Goals",
-      "lead": "What you're saving for. Goals with a deadline get savings first.",
       "add": "Add goal",
       "editTitle": "Edit goal",
       "name": "Goal name",
@@ -144,25 +142,12 @@
   },
   "payday": {
     "label": "Payday",
-    "hint": "The budget runs from payday to payday. If you're paid on the 29th to 31st, shorter months use the last day of the month.",
+    "hint": "The budget runs from payday to payday.",
     "day": "Day {{day}} of the month"
-  },
-  "settings": {
-    "title": "Budget",
-    "back": "Settings",
-    "sections": {
-      "income": "Income",
-      "fixed": "Fixed costs",
-      "savings": "Savings",
-      "goals": "Goals and emergency fund",
-      "categories": "Categories",
-      "accounts": "Account and cash balance"
-    }
   },
   "receipts": {
     "title": "Irregular income this period",
     "period": "Period {{from}} – {{to}}.",
-    "rule": "The budget only counts the sure amount. Anything extra first covers fixed costs the sure income doesn't cover. The rest is split by the ratio in the Savings section.",
     "expected": "Sure amount {{amount}}",
     "extra": "{{amount}} extra",
     "missing": "{{amount}} short of the sure amount",
@@ -186,7 +171,7 @@
     "account": "Received to"
   },
   "windfall": {
-    "label": "How to split extra irregular income",
+    "label": "Share to savings",
     "split": "{{savings}} savings / {{spending}} spending",
     "allSpending": "all to spending",
     "allSavings": "all to savings",
@@ -194,7 +179,6 @@
   },
   "accounts": {
     "title": "Accounts and cash",
-    "lead": "Enter how much you have in your account and in cash right now. We subtract expenses and paid fixed expenses so you can see what you can spend until payday.",
     "add": "Add account",
     "editTitle": "Edit account",
     "update": "Update balance",
@@ -215,7 +199,7 @@
     "balanceHint": "The amount right now. If you are overdrawn, put a minus in front, e.g. -120.",
     "balanceHintEdit": "Balance entered {{date}}. Save the current amount and we count expenses from now on.",
     "inUse": "You cannot delete this account, expenses or payments are linked to it.",
-    "empty": "No account yet. Without a balance we cannot tell whether your money lasts until payday.",
+    "empty": "Without a balance we cannot tell whether your money lasts until payday.",
     "total": "Total",
     "asOf": "entered {{date}}",
     "paid": {

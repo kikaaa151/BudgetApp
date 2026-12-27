@@ -1,14 +1,5 @@
 {
   "title": "Einstellungen",
-  "budget": {
-    "title": "Budget",
-    "edit": "Einkommen, Ausgaben, Kategorien und Sparen",
-    "editHint": "Ändern, woraus dein Budget berechnet wird",
-    "recurring": "Dauerzahlungen",
-    "recurringHint": "Abos und regelmäßige Ausgaben",
-    "import": "Import von der Bank",
-    "importHint": "Ausgaben aus einer CSV-Datei laden"
-  },
   "appearance": {
     "title": "Aussehen und Sprache",
     "theme": "Farbmodus",
@@ -20,16 +11,20 @@
     "saveError": "Die Sprache wurde geändert, konnte aber nicht im Profil gespeichert werden. Versuch es erneut."
   },
   "data": {
-    "title": "Daten",
-    "explanation": "Lade eine Sicherung aller Daten herunter oder deine Ausgaben als Tabelle für Excel.",
+    "title": "Sicherung und Daten",
     "exportJson": "Sicherung exportieren (JSON)",
     "exportCsv": "Ausgaben exportieren (CSV)",
     "exportError": "Die Datei konnte nicht erstellt werden. Versuch es erneut.",
-    "exported": "Die Datei {{name}} wurde heruntergeladen."
+    "exported": "Die Datei {{name}} wurde heruntergeladen.",
+    "summaryLocal": "Deine Daten sind nur in diesem Browser, lade daher ab und zu eine Sicherung herunter.",
+    "summaryCloud": "Deine Daten sind im Konto gespeichert. Eine Sicherung kannst du jederzeit herunterladen.",
+    "downloadTitle": "Herunterladen",
+    "how1": "Die Sicherung (JSON) enthält alle Daten und kann alles wiederherstellen.",
+    "how2": "Die CSV enthält nur die Ausgaben als Tabelle, z. B. für Excel. Zum Wiederherstellen eignet sie sich nicht."
   },
   "restore": {
     "title": "Aus Sicherung wiederherstellen",
-    "explanation": "Lade eine JSON-Sicherung aus dieser App hoch. Vor dem Ersetzen siehst du, was sie enthält.",
+    "explanation": "Bevor etwas ersetzt wird, siehst du, was die Sicherung enthält.",
     "choose": "Sicherungsdatei wählen",
     "confirmTitle": "Daten durch die Sicherung ersetzen?",
     "exportedAt": "Sicherung vom {{date}} enthält:",
@@ -58,11 +53,9 @@
     "offline": "Die Wiederherstellung ins Konto braucht eine Internetverbindung. Verbinde dich und versuche es erneut. Es wurde nichts geändert."
   },
   "account": {
-    "title": "Konto und Daten auf dem Gerät",
     "demoTitle": "Demo",
     "demoText": "Du siehst erfundene Daten. Sie werden gelöscht, wenn du die Demo beendest.",
     "leaveDemo": "Demo beenden",
-    "localText": "Deine Daten sind nur in diesem Browser gespeichert.",
     "wipe": "Alle Daten auf dem Gerät löschen",
     "wipeTitle": "Alle Daten löschen?",
     "wipeText": "Budget, Ausgaben, Ziele und Kategoriekorrekturen in diesem Browser werden gelöscht. Das lässt sich nicht rückgängig machen. Wenn du die Daten behalten willst, lade zuerst eine Sicherung herunter.",
@@ -72,11 +65,16 @@
     "confirm": "Daten löschen",
     "error": "Die Daten konnten nicht gelöscht werden. Versuch es erneut.",
     "login": "Anmelden",
-    "loginHint": "Mit einem Konto hast du deine Daten auf all deinen Geräten. Nach der Anmeldung bieten wir dir an, die Daten von diesem Gerät hochzuladen."
+    "loginHint": "Mit einem Konto hast du deine Daten auf all deinen Geräten. Nach der Anmeldung bieten wir dir an, die Daten von diesem Gerät hochzuladen.",
+    "pageTitle": "Konto",
+    "summaryCloud": "Angemeldet als {{email}}.",
+    "summaryLocal": "Deine Daten sind nur in diesem Browser gespeichert.",
+    "summaryDemo": "Du siehst eine Demo mit erfundenen Daten.",
+    "loginTitle": "Anmelden",
+    "wipeSection": "Daten löschen",
+    "wipeHint": "Löscht alles in diesem Browser. Das lässt sich nicht rückgängig machen."
   },
   "cloud": {
-    "title": "Konto",
-    "signedInAs": "Angemeldete E-Mail",
     "syncText": "Deine Daten werden im Konto gespeichert und eine Kopie bleibt auf diesem Gerät, damit die App auch offline funktioniert. Änderungen werden gesendet, sobald du online bist.",
     "syncNow": "Jetzt synchronisieren",
     "signOut": "Abmelden",
@@ -85,16 +83,16 @@
     "unsentText": "Änderungen, die noch nicht im Konto sind: {{count}}. Ohne Verbindung können sie nicht gesendet werden. Wenn du dich jetzt abmeldest, gehen sie verloren. Verbinde dich und warte auf die Synchronisierung.",
     "signOutAnyway": "Trotzdem abmelden",
     "deleteTitle": "Konto löschen",
-    "deleteText": "Löscht das Konto und alle Daten darin auf dem Server und auf diesem Gerät. Das kann nicht rückgängig gemacht werden. Wenn du die Daten behalten willst, lade zuerst eine Sicherung herunter.",
+    "deleteText": "Löscht das Konto und alle Daten auf dem Server und auf diesem Gerät. Das lässt sich nicht rückgängig machen.",
     "delete": "Konto und alle Daten löschen",
     "deleteConfirmTitle": "Konto und alle Daten löschen?",
     "deleteConfirmText": "Konto, Budget, Ausgaben, Ziele und Kategoriekorrekturen werden dauerhaft vom Server und von diesem Gerät gelöscht.",
     "deleteConfirm": "Konto löschen",
-    "deleteError": "Das Konto konnte nicht gelöscht werden. Prüfe die Verbindung und versuche es erneut."
+    "deleteError": "Das Konto konnte nicht gelöscht werden. Prüfe die Verbindung und versuche es erneut.",
+    "syncTitle": "Synchronisierung"
   },
   "footer": {
     "notAdvice": "Keine Finanzberatung.",
-    "privacy": "Datenschutz",
     "version": "Version {{version}}"
   },
   "privacy": {
@@ -116,5 +114,83 @@
     "contactTitle": "Kontakt",
     "contact": "Kontaktdaten findest du im Projekt-Repository auf GitHub.",
     "whereAccount": "Wenn du dich anmeldest, werden deine Daten in einer Datenbank in einem Supabase-Rechenzentrum in Europa gespeichert und eine Kopie bleibt in diesem Browser, damit die App offline funktioniert. Der Zugriff ist durch Row Level Security eingeschränkt, du siehst also nur deine eigenen Daten. Für die Anmeldung verarbeitet Supabase deine E-Mail und bei GitHub oder Google grundlegende Profildaten dieses Anbieters."
+  },
+  "howItWorks": "So funktioniert es",
+  "groups": {
+    "money": "Geld",
+    "expenses": "Ausgaben",
+    "app": "App"
+  },
+  "rows": {
+    "accounts": "Kontostand",
+    "income": "Einkommen",
+    "fixed": "Fixkosten",
+    "savings": "Sparen",
+    "goals": "Ziele und Rücklage",
+    "categories": "Kategorien und Limits",
+    "recurring": "Wiederkehrende Zahlungen",
+    "import": "Import von der Bank",
+    "importHint": "Ausgaben aus einer CSV-Datei",
+    "appearance": "Darstellung und Sprache",
+    "account": "Konto",
+    "data": "Sicherung und Daten",
+    "dataHint": "Sicherung herunterladen oder wiederherstellen",
+    "privacy": "Datenschutz",
+    "notSet": "Nicht erfasst",
+    "none": "Keine",
+    "perMonth": "{{amount}} pro Monat",
+    "savingsValue": "{{pct}} · {{amount}}",
+    "local": "Nur auf diesem Gerät",
+    "demo": "Demo",
+    "unpaid_one": "{{count}} offen",
+    "unpaid_other": "{{count}} offen"
+  },
+  "pages": {
+    "accounts": {
+      "empty": "Noch kein Kontostand erfasst.",
+      "how1": "Gib ein, wie viel du gerade auf dem Konto und in bar hast. Wir ziehen Ausgaben und bezahlte Fixkosten davon ab, damit du siehst, wie viel du bis zum Zahltag ausgeben kannst.",
+      "how2": "Weicht der Betrag von der Bank ab, gib den aktuellen Kontostand ein. Ausgaben werden ab diesem Moment abgezogen.",
+      "summary_one": "Du hast {{amount}} auf {{count}} Konto.",
+      "summary_other": "Du hast insgesamt {{amount}} auf {{count}} Konten."
+    },
+    "income": {
+      "summary": "Wir rechnen mit {{amount}} pro Monat.",
+      "empty": "Noch kein Einkommen. Ohne Einkommen lässt sich das Budget nicht berechnen.",
+      "how1": "Regelmäßiges Einkommen ist der Nettobetrag, der auf deinem Konto ankommt, z. B. das Gehalt. Jährliches Einkommen, z. B. ein 13. Gehalt, zählt als ein Zwölftel pro Monat.",
+      "how2": "Bei unregelmäßigem Einkommen rechnen wir nur mit dem sicheren Betrag – dem Minimum, das auch in einem schwachen Monat kommt. Was darüber hinaus kommt, trägst du auf dieser Seite ein. Es deckt zuerst Fixkosten, die das sichere Einkommen nicht deckt; der Rest wird wie unter Sparen eingestellt aufgeteilt.",
+      "how3": "Das Budget läuft von Zahltag zu Zahltag. Liegt der Zahltag am 29. bis 31., gilt in kürzeren Monaten der letzte Tag."
+    },
+    "fixed": {
+      "summary": "Du zahlst {{amount}} pro Monat.",
+      "empty": "Noch keine Fixkosten.",
+      "how1": "Fixkosten sind Zahlungen, die jeden Monat oder einmal im Jahr fällig sind: Miete, Energie, Versicherungen, Raten. Sie gehen vom Einkommen ab, bevor gespart und ausgegeben wird.",
+      "how2": "Für jährliche Zahlungen legen wir jeden Monat ein Zwölftel zurück. Anhand des Fälligkeitstags zeigt die Übersicht, was bis zum Zahltag noch zu zahlen ist.",
+      "summaryUnpaid_one": "Du zahlst {{amount}} pro Monat. Bis zum Zahltag ist noch {{count}} Zahlung offen.",
+      "summaryUnpaid_other": "Du zahlst {{amount}} pro Monat. Bis zum Zahltag sind noch {{count}} Zahlungen offen."
+    },
+    "savings": {
+      "summary": "Du sparst {{pct}} deines Einkommens, also {{amount}} pro Monat.",
+      "summaryNoIncome": "Du sparst {{pct}} deines Einkommens.",
+      "advanced": "Erweitert: zusätzliches unregelmäßiges Einkommen",
+      "how1": "Das Sparen wird gleich nach dem Zahltag zurückgelegt, noch vor dem Ausgeben, und auf Rücklage und Ziele verteilt.",
+      "how2": "Würden beim gewählten Anteil Fixkosten oder Kategorie-Minima nicht gedeckt, zeigen wir, wie viel du wirklich sparen kannst."
+    },
+    "goals": {
+      "summary": "Insgesamt {{saved}} von {{target}} gespart.",
+      "empty": "Noch keine Rücklage und keine Ziele.",
+      "how1": "Die Rücklage ist Geld für Unerwartetes, etwa eine Autoreparatur oder einen Einkommensausfall. Ihre Höhe richtet sich nach deinen notwendigen Ausgaben.",
+      "how2": "Ziele sind Dinge, auf die du sparst. Ziele mit Termin bekommen zuerst Geld aus dem Sparen."
+    },
+    "categories": {
+      "how1": "Das Geld zum Ausgeben wird nach Priorität auf die Kategorien verteilt. Höhere Priorität bekommt ein höheres Limit.",
+      "how2": "Das Minimum ist der Betrag, unter den das Limit einer Kategorie nie fällt.",
+      "summary_one": "Du hast {{amount}} pro Monat zum Ausgeben in {{count}} Kategorie.",
+      "summary_other": "Du hast {{amount}} pro Monat zum Ausgeben in {{count}} Kategorien.",
+      "summaryNoIncome_one": "{{count}} Kategorie. Limits siehst du, sobald du ein Einkommen erfasst.",
+      "summaryNoIncome_other": "{{count}} Kategorien. Limits siehst du, sobald du ein Einkommen erfasst."
+    },
+    "appearance": {
+      "summary": "Farbmodus: {{theme}}. Sprache: {{language}}."
+    }
   }
 }

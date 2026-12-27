@@ -25,9 +25,9 @@
       "yearly": "Betrag pro Jahr"
     },
     "hint": {
-      "regular": "Der Nettobetrag, der auf deinem Konto ankommt, z. B. das Gehalt.",
-      "irregular": "Z. B. Nebenjobs oder Honorare. Gib das Minimum ein, mit dem du auch in einem schwachen Monat rechnen kannst. Was mehr kommt, ist ein Bonus.",
-      "yearly": "Z. B. ein 13. Gehalt oder eine Jahresprämie. Ins Monatsbudget rechnen wir ein Zwölftel ein."
+      "regular": "Der Nettobetrag, der auf deinem Konto ankommt.",
+      "irregular": "Das Minimum, mit dem du auch in einem schwachen Monat rechnen kannst.",
+      "yearly": "Ein Zwölftel zählt zum Monatsbudget."
     },
     "meta": {
       "regular": "Regelmäßig, monatlich",
@@ -58,8 +58,8 @@
     "dueMonth": "Fälligkeitsmonat",
     "dayOption": "{{day}}.",
     "dueDayHint": {
-      "monthly": "Tag im Monat, an dem die Zahlung abgeht. Daran sehen wir, was bis zum Zahltag fällig ist.",
-      "yearly": "Tag und Monat, an dem du zahlst. Daran sehen wir, wann sie fällig ist."
+      "monthly": "Der Tag, an dem die Zahlung abgeht.",
+      "yearly": "Tag und Monat, an dem du zahlst."
     },
     "dueDayShortMonth": "In kürzeren Monaten rechnen wir mit dem letzten Tag des Monats.",
     "dueMonthly": "fällig am {{day}}.",
@@ -73,7 +73,6 @@
     "savedHint": "Optional. Wenn noch nichts, lass das Feld leer.",
     "reserve": {
       "title": "Rücklage",
-      "lead": "Geld für unerwartete Ausgaben, zum Beispiel eine Autoreparatur oder einen Einkommensausfall.",
       "add": "Rücklage festlegen",
       "editTitle": "Rücklage bearbeiten",
       "target": "Zielbetrag der Rücklage",
@@ -88,7 +87,6 @@
     },
     "goal": {
       "title": "Ziele",
-      "lead": "Wofür du sparst. Ziele mit Termin bekommen das Gesparte zuerst.",
       "add": "Ziel hinzufügen",
       "editTitle": "Ziel bearbeiten",
       "name": "Name des Ziels",
@@ -144,25 +142,12 @@
   },
   "payday": {
     "label": "Zahltag",
-    "hint": "Das Budget läuft von Zahltag zu Zahltag. Kommt das Gehalt am 29. bis 31., rechnen wir in kürzeren Monaten mit dem letzten Tag des Monats.",
+    "hint": "Das Budget läuft von Zahltag zu Zahltag.",
     "day": "{{day}}. Tag im Monat"
-  },
-  "settings": {
-    "title": "Budget",
-    "back": "Einstellungen",
-    "sections": {
-      "income": "Einkommen",
-      "fixed": "Fixkosten",
-      "savings": "Sparen",
-      "goals": "Ziele und Rücklage",
-      "categories": "Kategorien",
-      "accounts": "Konto- und Bargeldstand"
-    }
   },
   "receipts": {
     "title": "Unregelmäßiges Einkommen in diesem Zeitraum",
     "period": "Zeitraum {{from}} – {{to}}.",
-    "rule": "Ins Budget rechnen wir nur den sicheren Betrag. Was mehr kommt, deckt zuerst Fixkosten, für die das sichere Einkommen nicht reicht. Den Rest teilen wir nach dem Verhältnis im Abschnitt Sparen auf.",
     "expected": "Sicherer Betrag {{amount}}",
     "extra": "{{amount}} mehr",
     "missing": "bis zum sicheren Betrag fehlen {{amount}}",
@@ -186,7 +171,7 @@
     "account": "Eingegangen auf"
   },
   "windfall": {
-    "label": "Wie zusätzliches unregelmäßiges Einkommen aufgeteilt wird",
+    "label": "Anteil fürs Sparen",
     "split": "{{savings}} Sparen / {{spending}} Ausgeben",
     "allSpending": "alles zum Ausgeben",
     "allSavings": "alles ins Sparen",
@@ -194,7 +179,6 @@
   },
   "accounts": {
     "title": "Konten und Bargeld",
-    "lead": "Gib ein, wie viel du gerade auf dem Konto und in bar hast. Wir ziehen Ausgaben und bezahlte Fixkosten ab, damit du siehst, was du bis zum Zahltag ausgeben kannst.",
     "add": "Konto hinzufügen",
     "editTitle": "Konto bearbeiten",
     "update": "Kontostand aktualisieren",
@@ -215,7 +199,7 @@
     "balanceHint": "Der Betrag jetzt. Wenn du im Minus bist, setze ein Minus davor, z. B. -120.",
     "balanceHintEdit": "Kontostand eingegeben am {{date}}. Speichere den aktuellen Betrag, Ausgaben zählen wir ab jetzt.",
     "inUse": "Du kannst das Konto nicht löschen, ihm sind Ausgaben oder Zahlungen zugeordnet.",
-    "empty": "Noch kein Konto. Ohne Kontostand wissen wir nicht, ob das Geld bis zum Zahltag reicht.",
+    "empty": "Ohne Kontostand wissen wir nicht, ob dein Geld bis zum Zahltag reicht.",
     "total": "Gesamt",
     "asOf": "eingegeben am {{date}}",
     "paid": {

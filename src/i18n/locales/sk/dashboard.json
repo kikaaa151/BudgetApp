@@ -4,6 +4,7 @@
   "meta_few": "ešte {{count}} dni do výplaty {{date}}",
   "meta_many": "ešte {{count}} dňa do výplaty {{date}}",
   "meta_other": "ešte {{count}} dní do výplaty {{date}}",
+  "left": "Do výplaty zostáva {{remaining}} z {{total}}.",
   "uncovered": "Výdavky prekročili celý rozpočet o {{amount}}. Rozdiel pôjde na úkor sporenia.",
   "status": {
     "deficit": "Príjem nepokryje fixné výdavky, chýba {{amount}}. Uprav príjem alebo fixné výdavky.",
@@ -14,15 +15,15 @@
   "categories": {
     "title": "Kategórie",
     "edit": "Upraviť limity",
-    "amount": "{{spent}} z {{limit}}",
     "of": "z {{limit}}",
     "progress": "{{name}}: minuté {{pct}} limitu",
-    "covered": "Dorovnané o {{amount}} z kategórií {{from}}.",
-    "exceeded": "Prečerpané o {{amount}}, z iných kategórií sa to už nedá pokryť.",
-    "exhausted": "Vyčerpané, nič nezostáva.",
-    "warning": "Pozor, minuté {{pct}}.",
-    "gave": "Pôvodný limit {{original}}, {{amount}} presunuté na {{to}}.",
-    "empty": "Zatiaľ nemáš žiadne kategórie."
+    "exceeded": "Prečerpané o {{amount}}",
+    "exhausted": "Vyčerpané",
+    "warning": "Minuté {{pct}}",
+    "empty": "Zatiaľ nemáš žiadne kategórie.",
+    "received": "+{{amount}} z {{from}}",
+    "gave": "−{{amount}} pre {{to}}",
+    "remaining": "zostáva {{amount}}"
   },
   "savings": {
     "title": "Sporenie",
@@ -30,12 +31,10 @@
     "fixed": "Fixné výdavky",
     "savings": "Sporenie {{pct}} z príjmu",
     "spendable": "Na míňanie",
-    "splitTitle": "Kam ide {{amount}} tento mesiac",
-    "reserveNote": "Nasporené {{saved}} z {{target}}.",
-    "goalNote": "Nasporené {{saved}} z {{target}}, termín {{date}}.",
-    "goalNoDate": "Nasporené {{saved}} z {{target}}.",
-    "onTrack": "Stíhaš, treba {{amount}} mesačne.",
-    "behind": "Termín {{date}} nestihneš, chýba {{amount}} mesačne.",
+    "goalNote": "{{saved}} z {{target}} · do {{date}}",
+    "goalNoDate": "{{saved}} z {{target}}",
+    "onTrack": "Stíhaš termín.",
+    "behind": "Nestíhaš, chýba {{amount}} mesačne.",
     "progress": "{{name}}: nasporené {{pct}}",
     "unassigned": "Nepriradené",
     "noGoals": "Nemáš nastavený cieľ ani rezervu.",
@@ -45,14 +44,19 @@
     "extraSavings": "z toho do sporenia",
     "extraSpending": "z toho na míňanie",
     "savingsWithExtra": "Sporenie {{pct}} z príjmu a časť navyše",
-    "reserveMonths_one": "{{count}} mesiac nevyhnutných výdavkov.",
-    "reserveMonths_few": "{{count}} mesiace nevyhnutných výdavkov.",
-    "reserveMonths_many": "{{count}} mesiaca nevyhnutných výdavkov.",
-    "reserveMonths_other": "{{count}} mesiacov nevyhnutných výdavkov.",
     "miniFirst": "Najprv 1 mesiac nevyhnutných výdavkov ({{amount}}).",
     "projected": "Pri tomto tempe ho dosiahneš v {{date}}.",
     "nothingLeft": "Teraz naň nič nezostáva.",
-    "done": "Hotovo"
+    "done": "Hotovo",
+    "thisMonth": "Tento mesiac odložíš",
+    "extraNote": "vrátane {{amount}} navyše z nepravidelného príjmu",
+    "how": "Ako sa to počíta",
+    "edit": "Upraviť",
+    "editGoals": "Upraviť ciele",
+    "reserveNote_one": "{{saved}} z {{target}} · {{count}} mesiac výdavkov",
+    "reserveNote_few": "{{saved}} z {{target}} · {{count}} mesiace výdavkov",
+    "reserveNote_many": "{{saved}} z {{target}} · {{count}} mesiaca výdavkov",
+    "reserveNote_other": "{{saved}} z {{target}} · {{count}} mesiacov výdavkov"
   },
   "trend": {
     "title": "Míňaš viac ako zvyčajne?",
@@ -90,6 +94,9 @@
     "pickTitle": "Zaplatené: {{name}}",
     "pickLead": "{{amount}}, splatné {{date}}.",
     "paidFrom": "Zaplatené z",
-    "markPaid": "Označiť ako zaplatené"
+    "markPaid": "Označiť ako zaplatené",
+    "paidSection": "Zaplatené ({{count}})",
+    "paidListLabel": "Zaplatené platby",
+    "balance": "Na účte {{amount}}"
   }
 }

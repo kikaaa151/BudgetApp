@@ -30,7 +30,7 @@ test('unpaid rent before payday limits what can be spent; ticking it paid subtra
   await page.waitForURL(/#\/dashboard/)
 
   await page.getByRole('link', { name: 'Zadať zostatok na účte' }).click()
-  await page.waitForURL(/#\/settings\/budget/)
+  await page.waitForURL(/#\/settings\/accounts/)
   await button('Pridať účet').click()
   await page.getByLabel('Aktuálny zostatok na účte').fill('100')
   await button('Pridať účet').click()

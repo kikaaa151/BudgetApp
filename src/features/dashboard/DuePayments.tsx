@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 import { dueItems, paymentId, type DueItem } from '../../core/cash'
 import { defaultAccount } from '../../data/accounts'
 import { fixedPaymentRow } from '../../data/payments'
@@ -11,7 +10,9 @@ import { nowStamp } from '../../lib/id'
 import { Button } from '../../ui/Button'
 import { Dialog } from '../../ui/Dialog'
 import { SelectField } from '../../ui/Field'
-import { EmptyState, Section, StatusNote } from '../../ui/primitives'
+import { Disclosure } from '../../ui/layout'
+import { EmptyState, StatusNote } from '../../ui/primitives'
+import { ActionLink, DashSection } from './DashSection'
 
 function AccountPicker({ item, name, onClose }: { item: DueItem; name: string; onClose: () => void }) {
   const { t } = useTranslation('dashboard')
@@ -67,6 +68,46 @@ function AccountPicker({ item, name, onClose }: { item: DueItem; name: string; o
   )
 }
 
+interface RowProps {
+  item: DueItem
+  name: string
+  busy: boolean
+  onToggle: (item: DueItem, paid: boolean) => void
+}
+
+function PaymentRow({ item, name, busy, onToggle }: RowProps) {
+  const { t } = useTranslation('dashboard')
+  const f = useFormat()
+  return (
+    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-2">
+      <span className={`truncate text-sm font-medium ${item.paid ? 'text-muted' : ''}`} title={name}>
+        {name}
+      </span>
+      <span className={`text-right text-sm font-medium num ${item.paid ? 'text-muted' : ''}`}>{f.money(item.amountCents)}</span>
+      <span className="text-sm text-muted num">
+        {t('payments.due', { date: f.dayMonth(item.dueDate) })}
+        {item.overdue && !item.paid ? (
+          <>
+            {' · '}
+            <span className="font-medium text-warn">{t('payments.overdue')}</span>
+          </>
+        ) : null}
+      </span>
+      <label className="-mr-2 flex min-h-11 cursor-pointer items-center justify-end gap-2 rounded-sm px-2 text-sm hover:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-accent">
+        <input
+          type="checkbox"
+          className="size-5 accent-[var(--c-accent)] focus-visible:outline-none"
+          checked={item.paid}
+          disabled={busy}
+          aria-label={t('payments.paidFor', { name })}
+          onChange={(e) => onToggle(item, e.target.checked)}
+        />
+        <span aria-hidden>{t('payments.paid')}</span>
+      </label>
+    </li>
+  )
+}
+
 export function DuePayments({ d, className }: { d: Dashboard; className: string }) {
   const { t } = useTranslation('dashboard')
   const f = useFormat()
@@ -74,17 +115,23 @@ export function DuePayments({ d, className }: { d: Dashboard; className: string 
   const [picking, setPicking] = useState<DueItem | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
+  // Items ticked in this visit stay in place so the change is visible and can be undone.
+  const [touched, setTouched] = useState<ReadonlySet<string>>(() => new Set())
   const items = d.cash?.items ?? dueItems(data.fixed_expenses, data.fixed_payments, d.period, today)
   const nameOf = (id: string) => data.fixed_expenses.find((x) => x.id === id)?.name ?? ''
+  const keyOf = (i: DueItem) => paymentId(i.fixedId, i.dueDate)
+  const open = items.filter((i) => !i.paid || touched.has(keyOf(i)))
+  const paid = items.filter((i) => i.paid && !touched.has(keyOf(i)))
   const unpaidCents = items.filter((i) => !i.paid).reduce((s, i) => s + i.amountCents, 0)
 
-  const toggle = async (item: DueItem, paid: boolean) => {
-    if (paid && data.accounts.length > 1) return setPicking(item)
-    const id = paymentId(item.fixedId, item.dueDate)
+  const toggle = async (item: DueItem, isPaid: boolean) => {
+    const id = keyOf(item)
+    setTouched((prev) => new Set(prev).add(id))
+    if (isPaid && data.accounts.length > 1) return setPicking(item)
     setBusy(id)
     setFailed(false)
     try {
-      if (paid) await save('fixed_payments', fixedPaymentRow(item, data.accounts, today, nowStamp()))
+      if (isPaid) await save('fixed_payments', fixedPaymentRow(item, data.accounts, today, nowStamp()))
       else await remove('fixed_payments', id)
     } catch {
       setFailed(true)
@@ -92,71 +139,62 @@ export function DuePayments({ d, className }: { d: Dashboard; className: string 
       setBusy(null)
     }
   }
+  const row = (i: DueItem) => {
+    const id = keyOf(i)
+    return <PaymentRow key={id} item={i} name={nameOf(i.fixedId)} busy={busy === id} onToggle={(item, v) => void toggle(item, v)} />
+  }
 
   return (
-    <Section
+    <DashSection
       title={t('payments.title')}
       className={className}
-      action={
-        <Link to="/settings/budget" className="inline-flex min-h-11 items-center text-sm font-medium text-accent">
-          {t('payments.edit')}
-        </Link>
+      action={<ActionLink to="/settings/fixed">{t('payments.edit')}</ActionLink>}
+      footer={
+        d.cash ? (
+          <span className="py-1 num">{t('payments.balance', { amount: f.signedMoney(d.cash.totalBalanceCents) })}</span>
+        ) : (
+          <ActionLink to="/settings/accounts">{t('cash.enterBalance')}</ActionLink>
+        )
       }
     >
       {items.length === 0 ? (
-        <EmptyState title={t('payments.empty')}>{t('payments.emptyHint')}</EmptyState>
+        <div className="px-4">
+          <EmptyState title={t('payments.empty')}>{t('payments.emptyHint')}</EmptyState>
+        </div>
       ) : (
         <>
-          <ul className="divide-y divide-line" aria-label={t('payments.listLabel')}>
-            {items.map((i) => {
-              const id = paymentId(i.fixedId, i.dueDate)
-              const name = nameOf(i.fixedId)
-              return (
-                <li key={id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 pt-2 pb-1">
-                  <p className={`text-sm font-medium break-words ${i.paid ? 'text-muted' : ''}`}>{name}</p>
-                  <p className={`text-right text-sm font-medium num ${i.paid ? 'text-muted' : ''}`}>{f.money(i.amountCents)}</p>
-                  <p className="text-sm text-muted num">
-                    {t('payments.due', { date: f.dayMonth(i.dueDate) })}
-                    {i.overdue ? (
-                      <>
-                        {' · '}
-                        <span className="font-medium text-warn">{t('payments.overdue')}</span>
-                      </>
-                    ) : null}
-                  </p>
-                  <label className="-mr-2 flex min-h-11 cursor-pointer items-center justify-end gap-2 rounded-sm px-2 text-sm hover:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-accent">
-                    <input
-                      type="checkbox"
-                      className="size-5 accent-[var(--c-accent)] focus-visible:outline-none"
-                      checked={i.paid}
-                      disabled={busy === id}
-                      aria-label={t('payments.paidFor', { name })}
-                      onChange={(e) => void toggle(i, e.target.checked)}
-                    />
-                    <span aria-hidden>{t('payments.paid')}</span>
-                  </label>
-                </li>
-              )
-            })}
-          </ul>
-          <div className="flex justify-between gap-3 border-t border-line-strong pt-2 text-sm font-semibold" aria-live="polite">
+          {open.length ? (
+            <ul className="divide-y divide-line" aria-label={t('payments.listLabel')}>
+              {open.map(row)}
+            </ul>
+          ) : null}
+          <div className={`flex min-h-11 items-center justify-between gap-3 px-4 py-2 text-sm ${open.length ? 'border-t border-line' : ''}`} aria-live="polite">
             {unpaidCents > 0 ? (
               <>
-                <span>{t('payments.unpaidTotal')}</span>
-                <span className="text-right num">{f.money(unpaidCents)}</span>
+                <span className="font-semibold">{t('payments.unpaidTotal')}</span>
+                <span className="text-right font-semibold num">{f.money(unpaidCents)}</span>
               </>
             ) : (
               <StatusNote tone="ok">{t('payments.allPaid')}</StatusNote>
             )}
           </div>
+          {paid.length ? (
+            <div className="border-t border-line px-4">
+              <Disclosure summary={t('payments.paidSection', { count: paid.length })}>
+                <ul className="-mx-4 divide-y divide-line border-t border-line" aria-label={t('payments.paidListLabel')}>
+                  {paid.map(row)}
+                </ul>
+              </Disclosure>
+            </div>
+          ) : null}
         </>
       )}
       {failed ? (
-        <div role="alert" className="mt-2">
+        <div role="alert" className="border-t border-line px-4 py-2">
           <StatusNote tone="danger">{t('common:states.saveError')}</StatusNote>
         </div>
       ) : null}
       {picking ? <AccountPicker item={picking} name={nameOf(picking.fixedId)} onClose={() => setPicking(null)} /> : null}
-    </Section>
+    </DashSection>
   )
 }

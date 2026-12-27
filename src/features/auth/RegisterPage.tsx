@@ -9,6 +9,7 @@ import { TextField } from '../../ui/Field'
 import { StatusNote } from '../../ui/primitives'
 import { authErrorKey, MIN_PASSWORD_LENGTH, validEmail } from './authErrors'
 import { AuthLayout, TextLink } from './AuthLayout'
+import { EmailSentPanel } from './EmailSent'
 
 interface Errors {
   email?: string
@@ -59,13 +60,14 @@ export default function RegisterPage() {
   if (sentTo) {
     return (
       <AuthLayout title={t('register.checkTitle')} back="/login">
-        <div role="status" className="grid gap-3">
-          <p>{t('register.checkText', { email: sentTo })}</p>
-          <p className="text-sm text-muted">{t('register.checkSpam')}</p>
-        </div>
-        <div className="mt-6">
-          <TextLink to="/login">{t('register.toLogin')}</TextLink>
-        </div>
+        <EmailSentPanel
+          email={sentTo}
+          resend={async () =>
+            supabase ? supabase.auth.resend({ type: 'signup', email: sentTo, options: { emailRedirectTo: redirectUrl() } }) : { error: null }
+          }
+        />
+        <p className="mt-6 text-sm text-muted">{t('register.checkText')}</p>
+        <TextLink to="/login">{t('register.toLogin')}</TextLink>
       </AuthLayout>
     )
   }

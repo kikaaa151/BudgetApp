@@ -1,14 +1,5 @@
 {
   "title": "Settings",
-  "budget": {
-    "title": "Budget",
-    "edit": "Income, costs, categories and savings",
-    "editHint": "Change what your budget is based on",
-    "recurring": "Recurring payments",
-    "recurringHint": "Subscriptions and regular expenses",
-    "import": "Import from bank",
-    "importHint": "Load expenses from a CSV file"
-  },
   "appearance": {
     "title": "Appearance and language",
     "theme": "Color mode",
@@ -20,16 +11,20 @@
     "saveError": "The language changed, but it couldn't be saved to your profile. Try again."
   },
   "data": {
-    "title": "Data",
-    "explanation": "Download a backup of all your data, or your expenses as a spreadsheet for Excel.",
+    "title": "Backup and data",
     "exportJson": "Export backup (JSON)",
     "exportCsv": "Export expenses (CSV)",
     "exportError": "The file couldn't be created. Try again.",
-    "exported": "{{name}} has been downloaded."
+    "exported": "{{name}} has been downloaded.",
+    "summaryLocal": "Your data is only in this browser, so download a backup now and then.",
+    "summaryCloud": "Your data is stored in your account. You can download a backup any time.",
+    "downloadTitle": "Download",
+    "how1": "The backup (JSON) contains all data and can restore everything.",
+    "how2": "The CSV contains only expenses as a table, e.g. for Excel. It cannot be used to restore."
   },
   "restore": {
     "title": "Restore from backup",
-    "explanation": "Upload a JSON backup from this app. You'll see what it contains before anything is replaced.",
+    "explanation": "Before anything is replaced, you will see what the backup contains.",
     "choose": "Choose backup file",
     "confirmTitle": "Replace your data with the backup?",
     "exportedAt": "Backup from {{date}} contains:",
@@ -58,11 +53,9 @@
     "offline": "Restoring to your account needs an internet connection. Connect and try again. Nothing has changed."
   },
   "account": {
-    "title": "Account and data on this device",
     "demoTitle": "Demo",
     "demoText": "You're viewing made-up data. It will be deleted when you leave the demo.",
     "leaveDemo": "Leave demo",
-    "localText": "Your data is stored only in this browser.",
     "wipe": "Delete all data on this device",
     "wipeTitle": "Delete all data?",
     "wipeText": "This deletes your budget, expenses, goals and category corrections in this browser. It can't be undone. If you want to keep your data, download a backup first.",
@@ -72,11 +65,16 @@
     "confirm": "Delete data",
     "error": "The data couldn't be deleted. Try again.",
     "login": "Sign in",
-    "loginHint": "With an account, your data is available on all your devices. After signing in, we will offer to upload the data from this device."
+    "loginHint": "With an account, your data is available on all your devices. After signing in, we will offer to upload the data from this device.",
+    "pageTitle": "Account",
+    "summaryCloud": "Signed in as {{email}}.",
+    "summaryLocal": "Your data is stored only in this browser.",
+    "summaryDemo": "You are viewing a demo with made-up data.",
+    "loginTitle": "Sign in",
+    "wipeSection": "Delete data",
+    "wipeHint": "Deletes everything in this browser. This cannot be undone."
   },
   "cloud": {
-    "title": "Account",
-    "signedInAs": "Signed-in e-mail",
     "syncText": "Your data is stored in your account and a copy stays on this device, so the app also works offline. Changes are sent once you are online.",
     "syncNow": "Sync now",
     "signOut": "Sign out",
@@ -85,16 +83,16 @@
     "unsentText": "Changes not yet in your account: {{count}}. They cannot be sent without a connection. If you sign out now, they will be lost. Connect and wait for the sync.",
     "signOutAnyway": "Sign out anyway",
     "deleteTitle": "Delete account",
-    "deleteText": "Deletes the account and all its data on the server and on this device. This cannot be undone. If you want to keep your data, download a backup first.",
+    "deleteText": "Deletes the account and all its data on the server and on this device. This cannot be undone.",
     "delete": "Delete account and all data",
     "deleteConfirmTitle": "Delete account and all data?",
     "deleteConfirmText": "Your account, budget, expenses, goals and category corrections will be permanently deleted from the server and this device.",
     "deleteConfirm": "Delete account",
-    "deleteError": "The account could not be deleted. Check your connection and try again."
+    "deleteError": "The account could not be deleted. Check your connection and try again.",
+    "syncTitle": "Sync"
   },
   "footer": {
     "notAdvice": "This is not financial advice.",
-    "privacy": "Privacy",
     "version": "Version {{version}}"
   },
   "privacy": {
@@ -116,5 +114,83 @@
     "contactTitle": "Contact",
     "contact": "You'll find contact details in the project repository on GitHub.",
     "whereAccount": "If you sign in, your data is stored in a database in a Supabase data centre in Europe and a copy stays in this browser so the app works offline. Access is restricted by row level security, so you only see your own data. To sign you in, Supabase processes your e-mail and, when you use GitHub or Google, basic profile data from that provider."
+  },
+  "howItWorks": "How it works",
+  "groups": {
+    "money": "Money",
+    "expenses": "Expenses",
+    "app": "App"
+  },
+  "rows": {
+    "accounts": "Account balance",
+    "income": "Income",
+    "fixed": "Fixed costs",
+    "savings": "Savings",
+    "goals": "Goals and reserve",
+    "categories": "Categories and limits",
+    "recurring": "Recurring payments",
+    "import": "Import from bank",
+    "importHint": "Expenses from a CSV file",
+    "appearance": "Appearance and language",
+    "account": "Account",
+    "data": "Backup and data",
+    "dataHint": "Download or restore a backup",
+    "privacy": "Privacy",
+    "notSet": "Not set",
+    "none": "None",
+    "perMonth": "{{amount}} a month",
+    "savingsValue": "{{pct}} · {{amount}}",
+    "local": "Only on this device",
+    "demo": "Demo",
+    "unpaid_one": "{{count}} unpaid",
+    "unpaid_other": "{{count}} unpaid"
+  },
+  "pages": {
+    "accounts": {
+      "empty": "No balance entered yet.",
+      "how1": "Enter how much you have in your account and in cash right now. We subtract expenses and paid fixed costs from it, so you can see how much you can spend until payday.",
+      "how2": "When the amount drifts from your bank, enter the current balance. Expenses are subtracted from that moment on.",
+      "summary_one": "You have {{amount}} in {{count}} account.",
+      "summary_other": "You have {{amount}} in {{count}} accounts."
+    },
+    "income": {
+      "summary": "We count on {{amount}} a month.",
+      "empty": "No income yet. The budget cannot be calculated without it.",
+      "how1": "Regular income is the net amount that reaches your account, e.g. your salary. Yearly income, e.g. a 13th salary, counts as one twelfth per month.",
+      "how2": "For irregular income we only count the sure amount – the minimum that arrives even in a weak month. Record anything extra on this page. It first covers fixed costs the sure income does not, the rest is split as set in Savings.",
+      "how3": "The budget runs from payday to payday. If payday is the 29th to 31st, shorter months use their last day."
+    },
+    "fixed": {
+      "summary": "You pay {{amount}} a month.",
+      "empty": "No fixed costs yet.",
+      "how1": "Fixed costs are payments you must make every month or once a year: rent, utilities, insurance, loans. They come out of income before savings and spending.",
+      "how2": "For yearly payments we set aside one twelfth each month. The due day lets the Overview show what still needs paying before payday.",
+      "summaryUnpaid_one": "You pay {{amount}} a month. {{count}} payment is still due before payday.",
+      "summaryUnpaid_other": "You pay {{amount}} a month. {{count}} payments are still due before payday."
+    },
+    "savings": {
+      "summary": "You save {{pct}} of your income, that is {{amount}} a month.",
+      "summaryNoIncome": "You save {{pct}} of your income.",
+      "advanced": "Advanced: extra irregular income",
+      "how1": "Savings are set aside right after payday, before spending, and split between the reserve and your goals.",
+      "how2": "If the chosen rate would leave fixed costs or category minimums uncovered, we show how much you can really save."
+    },
+    "goals": {
+      "summary": "Saved {{saved}} of {{target}} in total.",
+      "empty": "No reserve or goals yet.",
+      "how1": "The reserve is money for the unexpected, like a car repair or lost income. Its size is based on your essential costs.",
+      "how2": "Goals are things you save for. Goals with a deadline get savings first."
+    },
+    "categories": {
+      "how1": "Spending money is split between categories by priority. A higher priority gets a bigger limit.",
+      "how2": "The minimum is the amount a category limit never drops below.",
+      "summary_one": "You have {{amount}} a month to spend in {{count}} category.",
+      "summary_other": "You have {{amount}} a month to spend in {{count}} categories.",
+      "summaryNoIncome_one": "{{count}} category. Limits appear once you add income.",
+      "summaryNoIncome_other": "{{count}} categories. Limits appear once you add income."
+    },
+    "appearance": {
+      "summary": "Color mode: {{theme}}. Language: {{language}}."
+    }
   }
 }

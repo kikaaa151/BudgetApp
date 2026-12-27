@@ -8,6 +8,8 @@ import { TextField } from '../../ui/Field'
 import { StatusNote } from '../../ui/primitives'
 import { authErrorKey, validEmail } from './authErrors'
 import { AuthLayout, TextLink } from './AuthLayout'
+import { ResendButton } from './EmailSent'
+import { GitHubLogo, GoogleLogo } from './ProviderLogos'
 
 type Provider = 'github' | 'google'
 const PROVIDER_NAMES: Record<Provider, string> = { github: 'GitHub', google: 'Google' }
@@ -27,6 +29,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('')
   const [errors, setErrors] = useState<Errors>({})
   const [busy, setBusy] = useState<'password' | Provider | null>(null)
+  const [unconfirmed, setUnconfirmed] = useState<string | null>(null)
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -35,6 +38,7 @@ export default function LoginPage() {
     if (!validEmail(email)) next.email = t('errors.emailInvalid')
     if (!password) next.password = t('errors.passwordRequired')
     setErrors(next)
+    setUnconfirmed(null)
     if (next.email || next.password || !supabase) return
     setBusy('password')
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
@@ -42,7 +46,10 @@ export default function LoginPage() {
     if (!error) return
     const key = authErrorKey(error)
     if (key === 'invalidCredentials') setErrors({ password: t('errors.invalidCredentials') })
-    else if (key === 'emailNotConfirmed') setErrors({ email: t('errors.emailNotConfirmed') })
+    else if (key === 'emailNotConfirmed') {
+      setErrors({ email: t('errors.emailNotConfirmed') })
+      setUnconfirmed(email.trim())
+    }
     else setErrors({ form: t(`errors.${key}`) })
   }
 
@@ -84,6 +91,7 @@ export default function LoginPage() {
           error={errors.email}
           onChange={(e) => {
             setEmail(e.target.value)
+            setUnconfirmed(null)
             setErrors((x) => ({ ...x, email: undefined }))
           }}
         />
@@ -102,6 +110,15 @@ export default function LoginPage() {
           />
           <TextLink to="/forgot">{t('login.forgot')}</TextLink>
         </div>
+        {unconfirmed ? (
+          <ResendButton
+            key={unconfirmed}
+            label={t('login.resendConfirm')}
+            send={async () =>
+              supabase ? supabase.auth.resend({ type: 'signup', email: unconfirmed, options: { emailRedirectTo: redirectUrl() } }) : { error: null }
+            }
+          />
+        ) : null}
         {errors.form ? (
           <div role="alert">
             <StatusNote tone="danger">{errors.form}</StatusNote>
@@ -115,9 +132,11 @@ export default function LoginPage() {
       <div className="mt-8 grid gap-2 border-t border-line pt-6">
         <p className="text-sm text-muted">{t('login.or')}</p>
         <Button block loading={busy === 'github'} disabled={busy !== null} onClick={() => void oauth('github')}>
+          {busy === 'github' ? null : <GitHubLogo />}
           {t('login.github')}
         </Button>
         <Button block loading={busy === 'google'} disabled={busy !== null} onClick={() => void oauth('google')}>
+          {busy === 'google' ? null : <GoogleLogo />}
           {t('login.google')}
         </Button>
         {errors.oauth ? (

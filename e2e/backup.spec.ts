@@ -5,7 +5,7 @@ test('backup: export JSON, change data, restore the backup', async ({ page }) =>
   await page.getByRole('button', { name: 'Vyskúšať s ukážkovými dátami' }).click()
   await page.waitForURL(/#\/dashboard/)
 
-  await page.goto('#/settings')
+  await page.goto('#/settings/data')
   const downloadPromise = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Exportovať zálohu (JSON)' }).click()
   const backupPath = await (await downloadPromise).path()
@@ -19,7 +19,7 @@ test('backup: export JSON, change data, restore the backup', async ({ page }) =>
   await add.getByRole('button', { name: 'Pridať výdavok' }).click()
   await expect(page.getByText('Výdavok, ktorý obnova zmaže')).toBeVisible()
 
-  await page.goto('#/settings')
+  await page.goto('#/settings/data')
   await page.getByLabel('Vybrať súbor zálohy').setInputFiles(backupPath)
   const confirm = page.getByRole('dialog', { name: 'Nahradiť dáta zálohou?' })
   await expect(confirm).toBeVisible()
@@ -35,7 +35,7 @@ test('backup: invalid file is rejected without changes', async ({ page }) => {
   await page.goto('#/start')
   await page.getByRole('button', { name: 'Vyskúšať s ukážkovými dátami' }).click()
   await page.waitForURL(/#\/dashboard/)
-  await page.goto('#/settings')
+  await page.goto('#/settings/data')
   await page.getByLabel('Vybrať súbor zálohy').setInputFiles({
     name: 'zla-zaloha.json',
     mimeType: 'application/json',

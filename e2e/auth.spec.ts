@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { mockSupabase, PUBLISHABLE_KEY } from './supabaseMock'
 
 test.use({ serviceWorkers: 'block' })
@@ -98,4 +98,84 @@ test('login shows field errors and a clear message when GitHub sign-in is off', 
 
   await page.getByRole('button', { name: 'Pokračovať cez GitHub' }).click()
   await expect(page.getByText('Prihlásenie cez GitHub ešte nie je zapnuté. Použi e-mail a heslo.')).toBeVisible()
+})
+
+const SUPABASE = 'https://mock-supabase.test'
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Expose-Headers': '*',
+}
+
+async function fakeAuth(page: Page, path: string, status: number, body: unknown) {
+  let calls = 0
+  await page.route(`${SUPABASE}${path}`, (route) => {
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS })
+    calls++
+    return route.fulfill({
+      status,
+      headers: { ...CORS, 'Content-Type': 'application/json', 'X-Supabase-Api-Version': '2024-01-01' },
+      body: JSON.stringify(body),
+    })
+  })
+  return () => calls
+}
+
+const RATE_LIMIT = { code: 'over_email_send_rate_limit', error_code: 'over_email_send_rate_limit', msg: 'email rate limit exceeded' }
+
+test('sign-up that needs confirmation: e-mail panel, 60 s resend cooldown, rate-limit message', async ({ page }) => {
+  await page.clock.install()
+  await mockSupabase(page)
+  const now = new Date().toISOString()
+  await fakeAuth(page, '/auth/v1/signup*', 200, {
+    id: '00000000-0000-4000-8000-000000000001',
+    aud: 'authenticated',
+    role: 'authenticated',
+    email: 'jana@example.com',
+    app_metadata: { provider: 'email', providers: ['email'] },
+    user_metadata: {},
+    identities: [{ id: '1' }],
+    created_at: now,
+    updated_at: now,
+  })
+  const resends = await fakeAuth(page, '/auth/v1/resend*', 429, RATE_LIMIT)
+
+  await page.goto('#/register')
+  await page.getByLabel('E-mail').fill('jana@example.com')
+  await page.getByLabel('Nové heslo').fill('dlhe-heslo-123')
+  await page.getByLabel('Heslo znova').fill('dlhe-heslo-123')
+  await page.getByRole('checkbox').check()
+  await page.getByRole('button', { name: 'Vytvoriť účet', exact: true }).click()
+
+  await expect(page.getByText('Poslali sme e-mail na jana@example.com.')).toBeVisible()
+  await expect(page.getByText('Môže prísť aj o niekoľko minút. Pozri aj priečinok Spam alebo Promo akcie.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Poslať znova (60 s)' })).toBeDisabled()
+
+  await page.clock.runFor(30_000)
+  await expect(page.getByRole('button', { name: 'Poslať znova (30 s)' })).toBeDisabled()
+  await page.clock.runFor(31_000)
+  const resend = page.getByRole('button', { name: 'Poslať znova', exact: true })
+  await expect(resend).toBeEnabled()
+  await resend.click()
+  await expect(page.getByText('E-mailov sme poslali priveľa. Skús to znova o hodinu, alebo sa prihlás cez GitHub.')).toBeVisible()
+  await expect(resend).toBeDisabled()
+  expect(resends()).toBe(1)
+})
+
+test('login with an unconfirmed e-mail offers to resend the confirmation', async ({ page }) => {
+  await mockSupabase(page)
+  await fakeAuth(page, '/auth/v1/token*', 400, { code: 'email_not_confirmed', error_code: 'email_not_confirmed', msg: 'Email not confirmed' })
+  const resends = await fakeAuth(page, '/auth/v1/resend*', 200, {})
+
+  await page.goto('#/login')
+  await page.getByLabel('E-mail').fill('jana@example.com')
+  await page.getByLabel('Heslo', { exact: true }).fill('dlhe-heslo-123')
+  await page.getByRole('button', { name: 'Prihlásiť sa', exact: true }).click()
+  await expect(page.getByText('E-mail ešte nie je potvrdený.', { exact: false })).toBeVisible()
+
+  await page.getByRole('button', { name: 'Poslať potvrdzovací e-mail znova', exact: true }).click()
+  await expect(page.getByText('E-mail sme poslali znova.')).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Poslať potvrdzovací e-mail znova \(\d+ s\)$/ })).toBeDisabled()
+  expect(resends()).toBe(1)
 })

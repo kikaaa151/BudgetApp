@@ -15,7 +15,17 @@ const RecurringPage = lazy(() => import('../features/expenses/RecurringPage'))
 const ImportPage = lazy(() => import('../features/import/ImportPage'))
 const AssistantPage = lazy(() => import('../features/assistant/AssistantPage'))
 const SettingsPage = lazy(() => import('../features/settings/SettingsPage'))
-const BudgetSettingsPage = lazy(() => import('../features/settings/BudgetSettingsPage'))
+const budgetPage = <K extends keyof typeof import('../features/settings/BudgetPages')>(name: K) =>
+  lazy(() => import('../features/settings/BudgetPages').then((m) => ({ default: m[name] })))
+const AccountsSettingsPage = budgetPage('AccountsSettingsPage')
+const IncomeSettingsPage = budgetPage('IncomeSettingsPage')
+const FixedSettingsPage = budgetPage('FixedSettingsPage')
+const SavingsSettingsPage = budgetPage('SavingsSettingsPage')
+const GoalsSettingsPage = budgetPage('GoalsSettingsPage')
+const CategoriesSettingsPage = budgetPage('CategoriesSettingsPage')
+const AppearanceSettingsPage = budgetPage('AppearanceSettingsPage')
+const AccountSettingsPage = lazy(() => import('../features/settings/AccountSettingsPage'))
+const DataSettingsPage = lazy(() => import('../features/settings/DataSettingsPage'))
 const PrivacyPage = lazy(() => import('../features/settings/PrivacyPage'))
 const LoginPage = lazy(() => import('../features/auth/LoginPage'))
 const RegisterPage = lazy(() => import('../features/auth/RegisterPage'))
@@ -122,7 +132,16 @@ export function App() {
               <Route path="/expenses/import" element={<ImportPage />} />
               <Route path="/assistant" element={<AssistantPage />} />
               <Route path="/settings" element={<SettingsPage />} />
-              <Route path="/settings/budget" element={<BudgetSettingsPage />} />
+              <Route path="/settings/budget" element={<Navigate to="/settings" replace />} />
+              <Route path="/settings/accounts" element={<AccountsSettingsPage />} />
+              <Route path="/settings/income" element={<IncomeSettingsPage />} />
+              <Route path="/settings/fixed" element={<FixedSettingsPage />} />
+              <Route path="/settings/savings" element={<SavingsSettingsPage />} />
+              <Route path="/settings/goals" element={<GoalsSettingsPage />} />
+              <Route path="/settings/categories" element={<CategoriesSettingsPage />} />
+              <Route path="/settings/appearance" element={<AppearanceSettingsPage />} />
+              <Route path="/settings/account" element={<AccountSettingsPage />} />
+              <Route path="/settings/data" element={<DataSettingsPage />} />
             </Route>
             <Route path="*" element={<Navigate to={space ? '/dashboard' : '/start'} replace />} />
           </Routes>

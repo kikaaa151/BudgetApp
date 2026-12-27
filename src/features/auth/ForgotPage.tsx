@@ -6,6 +6,7 @@ import { TextField } from '../../ui/Field'
 import { StatusNote } from '../../ui/primitives'
 import { authErrorKey, validEmail } from './authErrors'
 import { AuthLayout, TextLink } from './AuthLayout'
+import { EmailSentPanel } from './EmailSent'
 
 export default function ForgotPage() {
   const { t } = useTranslation('auth')
@@ -15,13 +16,16 @@ export default function ForgotPage() {
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState(false)
 
+  const sendLink = async (address: string) =>
+    supabase ? supabase.auth.resetPasswordForEmail(address, { redirectTo: redirectUrl('recovery') }) : { error: null }
+
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setFormError(null)
     if (!validEmail(email)) return setFieldError(t('errors.emailInvalid'))
     if (!supabase) return
     setBusy(true)
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: redirectUrl('recovery') })
+    const { error } = await sendLink(email.trim())
     setBusy(false)
     if (error) setFormError(t(`errors.${authErrorKey(error)}`, { provider: '' }))
     else setSent(true)
@@ -30,13 +34,9 @@ export default function ForgotPage() {
   if (sent) {
     return (
       <AuthLayout title={t('forgot.sentTitle')} back="/login">
-        <div role="status" className="grid gap-3">
-          <p>{t('forgot.sentText', { email: email.trim() })}</p>
-          <p className="text-sm text-muted">{t('register.checkSpam')}</p>
-        </div>
-        <div className="mt-6">
-          <TextLink to="/login">{t('register.toLogin')}</TextLink>
-        </div>
+        <EmailSentPanel email={email.trim()} resend={() => sendLink(email.trim())} />
+        <p className="mt-6 text-sm text-muted">{t('forgot.sentText')}</p>
+        <TextLink to="/login">{t('register.toLogin')}</TextLink>
       </AuthLayout>
     )
   }

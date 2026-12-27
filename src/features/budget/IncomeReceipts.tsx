@@ -9,6 +9,7 @@ import { newId, nowStamp } from '../../lib/id'
 import { Button } from '../../ui/Button'
 import { Dialog } from '../../ui/Dialog'
 import { MoneyField, SelectField, TextField } from '../../ui/Field'
+import { Panel } from '../../ui/layout'
 import { StatusNote } from '../../ui/primitives'
 import { minReceiptDate, validateAmount, validateNote, validateReceiptDate } from './forms'
 import { useErrorText, useFormState } from './hooks'
@@ -172,12 +173,10 @@ export function IncomeReceipts() {
   if (sources.length === 0) return null
 
   return (
-    <div className="mt-6 border-t border-line pt-6">
-      <h3 className="text-base font-semibold">{t('receipts.title')}</h3>
-      <p className="mt-1 text-sm text-muted">
-        {t('receipts.period', { from: f.date(period.start), to: f.date(period.end) })} {t('receipts.rule')}
-      </p>
-      <ul className="mt-2 divide-y divide-line">
+    <section>
+      <h2 className="text-base font-semibold">{t('receipts.title')}</h2>
+      <p className="mt-1 text-sm text-muted">{t('receipts.period', { from: f.date(period.start), to: f.date(period.end) })}</p>
+      <div className="mt-3 grid gap-4">
         {sources.map((source) => {
           const receipts = data.income_receipts
             .filter((r) => r.sourceId === source.id && r.receivedOn >= period.start && r.receivedOn <= period.end)
@@ -185,36 +184,40 @@ export function IncomeReceipts() {
           const received = receipts.reduce((s, r) => s + r.amountCents, 0)
           const diff = received - source.amountCents
           return (
-            <li key={source.id} className="py-4">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="font-medium break-words">{source.name}</span>
-                <span className="text-right font-medium num">{f.money(received)}</span>
-              </div>
-              <p className="text-sm text-muted">
-                {t('receipts.expected', { amount: f.money(source.amountCents) })}
-                {diff !== 0 ? ` · ${diff > 0 ? t('receipts.extra', { amount: f.money(diff) }) : t('receipts.missing', { amount: f.money(-diff) })}` : null}
-              </p>
-              {receipts.length === 0 ? (
-                <p className="mt-2 text-sm text-muted">{t('receipts.none')}</p>
-              ) : (
-                <ul className="mt-2 divide-y divide-line border-y border-line" aria-label={t('receipts.listLabel', { name: source.name })}>
-                  {receipts.map((r) => (
-                    <li key={r.id}>
-                      <button
-                        type="button"
-                        onClick={() => setOpen({ source, receipt: r })}
-                        className="grid min-h-11 w-full grid-cols-[56px_minmax(0,1fr)_auto_16px] items-center gap-x-3 py-2 text-left text-sm hover:bg-accent-soft"
-                      >
-                        <span className="text-muted num">{f.dayMonth(r.receivedOn)}</span>
-                        <span className={`min-w-0 break-words ${r.note ? '' : 'text-muted'}`}>{r.note || t('receipts.noNote')}</span>
-                        <span className="text-right font-medium num">{f.money(r.amountCents)}</span>
-                        <Pencil className="size-4 text-muted" aria-hidden />
-                        <span className="sr-only">{t('common:actions.edit')}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
+            <div key={source.id}>
+              <Panel className="overflow-hidden">
+                <div className="px-4 py-3">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="font-medium break-words">{source.name}</span>
+                    <span className="text-right font-semibold num">{f.money(received)}</span>
+                  </div>
+                  <p className="text-sm text-muted">
+                    {t('receipts.expected', { amount: f.money(source.amountCents) })}
+                    {diff !== 0 ? ` · ${diff > 0 ? t('receipts.extra', { amount: f.money(diff) }) : t('receipts.missing', { amount: f.money(-diff) })}` : null}
+                  </p>
+                </div>
+                {receipts.length === 0 ? (
+                  <p className="border-t border-line px-4 py-3 text-sm text-muted">{t('receipts.none')}</p>
+                ) : (
+                  <ul className="divide-y divide-line border-t border-line" aria-label={t('receipts.listLabel', { name: source.name })}>
+                    {receipts.map((r) => (
+                      <li key={r.id}>
+                        <button
+                          type="button"
+                          onClick={() => setOpen({ source, receipt: r })}
+                          className="grid min-h-12 w-full grid-cols-[56px_minmax(0,1fr)_auto_16px] items-center gap-x-3 px-4 py-2 text-left text-sm hover:bg-accent-soft focus-visible:-outline-offset-2"
+                        >
+                          <span className="text-muted num">{f.dayMonth(r.receivedOn)}</span>
+                          <span className={`min-w-0 break-words ${r.note ? '' : 'text-muted'}`}>{r.note || t('receipts.noNote')}</span>
+                          <span className="text-right num">{f.money(r.amountCents)}</span>
+                          <Pencil className="size-4 text-muted" aria-hidden />
+                          <span className="sr-only">{t('common:actions.edit')}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Panel>
               <Button
                 icon={Plus}
                 className="mt-3"
@@ -223,11 +226,11 @@ export function IncomeReceipts() {
               >
                 {t('receipts.add')}
               </Button>
-            </li>
+            </div>
           )
         })}
-      </ul>
+      </div>
       {open ? <ReceiptDialog source={open.source} receipt={open.receipt} onClose={() => setOpen(null)} /> : null}
-    </div>
+    </section>
   )
 }

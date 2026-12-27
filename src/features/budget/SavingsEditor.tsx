@@ -1,4 +1,4 @@
-import { useId, useMemo } from 'react'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { computeBudget, type Suggestion } from '../../core/budget'
 import { MAX_SAVINGS_PCT, MIN_SAVINGS_PCT } from '../../core/types'
@@ -6,6 +6,7 @@ import { budgetInput } from '../../data/selectors'
 import { useData } from '../../data/store'
 import { useFormat } from '../../lib/format'
 import { Button } from '../../ui/Button'
+import { Panel, RangeField } from '../../ui/layout'
 import { StatusNote } from '../../ui/primitives'
 import { SAVINGS_PRESETS, usefulSuggestions } from './forms'
 
@@ -18,7 +19,6 @@ export function SavingsEditor({ value, onChange }: SavingsEditorProps) {
   const { t } = useTranslation('budget')
   const f = useFormat()
   const { data } = useData()
-  const sliderId = useId()
   const budget = useMemo(() => {
     try {
       return computeBudget({ ...budgetInput(data), savingsPct: value })
@@ -33,31 +33,16 @@ export function SavingsEditor({ value, onChange }: SavingsEditorProps) {
 
   return (
     <div className="grid gap-4">
-      <div>
-        <div className="flex items-baseline justify-between gap-4">
-          <label htmlFor={sliderId} className="text-sm font-medium">
-            {t('savings.label')}
-          </label>
-          <span className="text-lg font-semibold num" aria-hidden>
-            {f.pct(value)}
-          </span>
-        </div>
-        <input
-          id={sliderId}
-          type="range"
-          min={MIN_SAVINGS_PCT}
-          max={MAX_SAVINGS_PCT}
-          step={1}
-          value={value}
-          aria-valuetext={f.pct(value)}
-          onChange={(e) => onChange(Number(e.target.value))}
-          className="block h-11 w-full cursor-pointer accent-[var(--c-accent)]"
-        />
-        <div className="mt-1 flex justify-between text-xs text-muted" aria-hidden>
-          <span>{f.pct(MIN_SAVINGS_PCT)}</span>
-          <span>{f.pct(MAX_SAVINGS_PCT)}</span>
-        </div>
-      </div>
+      <RangeField
+        label={t('savings.label')}
+        min={MIN_SAVINGS_PCT}
+        max={MAX_SAVINGS_PCT}
+        value={value}
+        onChange={onChange}
+        valueText={f.pct(value)}
+        minLabel={f.pct(MIN_SAVINGS_PCT)}
+        maxLabel={f.pct(MAX_SAVINGS_PCT)}
+      />
 
       <div role="group" aria-label={t('savings.presets')} className="flex flex-wrap gap-2">
         {SAVINGS_PRESETS.map((pct) => (
@@ -76,16 +61,18 @@ export function SavingsEditor({ value, onChange }: SavingsEditorProps) {
         <StatusNote tone="info">{t('savings.noIncome')}</StatusNote>
       ) : (
         <div aria-live="polite">
-          <dl className="grid grid-cols-[1fr_auto] gap-y-1 border-y border-line py-3 text-sm">
-            <dt>{t('savings.income')}</dt>
-            <dd className="pl-3 text-right num">{f.money(budget.incomeCents)}</dd>
-            <dt>{t('savings.fixed')}</dt>
-            <dd className="pl-3 text-right num">{f.signedMoney(-budget.fixedCents)}</dd>
-            <dt>{t('savings.savings', { pct: f.pct(budget.savingsPct) })}</dt>
-            <dd className="pl-3 text-right num">{f.signedMoney(-budget.savingsCents)}</dd>
-            <dt className="border-t border-line-strong pt-1 font-semibold">{t('savings.spendable')}</dt>
-            <dd className="border-t border-line-strong pt-1 pl-3 text-right font-semibold num">{f.money(budget.spendableCents)}</dd>
-          </dl>
+          <Panel className="overflow-hidden">
+            <dl className="grid grid-cols-[1fr_auto] text-sm [&>*]:py-2">
+              <dt className="pl-4">{t('savings.income')}</dt>
+              <dd className="pr-4 pl-3 text-right num">{f.money(budget.incomeCents)}</dd>
+              <dt className="border-t border-line pl-4">{t('savings.fixed')}</dt>
+              <dd className="border-t border-line pr-4 pl-3 text-right num">{f.signedMoney(-budget.fixedCents)}</dd>
+              <dt className="border-t border-line pl-4">{t('savings.savings', { pct: f.pct(budget.savingsPct) })}</dt>
+              <dd className="border-t border-line pr-4 pl-3 text-right num">{f.signedMoney(-budget.savingsCents)}</dd>
+              <dt className="border-t border-line-strong pl-4 text-base font-semibold">{t('savings.spendable')}</dt>
+              <dd className="border-t border-line-strong pr-4 pl-3 text-right text-base font-semibold num">{f.money(budget.spendableCents)}</dd>
+            </dl>
+          </Panel>
           {budget.status === 'ok' ? null : (
             <div className="mt-3 grid gap-2">
               <StatusNote tone={budget.status === 'reduced_savings' ? 'warning' : 'danger'}>

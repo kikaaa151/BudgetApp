@@ -191,7 +191,6 @@ export function AccountsEditor(props: EditorProps) {
 
   return (
     <>
-      <p className="pb-3 text-sm text-muted">{t('accounts.lead')}</p>
       <ListEditor
         {...props}
         items={items}
