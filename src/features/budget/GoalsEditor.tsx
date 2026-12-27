@@ -107,17 +107,18 @@ function OptionLabel({ title, note, amount }: { title: string; note?: string; am
   )
 }
 
-function ReserveForm({ item, close, onDirty }: FormSlot<GoalRow>) {
+function ReserveForm({ item, close, onDirty, savedDefaultCents = 0 }: FormSlot<GoalRow> & { savedDefaultCents?: number }) {
   const { t } = useTranslation('budget')
   const f = useFormat()
   const errorText = useErrorText()
   const { save } = useData()
   const { essentialMonthlyCents: essential, recommendedReserveMonths: recommended } = useDashboard()
+  const prefill = !item?.savedCents && savedDefaultCents > 0
   const initialSize: ReserveChoice = item ? (item.reserveMonths ? `${item.reserveMonths}` : 'custom') : (`${recommended}` as ReserveChoice)
   const form = useFormState({
     size: initialSize,
     target: item && !item.reserveMonths ? f.amountInput(item.targetCents) : '',
-    saved: item?.savedCents ? f.amountInput(item.savedCents) : '',
+    saved: item?.savedCents ? f.amountInput(item.savedCents) : prefill ? f.amountInput(savedDefaultCents) : '',
   })
   useReportDirty(onDirty, form.dirty)
   const onDelete = useDeleteGoal(item, form.run, close)
@@ -182,12 +183,21 @@ function ReserveForm({ item, close, onDirty }: FormSlot<GoalRow>) {
         <p className="text-sm text-muted">{t('goals.reserve.essentialHint', { amount: f.money(essential) })}</p>
       </div>
       {custom ? <MoneyField label={t('goals.reserve.target')} error={errorText(form.errors.target)} {...form.bind('target')} /> : null}
-      <MoneyField label={t('goals.saved')} hint={t('goals.savedHint')} error={errorText(form.errors.saved)} {...form.bind('saved')} />
+      <MoneyField
+        label={t('goals.saved')}
+        hint={prefill ? t('goals.prefilled') : t('goals.savedHint')}
+        error={errorText(form.errors.saved)}
+        {...form.bind('saved')}
+      />
     </EntryForm>
   )
 }
 
-export function GoalsEditor({ onDraftChange, level = 3 }: Pick<EditorProps, 'onDraftChange'> & { level?: 2 | 3 }) {
+export function GoalsEditor({
+  onDraftChange,
+  level = 3,
+  reserveSavedDefaultCents = 0,
+}: Pick<EditorProps, 'onDraftChange'> & { level?: 2 | 3; reserveSavedDefaultCents?: number }) {
   const { t } = useTranslation('budget')
   const f = useFormat()
   const d = useDashboard()
@@ -221,7 +231,7 @@ export function GoalsEditor({ onDraftChange, level = 3 }: Pick<EditorProps, 'onD
             meta: savedText(g),
             amount: f.money(g.targetCents),
           })}
-          renderForm={(slot) => <ReserveForm {...slot} />}
+          renderForm={(slot) => <ReserveForm {...slot} savedDefaultCents={reserveSavedDefaultCents} />}
         />
       </section>
       <section>

@@ -2,7 +2,7 @@ import { Trash2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Classification } from '../../ai/classifier'
-import { balanceLink, defaultAccount } from '../../data/accounts'
+import { balanceLink, defaultAccount, isSpendable } from '../../data/accounts'
 import { useData } from '../../data/store'
 import type { ExpenseRow } from '../../data/types'
 import { useCategoryName } from '../../lib/categories'
@@ -57,6 +57,7 @@ export default function ExpenseDialog({ expense, onClose }: ExpenseDialogProps) 
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [initialAccountId] = useState(() => expense?.accountId ?? defaultAccount(data.accounts)?.id ?? '')
   const [accountId, setAccountId] = useState(initialAccountId)
+  const accounts = data.accounts.filter((a) => isSpendable(a) || a.id === initialAccountId)
 
   useEffect(() => {
     bodyRef.current?.querySelector('input')?.focus()
@@ -222,12 +223,12 @@ export default function ExpenseDialog({ expense, onClose }: ExpenseDialogProps) 
             onChange={(e) => set('date', e.target.value)}
             error={errorText(shown.date)}
           />
-          {data.accounts.length > 1 ? (
+          {accounts.length > 1 ? (
             <SelectField
               label={t('form.account')}
               name="account"
               value={accountId}
-              options={data.accounts.map((a) => ({ value: a.id, label: a.name }))}
+              options={accounts.map((a) => ({ value: a.id, label: a.name }))}
               onChange={(e) => setAccountId(e.target.value)}
             />
           ) : null}

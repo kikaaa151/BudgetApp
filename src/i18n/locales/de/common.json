@@ -68,7 +68,8 @@
     "privacy": "Datenschutz",
     "notAdvice": "Keine Finanzberatung. Die Berechnungen sind Richtwerte.",
     "login": "Anmelden",
-    "loginHint": "Deine Daten werden im Konto gespeichert und sind auf all deinen Geräten verfügbar."
+    "loginHint": "Deine Daten werden im Konto gespeichert und sind auf all deinen Geräten verfügbar.",
+    "register": "Konto erstellen"
   },
   "demo": {
     "banner": "Du siehst eine Demo mit erfundenen Daten.",

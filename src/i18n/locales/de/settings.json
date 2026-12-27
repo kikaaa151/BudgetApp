@@ -143,7 +143,8 @@
     "local": "Nur auf diesem Gerät",
     "demo": "Demo",
     "unpaid_one": "{{count}} offen",
-    "unpaid_other": "{{count}} offen"
+    "unpaid_other": "{{count}} offen",
+    "plusSavings": "+ Sparkonto {{amount}}"
   },
   "pages": {
     "accounts": {
@@ -151,7 +152,9 @@
       "how1": "Gib ein, wie viel du gerade auf dem Konto und in bar hast. Wir ziehen Ausgaben und bezahlte Fixkosten davon ab, damit du siehst, wie viel du bis zum Zahltag ausgeben kannst.",
       "how2": "Weicht der Betrag von der Bank ab, gib den aktuellen Kontostand ein. Ausgaben werden ab diesem Moment abgezogen.",
       "summary_one": "Du hast {{amount}} auf {{count}} Konto.",
-      "summary_other": "Du hast insgesamt {{amount}} auf {{count}} Konten."
+      "summary_other": "Du hast insgesamt {{amount}} auf {{count}} Konten.",
+      "savingsSummary": "Auf dem Sparkonto hast du {{amount}}.",
+      "how3": "Sparkonten zeigen wir getrennt. Sie zählen nicht zu dem, was du ausgeben kannst."
     },
     "income": {
       "summary": "Wir rechnen mit {{amount}} pro Monat.",

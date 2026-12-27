@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { dueItems, paymentId, type DueItem } from '../../core/cash'
-import { defaultAccount } from '../../data/accounts'
+import { defaultAccount, spendableAccounts } from '../../data/accounts'
 import { fixedPaymentRow } from '../../data/payments'
 import { useData } from '../../data/store'
 import type { Dashboard } from '../../data/selectors'
@@ -55,7 +55,7 @@ function AccountPicker({ item, name, onClose }: { item: DueItem; name: string; o
         <SelectField
           label={t('payments.paidFrom')}
           value={accountId}
-          options={data.accounts.map((a) => ({ value: a.id, label: a.name }))}
+          options={spendableAccounts(data.accounts).map((a) => ({ value: a.id, label: a.name }))}
           onChange={(e) => setAccountId(e.target.value)}
         />
         {failed ? (
@@ -127,7 +127,7 @@ export function DuePayments({ d, className }: { d: Dashboard; className: string 
   const toggle = async (item: DueItem, isPaid: boolean) => {
     const id = keyOf(item)
     setTouched((prev) => new Set(prev).add(id))
-    if (isPaid && data.accounts.length > 1) return setPicking(item)
+    if (isPaid && spendableAccounts(data.accounts).length > 1) return setPicking(item)
     setBusy(id)
     setFailed(false)
     try {
@@ -151,7 +151,12 @@ export function DuePayments({ d, className }: { d: Dashboard; className: string 
       action={<ActionLink to="/settings/fixed">{t('payments.edit')}</ActionLink>}
       footer={
         d.cash ? (
-          <span className="py-1 num">{t('payments.balance', { amount: f.signedMoney(d.cash.totalBalanceCents) })}</span>
+          <>
+            <span className="py-1 num">{t('payments.balance', { amount: f.signedMoney(d.cash.totalBalanceCents) })}</span>
+            {d.cash.savingsBalanceCents > 0 ? (
+              <span className="py-1 text-muted num">{t('payments.savingsBalance', { amount: f.money(d.cash.savingsBalanceCents) })}</span>
+            ) : null}
+          </>
         ) : (
           <ActionLink to="/settings/accounts">{t('cash.enterBalance')}</ActionLink>
         )

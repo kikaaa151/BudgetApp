@@ -143,7 +143,8 @@
     "local": "Only on this device",
     "demo": "Demo",
     "unpaid_one": "{{count}} unpaid",
-    "unpaid_other": "{{count}} unpaid"
+    "unpaid_other": "{{count}} unpaid",
+    "plusSavings": "+ savings {{amount}}"
   },
   "pages": {
     "accounts": {
@@ -151,7 +152,9 @@
       "how1": "Enter how much you have in your account and in cash right now. We subtract expenses and paid fixed costs from it, so you can see how much you can spend until payday.",
       "how2": "When the amount drifts from your bank, enter the current balance. Expenses are subtracted from that moment on.",
       "summary_one": "You have {{amount}} in {{count}} account.",
-      "summary_other": "You have {{amount}} in {{count}} accounts."
+      "summary_other": "You have {{amount}} in {{count}} accounts.",
+      "savingsSummary": "You have {{amount}} in your savings account.",
+      "how3": "Savings accounts are shown separately. They do not count towards what you can spend."
     },
     "income": {
       "summary": "We count on {{amount}} a month.",

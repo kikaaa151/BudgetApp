@@ -2,23 +2,19 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useData } from '../../data/store'
 import { useAuth } from '../../lib/auth'
-import { providerSettings, redirectUrl, supabase } from '../../lib/supabase'
+import { redirectUrl, supabase } from '../../lib/supabase'
 import { Button } from '../../ui/Button'
 import { TextField } from '../../ui/Field'
 import { StatusNote } from '../../ui/primitives'
 import { authErrorKey, validEmail } from './authErrors'
 import { AuthLayout, TextLink } from './AuthLayout'
 import { ResendButton } from './EmailSent'
-import { GitHubLogo, GoogleLogo } from './ProviderLogos'
-
-type Provider = 'github' | 'google'
-const PROVIDER_NAMES: Record<Provider, string> = { github: 'GitHub', google: 'Google' }
+import { OAuthButtons } from './OAuthButtons'
 
 interface Errors {
   email?: string
   password?: string
   form?: string
-  oauth?: string
 }
 
 export default function LoginPage() {
@@ -28,7 +24,8 @@ export default function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [errors, setErrors] = useState<Errors>({})
-  const [busy, setBusy] = useState<'password' | Provider | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [oauthBusy, setOauthBusy] = useState(false)
   const [unconfirmed, setUnconfirmed] = useState<string | null>(null)
 
   const submit = async (e: FormEvent) => {
@@ -40,9 +37,9 @@ export default function LoginPage() {
     setErrors(next)
     setUnconfirmed(null)
     if (next.email || next.password || !supabase) return
-    setBusy('password')
+    setBusy(true)
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
-    setBusy(null)
+    setBusy(false)
     if (!error) return
     const key = authErrorKey(error)
     if (key === 'invalidCredentials') setErrors({ password: t('errors.invalidCredentials') })
@@ -51,25 +48,6 @@ export default function LoginPage() {
       setUnconfirmed(email.trim())
     }
     else setErrors({ form: t(`errors.${key}`) })
-  }
-
-  const oauth = async (provider: Provider) => {
-    clearRedirectError()
-    setErrors({})
-    if (!supabase) return
-    setBusy(provider)
-    const settings = await providerSettings()
-    if (settings && !settings[provider]) {
-      setBusy(null)
-      setErrors({ oauth: t('errors.providerDisabled', { provider: PROVIDER_NAMES[provider] }) })
-      return
-    }
-    const { error } = await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: redirectUrl() } })
-    if (error) {
-      setBusy(null)
-      const key = authErrorKey(error)
-      setErrors({ oauth: t(`errors.${key}`, { provider: PROVIDER_NAMES[provider] }) })
-    }
   }
 
   return (
@@ -124,26 +102,19 @@ export default function LoginPage() {
             <StatusNote tone="danger">{errors.form}</StatusNote>
           </div>
         ) : null}
-        <Button type="submit" variant="primary" block loading={busy === 'password'} disabled={busy !== null}>
+        <Button type="submit" variant="primary" block loading={busy} disabled={oauthBusy}>
           {t('login.submit')}
         </Button>
       </form>
 
-      <div className="mt-8 grid gap-2 border-t border-line pt-6">
-        <p className="text-sm text-muted">{t('login.or')}</p>
-        <Button block loading={busy === 'github'} disabled={busy !== null} onClick={() => void oauth('github')}>
-          {busy === 'github' ? null : <GitHubLogo />}
-          {t('login.github')}
-        </Button>
-        <Button block loading={busy === 'google'} disabled={busy !== null} onClick={() => void oauth('google')}>
-          {busy === 'google' ? null : <GoogleLogo />}
-          {t('login.google')}
-        </Button>
-        {errors.oauth ? (
-          <div role="alert">
-            <StatusNote tone="danger">{errors.oauth}</StatusNote>
-          </div>
-        ) : null}
+      <div className="mt-8 border-t border-line pt-6">
+        <OAuthButtons
+          intro={t('login.or')}
+          labels={{ github: t('login.github'), google: t('login.google') }}
+          disabled={busy}
+          onStart={() => setErrors({})}
+          onBusyChange={setOauthBusy}
+        />
       </div>
 
       <p className="mt-6 flex flex-wrap items-center gap-x-2 text-sm text-muted">

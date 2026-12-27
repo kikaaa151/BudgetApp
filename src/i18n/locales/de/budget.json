@@ -94,7 +94,8 @@
       "target": "Zielbetrag",
       "date": "Termin",
       "dateHint": "Optional. Aus dem Termin berechnen wir, wie viel du monatlich zurücklegen musst."
-    }
+    },
+    "prefilled": "Vom Sparkonto übernommen."
   },
   "categories": {
     "title": "Kategorien",
@@ -185,16 +186,19 @@
     "kind": "Art",
     "kinds": {
       "bank": "Bankkonto",
-      "cash": "Bargeld"
+      "cash": "Bargeld",
+      "savings": "Sparkonto"
     },
     "defaultName": {
       "bank": "Girokonto",
-      "cash": "Geldbörse"
+      "cash": "Geldbörse",
+      "savings": "Sparkonto"
     },
     "name": "Name",
     "balance": {
       "bank": "Aktueller Kontostand",
-      "cash": "Bargeld, das du jetzt hast"
+      "cash": "Bargeld, das du jetzt hast",
+      "savings": "Aktueller Stand des Sparkontos"
     },
     "balanceHint": "Der Betrag jetzt. Wenn du im Minus bist, setze ein Minus davor, z. B. -120.",
     "balanceHintEdit": "Kontostand eingegeben am {{date}}. Speichere den aktuellen Betrag, Ausgaben zählen wir ab jetzt.",
@@ -209,6 +213,8 @@
       "due": "fällig am {{date}}",
       "skip": "Nichts ist bezahlt",
       "confirm": "Speichern"
-    }
+    },
+    "savingsHint": "Ein Sparkonto zählt nicht zum Geld zum Ausgeben.",
+    "totalSpendable": "Gesamt zum Ausgeben"
   }
 }

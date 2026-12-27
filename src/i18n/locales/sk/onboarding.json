@@ -11,6 +11,11 @@
       "title": "Fixné výdavky",
       "lead": "Platby, ktoré musíš zaplatiť každý mesiac alebo raz za rok: nájom, energie, poistky, splátky. Ak žiadne nemáš, pokračuj ďalej."
     },
+    "balances": {
+      "title": "Koľko máš teraz peňazí?",
+      "lead": "Zadaj sumy, ktoré máš práve teraz. Podľa nich ti povieme, či peniaze vystačia do výplaty.",
+      "optional": "Nepovinné. Čo nemáš, nechaj prázdne. Zostatky môžeš zadať aj neskôr v Nastaveniach."
+    },
     "savings": {
       "title": "Koľko chceš sporiť?",
       "lead": "Sporenie odložíme hneď po výplate, ešte pred míňaním. Neskôr ho môžeš zmeniť v Nastaveniach."
@@ -29,5 +34,17 @@
   "errors": {
     "needIncome": "Pridaj aspoň jeden príjem. Bez neho sa rozpočet nedá vypočítať.",
     "draft": "Máš rozpísaný záznam. Ulož ho alebo ho zruš a potom pokračuj."
+  },
+  "balances": {
+    "bank": "Na bežnom účte",
+    "cash": "V hotovosti",
+    "savings": "Na sporiacom účte",
+    "bankHint": "Ak si v mínuse, napíš pred sumu mínus, napr. -120.",
+    "savingsHint": "Do peňazí na míňanie sa nepočíta.",
+    "names": {
+      "bank": "Bežný účet",
+      "cash": "Hotovosť",
+      "savings": "Sporiaci účet"
+    }
   }
 }

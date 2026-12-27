@@ -70,7 +70,8 @@
     "privacy": "Ochrana údajov",
     "notAdvice": "Nejde o finančné poradenstvo. Výpočty sú orientačné.",
     "login": "Prihlásiť sa",
-    "loginHint": "Dáta sa uložia v účte a uvidíš ich na všetkých svojich zariadeniach."
+    "loginHint": "Dáta sa uložia v účte a uvidíš ich na všetkých svojich zariadeniach.",
+    "register": "Vytvoriť účet"
   },
   "demo": {
     "banner": "Prezeráš ukážku s vymyslenými dátami.",

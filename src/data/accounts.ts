@@ -2,8 +2,16 @@ import { accountBalance, balanceEffectFor, type BalanceEntry } from '../core/cas
 import type { IsoDate } from '../core/period'
 import type { AccountRow, AppData } from './types'
 
+export function isSpendable(account: Pick<AccountRow, 'kind'>): boolean {
+  return account.kind !== 'savings'
+}
+
+export function spendableAccounts(accounts: readonly AccountRow[]): AccountRow[] {
+  return accounts.filter(isSpendable)
+}
+
 export function defaultAccount(accounts: readonly AccountRow[]): AccountRow | undefined {
-  return accounts.find((a) => a.kind === 'bank') ?? accounts[0]
+  return accounts.find((a) => a.kind === 'bank') ?? accounts.find((a) => a.kind === 'cash')
 }
 
 export function accountFor(accounts: readonly AccountRow[], accountId: string | null | undefined): AccountRow | undefined {

@@ -40,9 +40,14 @@ export function StartPage() {
         </div>
         {isCloudConfigured ? (
           <div>
-            <Link to="/login" className={buttonClass('secondary', true)}>
-              {t('start.login')}
-            </Link>
+            <div className="grid grid-cols-2 gap-2">
+              <Link to="/login" className={`${buttonClass('secondary', true)} text-center`}>
+                {t('start.login')}
+              </Link>
+              <Link to="/register" className={`${buttonClass('secondary', true)} text-center`}>
+                {t('start.register')}
+              </Link>
+            </div>
             <p className="mt-1 text-sm text-muted">{t('start.loginHint')}</p>
           </div>
         ) : null}

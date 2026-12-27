@@ -1,4 +1,4 @@
-// Walks the 5 onboarding steps in a fresh local space, screenshots each step and runs the UI audit.
+// Walks the 6 onboarding steps in a fresh local space, screenshots each step and runs the UI audit.
 // Usage: node scripts/audit-onboarding.mjs   (env: APP_URL, OUT, THEMES)
 import { chromium } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
@@ -80,7 +80,7 @@ for (const theme of themes) {
     await page.reload()
     await button('Začať').click()
     await page.waitForURL(/#\/onboarding/)
-    await page.getByText('Krok 1 z 5').waitFor()
+    await page.getByText('Krok 1 z 6').waitFor()
 
     // 1 income: validation errors, then add an irregular + regular income
     await next()
@@ -99,7 +99,7 @@ for (const theme of themes) {
     await next()
 
     // 2 fixed
-    await page.getByText('Krok 2 z 5').waitFor()
+    await page.getByText('Krok 2 z 6').waitFor()
     await page.getByLabel('Názov').fill('Nájom')
     await page.getByLabel('Suma mesačne').fill('650')
     await page.getByLabel('Deň splatnosti').selectOption('5')
@@ -115,26 +115,39 @@ for (const theme of themes) {
     await shot('2-fixed')
     await next()
 
-    // 3 savings: push to 80 % to show the warning, then apply the max
-    await page.getByText('Krok 3 z 5').waitFor()
-    await page.getByLabel('Koľko z príjmu chceš sporiť').focus()
-    await page.keyboard.press('End')
-    await shot('3-savings-warning')
-    await button('20 %').click()
-    await shot('3-savings')
+    // 3 balances: invalid amount at the field, then all three balances + the already-paid checklist
+    await page.getByText('Krok 3 z 6').waitFor()
+    await shot('3-balances')
+    await page.getByLabel('V hotovosti').fill('-5')
+    await next()
+    await shot('3-balances-error')
+    await page.getByLabel('Na bežnom účte').fill('1 240,50')
+    await page.getByLabel('V hotovosti').fill('85')
+    await page.getByLabel('Na sporiacom účte').fill('3 000')
+    await page.getByRole('heading', { name: 'Ktoré platby z tohto obdobia sú už zaplatené?' }).waitFor()
+    await shot('3-balances-filled')
     await next()
 
-    // 4 goals: reserve preselects the recommended 6 months (irregular income); custom amount shows validation
-    await page.getByText('Krok 4 z 5').waitFor()
+    // 4 savings: push to 80 % to show the warning, then apply the max
+    await page.getByText('Krok 4 z 6').waitFor()
+    await page.getByLabel('Koľko z príjmu chceš sporiť').focus()
+    await page.keyboard.press('End')
+    await shot('4-savings-warning')
+    await button('20 %').click()
+    await shot('4-savings')
+    await next()
+
+    // 5 goals: reserve preselects the recommended 6 months (irregular income); custom amount shows validation
+    await page.getByText('Krok 5 z 6').waitFor()
     await button('Nastaviť rezervu').click()
     await page.getByRole('radio', { name: /^6 mesiacov · odporúčané/ }).waitFor()
     if (!(await page.getByRole('radio', { name: /^6 mesiacov · odporúčané/ }).isChecked())) throw new Error('recommended reserve not preselected')
-    await shot('4-reserve')
+    await shot('5-reserve')
     await page.getByLabel('Vlastná suma').check()
     await page.getByLabel('Cieľová suma rezervy').fill('5000')
     await page.getByLabel('Už nasporené').fill('6000')
     await button('Nastaviť rezervu').last().click()
-    await shot('4-goals-error')
+    await shot('5-goals-error')
     await page.getByRole('radio', { name: /^6 mesiacov/ }).check()
     await page.getByLabel('Už nasporené').fill('500')
     await button('Nastaviť rezervu').last().click()
@@ -144,15 +157,15 @@ for (const theme of themes) {
     await page.getByLabel('Cieľová suma', { exact: true }).fill('1200')
     await page.getByLabel('Termín').fill('2027-07-01')
     await button('Pridať cieľ').last().click()
-    await shot('4-goals')
+    await shot('5-goals')
     await next()
 
-    // 5 categories
-    await page.getByText('Krok 5 z 5').waitFor()
-    await shot('5-categories')
+    // 6 categories
+    await page.getByText('Krok 6 z 6').waitFor()
+    await shot('6-categories')
     await page.getByRole('button', { name: /^Jedlo a potraviny/ }).click()
     await page.getByLabel('Minimum mesačne').fill('300')
-    await shot('5-category-edit')
+    await shot('6-category-edit')
     await button('Uložiť').click()
     await button('Pridať kategóriu').click()
     await page.getByLabel('Názov kategórie').fill('Domáce zvieratá')

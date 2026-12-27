@@ -61,7 +61,22 @@ export default function SettingsPage() {
           icon={Wallet}
           title={t('rows.accounts')}
           to="/settings/accounts"
-          value={o.balanceCents === null ? t('rows.notSet') : f.signedMoney(o.balanceCents)}
+          value={
+            o.balanceCents === null ? (
+              t('rows.notSet')
+            ) : (
+              <>
+                {f.signedMoney(o.balanceCents)}
+                {o.savingsBalanceCents > 0 ? (
+                  <>
+                    <span className="hidden sm:inline"> </span>
+                    <br className="sm:hidden" />
+                    {t('rows.plusSavings', { amount: f.money(o.savingsBalanceCents) })}
+                  </>
+                ) : null}
+              </>
+            )
+          }
         />
         <ListRow
           icon={Banknote}

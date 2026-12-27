@@ -5,7 +5,7 @@ test('onboarding → dashboard → add expense (local data)', async ({ page }) =
 
   await page.goto('#/start')
   await button('Začať').click()
-  await expect(page.getByText('Krok 1 z 5')).toBeVisible()
+  await expect(page.getByText('Krok 1 z 6')).toBeVisible()
 
   await button('Ďalej').click()
   await button('Pridať príjem').click()
@@ -16,20 +16,24 @@ test('onboarding → dashboard → add expense (local data)', async ({ page }) =
   await expect(page.getByText('2 000,00 €').first()).toBeVisible()
   await button('Ďalej').click()
 
-  await expect(page.getByText('Krok 2 z 5')).toBeVisible()
+  await expect(page.getByText('Krok 2 z 6')).toBeVisible()
   await page.getByLabel('Názov').fill('Nájom')
   await page.getByLabel('Suma mesačne').fill('650')
   await button('Pridať fixný výdavok').click()
   await button('Ďalej').click()
 
-  await expect(page.getByText('Krok 3 z 5')).toBeVisible()
+  await expect(page.getByText('Krok 3 z 6')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Koľko máš teraz peňazí?' })).toBeVisible()
+  await button('Preskočiť').click()
+
+  await expect(page.getByText('Krok 4 z 6')).toBeVisible()
   await button('20 %').click()
   await button('Ďalej').click()
 
-  await expect(page.getByText('Krok 4 z 5')).toBeVisible()
+  await expect(page.getByText('Krok 5 z 6')).toBeVisible()
   await button('Preskočiť').click()
 
-  await expect(page.getByText('Krok 5 z 5')).toBeVisible()
+  await expect(page.getByText('Krok 6 z 6')).toBeVisible()
   await button('Dokončiť').click()
 
   await page.waitForURL(/#\/dashboard/)

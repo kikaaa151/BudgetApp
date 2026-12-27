@@ -6,7 +6,7 @@ import type { Classification } from '../../ai/classifier'
 import { dueItems, type DueItem } from '../../core/cash'
 import { sum } from '../../core/money'
 import { addDays, periodFor } from '../../core/period'
-import { balanceLink, defaultAccount } from '../../data/accounts'
+import { balanceLink, defaultAccount, spendableAccounts } from '../../data/accounts'
 import { fixedPaymentRow } from '../../data/payments'
 import { useDashboard, useData } from '../../data/store'
 import type { FixedPaymentRow } from '../../data/types'
@@ -552,11 +552,11 @@ export default function ImportPage() {
           categoryName={categoryName}
           learns={chosenExpenses.some((c) => overrides[c.line] && overrides[c.line] !== review.predictions.get(c.line)?.categoryId)}
           account={
-            data.accounts.length > 1 ? (
+            spendableAccounts(data.accounts).length > 1 ? (
               <SelectField
                 label={t('confirm.account')}
                 value={accountId}
-                options={data.accounts.map((a) => ({ value: a.id, label: a.name }))}
+                options={spendableAccounts(data.accounts).map((a) => ({ value: a.id, label: a.name }))}
                 onChange={(e) => setAccountId(e.target.value)}
               />
             ) : null

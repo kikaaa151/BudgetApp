@@ -10,6 +10,7 @@ import { StatusNote } from '../../ui/primitives'
 import { authErrorKey, MIN_PASSWORD_LENGTH, validEmail } from './authErrors'
 import { AuthLayout, TextLink } from './AuthLayout'
 import { EmailSentPanel } from './EmailSent'
+import { OAuthButtons } from './OAuthButtons'
 
 interface Errors {
   email?: string
@@ -29,6 +30,7 @@ export default function RegisterPage() {
   const [consent, setConsent] = useState(false)
   const [errors, setErrors] = useState<Errors>({})
   const [busy, setBusy] = useState(false)
+  const [oauthBusy, setOauthBusy] = useState(false)
   const [sentTo, setSentTo] = useState<string | null>(null)
 
   const clear = (key: keyof Errors) => setErrors((x) => ({ ...x, [key]: undefined, form: undefined }))
@@ -150,10 +152,30 @@ export default function RegisterPage() {
             <StatusNote tone="danger">{errors.form}</StatusNote>
           </div>
         ) : null}
-        <Button type="submit" variant="primary" block loading={busy}>
+        <Button type="submit" variant="primary" block loading={busy} disabled={oauthBusy}>
           {t('register.submit')}
         </Button>
       </form>
+
+      <div className="mt-8 border-t border-line pt-6">
+        <OAuthButtons
+          intro={t('register.or')}
+          labels={{ github: t('register.github'), google: t('register.google') }}
+          disabled={busy}
+          onStart={() => setErrors({})}
+          onBusyChange={setOauthBusy}
+        >
+          <p className="text-sm text-muted">
+            <Trans
+              t={t}
+              i18nKey="register.oauthConsent"
+              components={{
+                privacy: <Link to="/privacy" className="inline-flex min-h-11 items-center font-medium text-accent underline underline-offset-4" />,
+              }}
+            />
+          </p>
+        </OAuthButtons>
+      </div>
       <p className="mt-6 flex flex-wrap items-center gap-x-2 text-sm text-muted">
         {t('register.haveAccount')}
         <TextLink to="/login">{t('register.toLogin')}</TextLink>

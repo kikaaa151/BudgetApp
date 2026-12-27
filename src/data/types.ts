@@ -31,7 +31,7 @@ interface BalanceLink {
 
 export interface AccountRow extends Row {
   name: string
-  kind: 'bank' | 'cash'
+  kind: 'bank' | 'cash' | 'savings'
   balanceCents: Cents
   asOf: string
   createdAt?: string

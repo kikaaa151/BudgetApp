@@ -11,6 +11,11 @@
       "title": "Fixkosten",
       "lead": "Zahlungen, die jeden Monat oder einmal im Jahr fällig sind: Miete, Strom, Versicherungen, Raten. Wenn du keine hast, mach einfach weiter."
     },
+    "balances": {
+      "title": "Wie viel Geld hast du gerade?",
+      "lead": "Gib die Beträge ein, die du gerade hast. Daraus sagen wir dir, ob dein Geld bis zum Zahltag reicht.",
+      "optional": "Optional. Was du nicht hast, lass leer. Kontostände kannst du auch später in den Einstellungen eingeben."
+    },
     "savings": {
       "title": "Wie viel möchtest du sparen?",
       "lead": "Das Sparen legen wir gleich nach dem Zahltag zurück, noch vor dem Ausgeben. Du kannst es später in den Einstellungen ändern."
@@ -29,5 +34,17 @@
   "errors": {
     "needIncome": "Füge mindestens ein Einkommen hinzu. Ohne Einkommen lässt sich das Budget nicht berechnen.",
     "draft": "Du hast einen offenen Eintrag. Speichere oder verwirf ihn und mach dann weiter."
+  },
+  "balances": {
+    "bank": "Auf dem Girokonto",
+    "cash": "In bar",
+    "savings": "Auf dem Sparkonto",
+    "bankHint": "Wenn du im Minus bist, setze ein Minus davor, z. B. -120.",
+    "savingsHint": "Zählt nicht zum Geld zum Ausgeben.",
+    "names": {
+      "bank": "Girokonto",
+      "cash": "Bargeld",
+      "savings": "Sparkonto"
+    }
   }
 }

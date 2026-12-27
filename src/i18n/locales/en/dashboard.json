@@ -93,6 +93,7 @@
     "markPaid": "Mark as paid",
     "paidSection": "Paid ({{count}})",
     "paidListLabel": "Paid payments",
-    "balance": "Account balance {{amount}}"
+    "balance": "Account balance {{amount}}",
+    "savingsBalance": "Savings account {{amount}}"
   }
 }

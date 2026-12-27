@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="sk" data-theme="dark" data-accent="lime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Návrh v2 – Rozpočet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --r-xl: 28px; --r-lg: 20px; --r-md: 14px; --r-pill: 999px;
+  --ease-out: cubic-bezier(.2, .8, .2, 1); --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+  --t-fast: 140ms; --t-med: 280ms; --t-slow: 700ms;
+  --fs-xs: 12px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 20px; --fs-xl: 28px; --fs-hero: 52px;
+}
+[data-theme="dark"] {
+  --bg: #0a1a11; --bg-2: #0f2618; --glow: color-mix(in oklab, var(--acc) 22%, transparent);
+  --surface: rgb(255 255 255 / .055); --surface-2: rgb(255 255 255 / .09); --surface-solid: #142c1d;
+  --line: rgb(255 255 255 / .09); --text: #eef5ec; --muted: #a8bba9; --track: rgb(255 255 255 / .1);
+  --hatch: rgb(255 255 255 / .16); --nav: rgb(14 32 21 / .82);
+  --ok: #7fe0a6; --warn: #ffd37a; --danger: #ff9b8a; color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #e9f0df; --bg-2: #f5f8ef; --glow: color-mix(in oklab, var(--acc) 35%, transparent);
+  --surface: rgb(255 255 255 / .72); --surface-2: rgb(255 255 255 / .95); --surface-solid: #ffffff;
+  --line: rgb(19 38 26 / .09); --text: #13261a; --muted: #4a5d4e; --track: rgb(19 38 26 / .08);
+  --hatch: rgb(19 38 26 / .16); --nav: rgb(255 255 255 / .82);
+  --ok: #1f7a46; --warn: #8a5600; --danger: #b2341f; color-scheme: light;
+}
+[data-accent="lime"]  { --acc: #d4f26a; --on-acc: #13261a; }
+[data-accent="sky"]   { --acc: #8ccbff; --on-acc: #0b2236; }
+[data-accent="coral"] { --acc: #ffa98c; --on-acc: #3a160b; }
+[data-accent="amber"] { --acc: #ffd36e; --on-acc: #33240a; }
+[data-accent="mint"]  { --acc: #86f0c6; --on-acc: #0b2b1f; }
+[data-theme="dark"]  { --acc-ink: var(--acc); }
+[data-theme="light"][data-accent="lime"]  { --acc-ink: #4a6600; }
+[data-theme="light"][data-accent="sky"]   { --acc-ink: #0b5a9e; }
+[data-theme="light"][data-accent="coral"] { --acc-ink: #a33a1a; }
+[data-theme="light"][data-accent="amber"] { --acc-ink: #7d5200; }
+[data-theme="light"][data-accent="mint"]  { --acc-ink: #0b6a48; }
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--bg); }
+body {
+  font-family: 'Manrope', system-ui, sans-serif; font-size: var(--fs-md); line-height: 1.45; color: var(--text);
+  background-color: var(--bg);
+  background-image: radial-gradient(120% 60% at 80% -10%, var(--glow), transparent 60%), linear-gradient(180deg, var(--bg-2), var(--bg) 60%);
+  background-attachment: fixed; min-height: 100dvh; -webkit-font-smoothing: antialiased;
+}
+button, a { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--acc-ink); outline-offset: 3px; border-radius: 12px; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.muted { color: var(--muted); } .sm { font-size: var(--fs-sm); } .xs { font-size: var(--fs-xs); }
+svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.shell { min-height: 100dvh; padding: 12px 16px calc(116px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; }
+.top { display: flex; align-items: center; gap: 12px; height: 56px; }
+.top h1 { font-size: var(--fs-lg); font-weight: 500; flex: 1; }
+.round { width: 44px; height: 44px; border-radius: var(--r-pill); display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); transition: transform var(--t-fast) var(--ease-out), background var(--t-fast); }
+.round:hover { background: var(--surface-2); }
+.press:active { transform: scale(.96); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 20px; }
+.inner { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.stack { display: grid; gap: 14px; }
+.sec-h { display: flex; align-items: center; justify-content: space-between; margin: 24px 4px 10px; }
+.sec-h h2 { font-size: var(--fs-md); font-weight: 600; }
+.link { color: var(--acc-ink); font-size: var(--fs-sm); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+
+.hero { position: relative; overflow: hidden; padding: 22px; }
+.hero::after { content: ''; position: absolute; inset: auto -40px -60px auto; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 70%); pointer-events: none; }
+.hero .label { font-size: var(--fs-sm); color: var(--muted); }
+.hero .big { font-size: var(--fs-hero); font-weight: 300; letter-spacing: -.02em; line-height: 1.05; margin: 6px 0 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; min-height: 36px; border-radius: var(--r-pill); background: var(--surface-2); border: 1px solid var(--line); font-size: var(--fs-sm); }
+.chip b { font-weight: 600; }
+.chip svg.i { width: 16px; height: 16px; }
+.alert { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: var(--fs-sm); }
+.alert.ok { color: var(--ok); } .alert svg.i { width: 18px; height: 18px; }
+
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: var(--r-pill); background: var(--acc); color: var(--on-acc); font-weight: 700; transition: transform var(--t-fast) var(--ease-out), filter var(--t-fast); }
+.cta:hover { filter: brightness(1.05); }
+.ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: var(--r-pill); background: var(--surface-2); border: 1px solid var(--line); font-weight: 600; }
+
+.row { padding: 16px; }
+.row + .row { border-top: 1px solid var(--line); }
+.row-h { display: flex; align-items: center; gap: 12px; }
+.ico { width: 40px; height: 40px; border-radius: var(--r-pill); display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); flex: none; }
+.row-h .name { flex: 1; font-weight: 600; }
+.bar { position: relative; height: 10px; border-radius: var(--r-pill); margin: 12px 0 10px; overflow: hidden;
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 7px), var(--track); }
+.bar > i { position: absolute; inset: 0; border-radius: inherit; background: var(--acc); transform-origin: left; transform: scaleX(var(--v, 0)); transition: transform var(--t-slow) var(--ease-out); }
+.bar.warn > i { background: var(--warn); }
+[data-theme="light"] .bar > i { background: color-mix(in oklab, var(--acc) 55%, var(--acc-ink)); }
+[data-theme="light"] .bar.warn > i { background: var(--warn); }
+.row-f { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.row-f .meta { display: grid; gap: 2px; font-size: var(--fs-xs); color: var(--muted); }
+.pct { font-size: var(--fs-xl); font-weight: 300; line-height: 1; }
+
+.toggle { width: 60px; height: 44px; position: relative; flex: none; }
+.toggle::before { content: ''; position: absolute; left: 4px; top: 6px; width: 52px; height: 32px; border-radius: var(--r-pill); background: var(--track); border: 1px solid var(--line); transition: background var(--t-med) var(--ease-out); }
+.toggle::after { content: ''; position: absolute; top: 10px; left: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--text); transition: transform var(--t-med) var(--ease-spring); }
+.toggle[aria-checked="true"]::before { background: var(--acc); }
+.toggle[aria-checked="true"]::after { transform: translateX(20px); background: var(--on-acc); }
+.check { width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
+.check span { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; color: var(--on-acc); transition: background var(--t-med), border-color var(--t-med), transform var(--t-fast) var(--ease-spring); }
+.check[aria-checked="true"] span { background: var(--acc); border-color: var(--acc); transform: scale(1.06); }
+.check svg.i { width: 16px; height: 16px; opacity: 0; transition: opacity var(--t-fast); }
+.check[aria-checked="true"] svg.i { opacity: 1; }
+
+.li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; min-height: 64px; }
+.li + .li { border-top: 1px solid var(--line); }
+.li .t { flex: 1; min-width: 0; }
+.li .t b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.li .t span { font-size: var(--fs-xs); color: var(--muted); }
+.amt { font-weight: 600; }
+a.li:hover { background: var(--surface); }
+
+.seg { display: grid; grid-auto-flow: column; gap: 6px; padding: 6px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--line); position: relative; }
+.seg button { min-height: 44px; padding: 0 14px; border-radius: var(--r-pill); font-weight: 600; font-size: var(--fs-sm); position: relative; z-index: 1; transition: color var(--t-med); }
+.seg button[aria-pressed="true"] { color: var(--on-acc); }
+.seg .ind { position: absolute; top: 6px; bottom: 6px; left: 0; border-radius: var(--r-pill); background: var(--acc); transition: transform var(--t-med) var(--ease-out), width var(--t-med) var(--ease-out); }
+.search { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--line); }
+.search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; color: var(--text); outline: none; }
+.search:focus-within { outline: 2px solid var(--acc-ink); outline-offset: 2px; }
+.search input::placeholder { color: var(--muted); }
+.day { display: flex; justify-content: space-between; padding: 16px 8px 8px; font-size: var(--fs-sm); color: var(--muted); }
+
+.chart { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; gap: 10px; height: 140px; position: relative; margin-top: 16px; }
+.chart i { display: block; border-radius: 12px 12px 6px 6px; background: var(--surface-2); border: 1px solid var(--line); transform-origin: bottom; transform: scaleY(var(--v, 0)); height: 100%; transition: transform var(--t-slow) var(--ease-out); }
+.chart i.cur { background: repeating-linear-gradient(135deg, var(--acc) 0 3px, transparent 3px 8px); border-color: var(--acc); }
+.chart .avg { position: absolute; inset-inline: 0; border-top: 1.5px dashed var(--muted); }
+.chart .avg span { position: absolute; right: 0; bottom: 4px; font-size: var(--fs-xs); color: var(--muted); }
+.axis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; text-align: center; font-size: var(--fs-xs); color: var(--muted); margin-top: 8px; }
+
+.nav { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: var(--r-pill); background: var(--nav); border: 1px solid var(--line); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); z-index: 20; }
+.nav a, .side a { width: 56px; height: 56px; border-radius: var(--r-pill); display: grid; place-items: center; color: var(--muted); position: relative; z-index: 1; transition: color var(--t-med); }
+.nav a[aria-current], .side a[aria-current] { color: var(--text); }
+.nav .ind { position: absolute; top: 6px; left: 6px; width: 56px; height: 56px; border-radius: var(--r-pill); background: var(--surface-2); border: 1px solid var(--line); transition: transform var(--t-med) var(--ease-spring); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.fab { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 19; box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--acc) 70%, transparent); }
+
+.scrim { position: fixed; inset: 0; background: rgb(0 0 0 / .45); opacity: 0; pointer-events: none; transition: opacity var(--t-med); z-index: 30; }
+.sheet { visibility: hidden; position: fixed; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; z-index: 31; background: var(--surface-solid); border: 1px solid var(--line); border-radius: var(--r-xl) var(--r-xl) 0 0; padding: 12px 20px calc(24px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform 380ms var(--ease-out); }
+.open .scrim { opacity: 1; pointer-events: auto; } .open .sheet { transform: none; visibility: visible; }
+.grab { width: 40px; height: 5px; border-radius: 9px; background: var(--track); margin: 0 auto 12px; }
+.amount-in { font-size: 44px; font-weight: 300; text-align: center; padding: 12px 0 4px; }
+.field { display: grid; gap: 6px; margin-top: 14px; }
+.field label, .field .lbl { font-size: var(--fs-sm); font-weight: 600; }
+.field .in { min-height: 52px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); padding: 0 14px; display: flex; align-items: center; }
+.field input { border: 0; background: none; font: inherit; color: inherit; width: 100%; min-height: 50px; outline: none; }
+.field .in:focus-within { outline: 2px solid var(--acc-ink); outline-offset: 2px; }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.cats button { min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: var(--fs-sm); white-space: nowrap; transition: background var(--t-med), color var(--t-med), transform var(--t-fast) var(--ease-out); }
+.cats button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); border-color: transparent; }
+.suggest { font-size: var(--fs-sm); color: var(--muted); margin-top: 8px; }
+.suggest b { color: var(--acc-ink); }
+
+.palette { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatch { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+.swatch span { width: 28px; height: 28px; border-radius: 50%; }
+.swatch[aria-pressed="true"] span { outline: 3px solid var(--text); outline-offset: 3px; }
+
+.enter > * { opacity: 0; transform: translateY(14px); animation: rise 520ms var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+::view-transition-old(root) { animation: 160ms var(--ease-out) both fadeOut; }
+::view-transition-new(root) { animation: 320ms var(--ease-out) both slideIn; }
+@keyframes fadeOut { to { opacity: 0; } }
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } }
+
+.side { display: none; }
+.desk-cta { display: none !important; }
+@media (min-width: 1024px) {
+  .shell { max-width: 1240px; padding: 24px 40px 48px 140px; }
+  .side { display: flex; position: fixed; left: max(24px, calc(50% - 620px + 28px)); top: 50%; transform: translateY(-50%); flex-direction: column; gap: 8px; padding: 8px; border-radius: var(--r-pill); background: var(--nav); border: 1px solid var(--line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 20; }
+  .side .ind { position: absolute; left: 8px; top: 8px; width: 56px; height: 56px; border-radius: var(--r-pill); background: var(--surface-2); border: 1px solid var(--line); transition: transform var(--t-med) var(--ease-spring); }
+  .nav, .fab { display: none; }
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 24px; align-items: start; }
+  .grid .span { grid-column: 1 / -1; }
+  .hero { display: flex; justify-content: space-between; align-items: flex-end; padding: 28px 32px; }
+  .hero .big { font-size: 64px; }
+  .desk-cta { display: inline-flex !important; }
+  .sheet { top: 50%; bottom: auto; left: 50%; right: auto; width: 480px; border-radius: var(--r-xl); padding: 20px 24px 24px; transform: translate(-50%, -46%) scale(.96); opacity: 0; visibility: hidden; transition: transform var(--t-med) var(--ease-out), opacity var(--t-med), visibility 0s linear var(--t-med); pointer-events: none; }
+  .open .sheet { transform: translate(-50%, -50%); opacity: 1; visibility: visible; transition-delay: 0s; pointer-events: auto; }
+  .grab { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .enter > * { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const I = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  set: '<path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', chev: '<path d="m9 18 6-6-6-6"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  palette: '<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A5.7 5.7 0 0 0 22 9.6C22 5.4 17.5 2 12 2z"/>',
+  food: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>',
+  car: '<path d="M19 17h2v-4l-2-5H5L3 13v4h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/>',
+  homei: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
+  heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>',
+  ticket: '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>',
+  shirt: '<path d="M20.4 6.6 16 3h-2a2 2 0 0 1-4 0H8L3.6 6.6l2 3.4L7 9v12h10V9l1.4 1 2-3.4z"/>',
+  dots: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>', ok: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  bank: '<path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10 12 3l10 7z"/>',
+  wallet: '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5"/>',
+  piggy: '<path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/>',
+  repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  db: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>',
+}
+const ACCENTS = { lime: ['Limetková', '#d4f26a'], sky: ['Modrá', '#8ccbff'], coral: ['Koralová', '#ffa98c'], amber: ['Jantárová', '#ffd36e'], mint: ['Mätová', '#86f0c6'] }
+const i = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`
+const eur = (c) => new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' }).format(c / 100)
+const q = new URLSearchParams(location.search)
+const state = { screen: q.get('screen') ?? 'dash', theme: q.get('theme') ?? 'dark', accent: q.get('accent') ?? 'lime', sheet: q.get('sheet') === '1', paid: { phone: false, loan: false }, seg: 0 }
+
+const cats = [
+  { icon: 'homei', name: 'Domácnosť', spent: 13915, limit: 13915, note: '+40,29 € z Oblečenie, Zábava' },
+  { icon: 'food', name: 'Jedlo a potraviny', spent: 35448, limit: 37075, warn: true },
+  { icon: 'ticket', name: 'Zábava', spent: 6180, limit: 10138 },
+  { icon: 'car', name: 'Doprava', spent: 8640, limit: 14830 },
+  { icon: 'heart', name: 'Zdravie', spent: 2390, limit: 7415 },
+  { icon: 'shirt', name: 'Oblečenie', spent: 0, limit: 3800 },
+]
+const recent = [
+  ['Dnes', 'LIDL SK s.r.o. Bratislava-Ružinov', 'Jedlo a potraviny', 2347, 'food'],
+  ['Dnes', 'Bolt – jazda Hlavná stanica → Petržalka', 'Doprava', 790, 'car'],
+  ['Včera', 'Dr.Max lekáreň, Aupark', 'Zdravie', 1235, 'heart'],
+  ['24. 12.', 'Darček pre Martinu – kníhkupectvo Martinus', 'Iné', 1899, 'dots'],
+  ['22. 12.', 'Pekáreň Kolomaz a mäsiarstvo Gazdovský dvor', 'Jedlo a potraviny', 3390, 'food'],
+]
+const trendData = [91200, 103400, 87600, 95800, 101200, 70851]
+
+function catRow(c) {
+  const p = Math.round((c.spent / c.limit) * 100)
+  const note = c.note ?? (c.warn ? '<span style="color:var(--warn)">Pozor, minuté takmer všetko</span>' : 'zostáva ' + eur(c.limit - c.spent))
+  return `<div class="row">
+    <div class="row-h"><span class="ico">${i(c.icon)}</span><span class="name">${c.name}</span><span class="num amt">${eur(c.spent)}</span></div>
+    <div class="bar ${c.warn ? 'warn' : ''}" role="progressbar" aria-label="${c.name}: minuté ${p} %" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i data-v="${Math.min(1, p / 100)}"></i></div>
+    <div class="row-f"><span class="meta"><span class="num">z limitu ${eur(c.limit)}</span><span>${note}</span></span><span class="pct num">${p}%</span></div>
+  </div>`
+}
+
+const topBar = (title) => `<header class="top"><h1>${title}</h1>
+  <button class="round press" data-accent-next aria-label="Farba akcentu: ${ACCENTS[state.accent][0]}. Zmeniť">${i('palette')}</button>
+  <button class="round press" data-theme-toggle aria-label="Prepnúť na ${state.theme === 'dark' ? 'svetlý' : 'tmavý'} režim">${i(state.theme === 'dark' ? 'sun' : 'moon')}</button></header>`
+
+const hero = () => `<section class="card hero" aria-labelledby="h-today"><div>
+  <p class="label" id="h-today">Dnes môžeš minúť</p>
+  <p class="big num" data-count="3433">${eur(3433)}</p>
+  <p class="muted sm">ešte 6 dní do výplaty 2. 1.</p>
+  <div class="chips"><span class="chip">Do výplaty <b class="num">206,00 €</b></span><span class="chip">${i('bank')}Na účte <b class="num">650,60 €</b></span><span class="chip">${i('piggy')}Sporiaci <b class="num">2 140,00 €</b></span></div>
+  </div><button class="cta press desk-cta" data-open>${i('plus')}Pridať výdavok</button></section>`
+
+function payments() {
+  const items = [['phone', 'Mobil 4ka paušál', 'splatné 28. 12.', 1299], ['loan', 'Splátka telefónu', 'splatné 1. 1.', 2450]]
+  const unpaid = items.filter(([id]) => !state.paid[id]).reduce((s, x) => s + x[3], 0)
+  return `<div class="sec-h"><h2>Platby do výplaty</h2><a class="link" href="#">Upraviť</a></div>
+  <div class="inner">${items.map(([id, n, d, a]) => `<div class="li"><button class="check press" role="checkbox" aria-checked="${state.paid[id]}" aria-label="Zaplatené: ${n}" data-pay="${id}"><span>${i('check')}</span></button><span class="t"><b>${n}</b><span>${d}</span></span><span class="num amt">${eur(a)}</span></div>`).join('')}
+  <div class="li"><span class="t"><b>Nezaplatené spolu</b><span>3 platby už zaplatené</span></span><span class="num amt" id="unpaid">${eur(unpaid)}</span></div></div>`
+}
+
+const savings = () => `<div class="sec-h"><h2>Sporenie</h2><a class="link" href="#">Ciele</a></div>
+  <div class="card"><div class="row-h"><span class="ico">${i('piggy')}</span><span class="name">Tento mesiac odložíš</span><span class="num" style="font-size:var(--fs-xl);font-weight:300">482,50 €</span></div>
+  <div style="margin-top:16px" class="stack">
+    <div><div class="row-h"><span class="name sm">Finančná rezerva</span><span class="num sm">+282,50 €</span></div><div class="bar" role="progressbar" aria-label="Rezerva nasporená na 25 %"><i data-v=".25"></i></div><p class="xs muted">2 140,00 € z 8 439,60 € · 6 mesiacov výdavkov</p></div>
+    <div><div class="row-h"><span class="name sm">Dovolenka Chorvátsko</span><span class="num sm">+200,00 €</span></div><div class="bar" role="progressbar" aria-label="Dovolenka nasporená na 2 %"><i data-v=".02"></i></div><p class="alert ok" style="margin-top:0">${i('ok')}Stíhaš termín 1. 7. 2027</p></div>
+  </div></div>`
+
+const trend = () => `<div class="sec-h"><h2>Míňaš viac ako zvyčajne?</h2></div>
+  <div class="card"><p class="sm muted">Zatiaľ 708,51 €, priemer júl–nov 981,44 €.</p>
+  <div class="chart" role="img" aria-label="Výdavky za 6 období, aktuálne zatiaľ 708,51 €">${trendData.map((x, k) => `<i class="${k === 5 ? 'cur' : ''}" data-v="${x / 115000}"></i>`).join('')}<span class="avg" style="bottom:${(98144 / 115000) * 100}%"><span>priemer 981 €</span></span></div>
+  <div class="axis">${['júl', 'aug', 'sep', 'okt', 'nov', 'dec*'].map((m) => `<span>${m}</span>`).join('')}</div></div>`
+
+const recentList = () => `<div class="sec-h"><h2>Posledné výdavky</h2><a class="link" href="#" data-go="exp">Všetky</a></div>
+  <div class="inner">${recent.map(([d, t, c, a, ic]) => `<div class="li"><span class="ico">${i(ic)}</span><span class="t"><b>${t}</b><span>${c} · ${d}</span></span><span class="num amt">${eur(a)}</span></div>`).join('')}</div>`
+
+const dashboard = () => `${topBar('Prehľad')}<main class="enter grid">
+  <div class="span" style="--i:0">${hero()}</div>
+  <div style="--i:1"><div class="sec-h"><h2>Kategórie</h2><a class="link" href="#">Limity</a></div><div class="inner">${cats.map(catRow).join('')}</div>${recentList()}</div>
+  <div style="--i:2">${payments()}${savings()}${trend()}</div>
+</main>`
+
+function expenses() {
+  const groups = [['Dnes', 3137, recent.slice(0, 2)], ['Včera', 1235, recent.slice(2, 3)], ['Štvrtok 24. 12.', 1899, recent.slice(3, 4)], ['Utorok 22. 12.', 3390, recent.slice(4, 5)]]
+  return `${topBar('Výdavky')}<main class="enter">
+    <div style="--i:0" class="card hero"><div><p class="label">Obdobie 2. 12. – 1. 1.</p><p class="big num">708,51 €</p><p class="muted sm">25 výdavkov · priemerne 26,24 € denne</p></div><button class="cta press desk-cta" data-open>${i('plus')}Pridať výdavok</button></div>
+    <div style="--i:1;margin-top:16px;display:grid;gap:12px">
+      <div class="seg" role="group" aria-label="Obdobie"><span class="ind"></span>${['Toto obdobie', 'Minulé', 'Celý rok'].map((t, k) => `<button aria-pressed="${state.seg === k}" data-seg="${k}">${t}</button>`).join('')}</div>
+      <label class="search">${i('search')}<input placeholder="Hľadať, napríklad Lidl" aria-label="Hľadať v popise"></label>
+      <div class="cats" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px">${['Všetky', 'Jedlo', 'Doprava', 'Domácnosť', 'Zdravie', 'Zábava'].map((t, k) => `<button aria-pressed="${k === 0}">${t}</button>`).join('')}</div>
+    </div>
+    ${groups.map(([d, tot, rows], k) => `<div style="--i:${k + 2}"><div class="day"><span>${d}</span><span class="num">${eur(tot)}</span></div><div class="inner">${rows.map(([, t, c, a, ic]) => `<div class="li"><span class="ico">${i(ic)}</span><span class="t"><b>${t}</b><span>${c}</span></span><span class="num amt">${eur(a)}</span></div>`).join('')}</div></div>`).join('')}
+  </main>`
+}
+
+function settings() {
+  const row = (ic, t, v) => `<a class="li" href="#"><span class="ico">${i(ic)}</span><span class="t"><b>${t}</b></span><span class="sm muted num">${v}</span>${i('chev')}</a>`
+  return `${topBar('Nastavenia')}<main class="enter">
+    <div style="--i:0"><div class="sec-h"><h2>Peniaze</h2></div><div class="inner">${row('bank', 'Zostatok na účtoch', '650,60 €')}${row('wallet', 'Príjem', '2 150,00 €')}${row('repeat', 'Fixné výdavky', '827,99 €')}${row('piggy', 'Sporenie', '20 % · 430,00 €')}${row('ok', 'Ciele a rezerva', '2')}${row('list', 'Kategórie a limity', '7')}</div></div>
+    <div style="--i:1"><div class="sec-h"><h2>Vzhľad</h2></div><div class="card stack">
+      <div class="row-h"><span class="name">Tmavý režim</span><button class="toggle" role="switch" aria-checked="${state.theme === 'dark'}" aria-label="Tmavý režim" data-theme-toggle></button></div>
+      <div><p class="sm" style="font-weight:600;margin-bottom:8px">Farba akcentu</p><div class="palette" role="group" aria-label="Farba akcentu">${Object.entries(ACCENTS).map(([k, [name, c]]) => `<button class="swatch" aria-pressed="${state.accent === k}" aria-label="${name}" data-pick="${k}"><span style="background:${c}"></span></button>`).join('')}</div></div>
+    </div></div>
+    <div style="--i:2"><div class="sec-h"><h2>Appka</h2></div><div class="inner">${row('user', 'Účet', 'kika@…')}${row('db', 'Záloha a dáta', '')}${row('upload', 'Import z banky', '')}</div></div>
+  </main>`
+}
+
+const sheet = () => `<div class="scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+    <div class="grab"></div>
+    <div class="top" style="height:44px"><h1 id="sh-t">Pridať výdavok</h1><button class="round press" data-close aria-label="Zavrieť">${i('x')}</button></div>
+    <p class="amount-in num">12,40 €</p>
+    <div class="field"><label for="p">Popis</label><div class="in"><input id="p" value="Kaviareň Foxford, Panská"></div><p class="suggest">Navrhnutá kategória: <b>Jedlo a potraviny</b> · istota 91 %</p></div>
+    <div class="field"><span class="lbl">Kategória</span><div class="cats">${['Jedlo a potraviny', 'Doprava', 'Domácnosť', 'Zdravie', 'Zábava', 'Oblečenie', 'Iné'].map((c, k) => `<button aria-pressed="${k === 0}">${c}</button>`).join('')}</div></div>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:20px"><button class="ghost press" data-close>Zrušiť</button><button class="cta press">Pridať výdavok</button></div>
+  </div>`
+
+function nav() {
+  const items = [['dash', 'home', 'Prehľad'], ['exp', 'list', 'Výdavky'], ['ai', 'chat', 'Asistent'], ['set', 'set', 'Nastavenia']]
+  const idx = Math.max(0, items.findIndex(([k]) => k === state.screen))
+  const links = items.map(([k, ic, t]) => `<a href="#" data-go="${k}" ${k === state.screen ? 'aria-current="page"' : ''}>${i(ic)}<span class="sr">${t}</span></a>`).join('')
+  return `<nav class="nav" aria-label="Hlavná navigácia"><span class="ind" style="transform:translateX(${idx * 62}px)"></span>${links}</nav>
+  <nav class="side" aria-label="Hlavná navigácia"><span class="ind" style="transform:translateY(${idx * 64}px)"></span>${links}</nav>
+  ${state.screen === 'dash' || state.screen === 'exp' ? `<button class="cta press fab" data-open>${i('plus')}Pridať</button>` : ''}`
+}
+
+function render({ animate = true } = {}) {
+  const root = document.documentElement
+  root.dataset.theme = state.theme
+  root.dataset.accent = state.accent
+  const body = state.screen === 'exp' ? expenses() : state.screen === 'set' ? settings() : dashboard()
+  document.getElementById('app').innerHTML = `<div class="shell">${body}</div>${nav()}<div class="${state.sheet ? 'open' : ''}" id="sheet">${sheet()}</div>`
+  if (!animate) document.querySelector('main')?.classList.remove('enter')
+  const seg = document.querySelector('.seg')
+  if (seg) placeSeg(seg, seg.querySelectorAll('button')[state.seg])
+  const fill = () => {
+    document.querySelectorAll('[data-v]').forEach((el) => el.style.setProperty('--v', el.dataset.v))
+    if (animate) countUp()
+  }
+  animate ? requestAnimationFrame(() => requestAnimationFrame(fill)) : fill()
+}
+function placeSeg(seg, b) { const ind = seg.querySelector('.ind'); ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)` }
+function countUp() {
+  const el = document.querySelector('[data-count]')
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const target = Number(el.dataset.count), t0 = performance.now(), d = 700
+  const step = (t) => { const k = Math.min(1, (t - t0) / d); el.textContent = eur(Math.round(target * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step) }
+  requestAnimationFrame(step)
+}
+function go(update) {
+  const apply = () => { Object.assign(state, update); render() }
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply)
+  else apply()
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button, a')
+  if (!t) return
+  if (t.tagName === 'A') e.preventDefault()
+  if (t.dataset.go) return go({ screen: t.dataset.go })
+  if ('open' in t.dataset) { state.sheet = true; document.getElementById('sheet').className = 'open'; return }
+  if ('close' in t.dataset) { state.sheet = false; document.getElementById('sheet').className = ''; return }
+  if ('themeToggle' in t.dataset) return go({ theme: state.theme === 'dark' ? 'light' : 'dark' })
+  if ('accentNext' in t.dataset) { const a = Object.keys(ACCENTS); return go({ accent: a[(a.indexOf(state.accent) + 1) % a.length] }) }
+  if (t.dataset.pick) return go({ accent: t.dataset.pick })
+  if (t.dataset.pay) {
+    state.paid[t.dataset.pay] = !state.paid[t.dataset.pay]
+    t.setAttribute('aria-checked', state.paid[t.dataset.pay])
+    const unpaid = [['phone', 1299], ['loan', 2450]].filter(([id]) => !state.paid[id]).reduce((s, [, a]) => s + a, 0)
+    document.getElementById('unpaid').textContent = eur(unpaid)
+    return
+  }
+  if (t.dataset.seg) { state.seg = Number(t.dataset.seg); t.parentElement.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === state.seg)); placeSeg(t.parentElement, t); return }
+  if (t.closest('.cats')) { t.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === t)) }
+})
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.sheet) { state.sheet = false; document.getElementById('sheet').className = '' } })
+render()
+</script>
+</body>
+</html>

@@ -2,8 +2,8 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { dueItems, type DueItem } from '../../core/cash'
 import { todayIso } from '../../core/period'
-import { balances } from '../../data/accounts'
-import { fixedPaymentRow } from '../../data/payments'
+import { balances, isSpendable } from '../../data/accounts'
+import { alreadyPaidRows, initialPaid, paidKey } from '../../data/payments'
 import { useDashboard, useData } from '../../data/store'
 import type { AccountRow } from '../../data/types'
 import { useFormat } from '../../lib/format'
@@ -16,7 +16,51 @@ import { validateBalance, validateName } from './forms'
 import { useErrorText, useFormState, useReportDirty } from './hooks'
 import { EntryForm, ListEditor, type EditorProps, type FormSlot } from './ListEditor'
 
-const KINDS: readonly AccountRow['kind'][] = ['bank', 'cash']
+const KINDS: readonly AccountRow['kind'][] = ['bank', 'cash', 'savings']
+
+export function PaidChecklist({
+  items,
+  checked,
+  onChange,
+}: {
+  items: readonly DueItem[]
+  checked: ReadonlySet<string>
+  onChange: (next: Set<string>) => void
+}) {
+  const { t } = useTranslation('budget')
+  const f = useFormat()
+  const { data } = useData()
+  const nameOf = (id: string) => data.fixed_expenses.find((x) => x.id === id)?.name ?? ''
+  return (
+    <ul className="divide-y divide-line border-y border-line" aria-label={t('accounts.paid.listLabel')}>
+      {items.map((i) => {
+        const key = paidKey(i)
+        return (
+          <li key={key}>
+            <label className="grid min-h-11 cursor-pointer grid-cols-[20px_minmax(0,1fr)_auto] items-center gap-x-3 py-2">
+              <input
+                type="checkbox"
+                className="size-5 accent-[var(--c-accent)]"
+                checked={checked.has(key)}
+                onChange={(e) => {
+                  const next = new Set(checked)
+                  if (e.target.checked) next.add(key)
+                  else next.delete(key)
+                  onChange(next)
+                }}
+              />
+              <span className="min-w-0">
+                <span className="block font-medium break-words">{nameOf(i.fixedId)}</span>
+                <span className="block text-sm text-muted num">{t('accounts.paid.due', { date: f.date(i.dueDate) })}</span>
+              </span>
+              <span className="text-right font-medium num">{f.money(i.amountCents)}</span>
+            </label>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
 
 function AccountForm({ item, close, onDirty, onFirstSaved }: FormSlot<AccountRow> & { onFirstSaved: () => void }) {
   const { t } = useTranslation('budget')
@@ -25,6 +69,7 @@ function AccountForm({ item, close, onDirty, onFirstSaved }: FormSlot<AccountRow
   const { data, save, remove } = useData()
   const current = item ? (balances(data).get(item.id) ?? item.balanceCents) : null
   const first = data.accounts.length === 0
+  const firstSpendable = !data.accounts.some(isSpendable)
   const form = useFormState({
     name: item?.name ?? (first ? t('accounts.defaultName.bank') : ''),
     kind: item?.kind ?? ('bank' as AccountRow['kind']),
@@ -53,7 +98,7 @@ function AccountForm({ item, close, onDirty, onFirstSaved }: FormSlot<AccountRow
       const stamp = nowStamp()
       await save('accounts', { id: item?.id ?? newId(), name: name.value, kind, balanceCents: balance.value, asOf: stamp, createdAt: item?.createdAt ?? stamp })
       close()
-      if (first) onFirstSaved()
+      if (firstSpendable && kind !== 'savings') onFirstSaved()
     })
   }
 
@@ -91,6 +136,7 @@ function AccountForm({ item, close, onDirty, onFirstSaved }: FormSlot<AccountRow
         error={errorText(form.errors.balance)}
         {...form.bind('balance')}
       />
+      {kind === 'savings' ? <p className="text-sm text-muted">{t('accounts.savingsHint')}</p> : null}
       {used ? <p className="text-sm text-muted">{t('accounts.inUse')}</p> : null}
     </EntryForm>
   )
@@ -98,24 +144,18 @@ function AccountForm({ item, close, onDirty, onFirstSaved }: FormSlot<AccountRow
 
 function AlreadyPaidDialog({ items, onClose }: { items: DueItem[]; onClose: () => void }) {
   const { t } = useTranslation('budget')
-  const f = useFormat()
   const { data, today, save } = useData()
-  const [checked, setChecked] = useState(() => new Set(items.filter((i) => i.dueDate < today).map((i) => i.dueDate + i.fixedId)))
+  const [checked, setChecked] = useState(() => initialPaid(items, today))
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
-  const nameOf = (id: string) => data.fixed_expenses.find((x) => x.id === id)?.name ?? ''
 
   const confirm = async () => {
-    const chosen = items.filter((i) => checked.has(i.dueDate + i.fixedId))
-    if (!chosen.length) return onClose()
+    const rows = alreadyPaidRows(items, checked, data.accounts, today, nowStamp())
+    if (!rows.length) return onClose()
     setBusy(true)
     setFailed(false)
     try {
-      const now = nowStamp()
-      await save(
-        'fixed_payments',
-        chosen.map((i) => fixedPaymentRow(i, data.accounts, i.dueDate < today ? i.dueDate : today, now, { alreadyInBalance: true })),
-      )
+      await save('fixed_payments', rows)
       onClose()
     } catch {
       setFailed(true)
@@ -140,35 +180,9 @@ function AlreadyPaidDialog({ items, onClose }: { items: DueItem[]; onClose: () =
       }
     >
       <p className="text-sm text-muted">{t('accounts.paid.lead')}</p>
-      <ul className="mt-3 divide-y divide-line border-y border-line" aria-label={t('accounts.paid.listLabel')}>
-        {items.map((i) => {
-          const key = i.dueDate + i.fixedId
-          return (
-            <li key={key}>
-              <label className="grid min-h-11 cursor-pointer grid-cols-[20px_minmax(0,1fr)_auto] items-center gap-x-3 py-2">
-                <input
-                  type="checkbox"
-                  className="size-5 accent-[var(--c-accent)]"
-                  checked={checked.has(key)}
-                  onChange={(e) =>
-                    setChecked((s) => {
-                      const next = new Set(s)
-                      if (e.target.checked) next.add(key)
-                      else next.delete(key)
-                      return next
-                    })
-                  }
-                />
-                <span className="min-w-0">
-                  <span className="block font-medium break-words">{nameOf(i.fixedId)}</span>
-                  <span className="block text-sm text-muted num">{t('accounts.paid.due', { date: f.date(i.dueDate) })}</span>
-                </span>
-                <span className="text-right font-medium num">{f.money(i.amountCents)}</span>
-              </label>
-            </li>
-          )
-        })}
-      </ul>
+      <div className="mt-3">
+        <PaidChecklist items={items} checked={checked} onChange={setChecked} />
+      </div>
       {failed ? (
         <div role="alert" className="mt-3">
           <StatusNote tone="danger">{t('common:states.saveError')}</StatusNote>
@@ -187,7 +201,9 @@ export function AccountsEditor(props: EditorProps) {
   const current = balances(data)
   const items = [...data.accounts].sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name, f.locale))
   const unpaid = dueItems(data.fixed_expenses, data.fixed_payments, period, today).filter((i) => !i.paid)
-  const total = [...current.values()].reduce((s, b) => s + b, 0)
+  const spendable = data.accounts.filter(isSpendable)
+  const total = spendable.reduce((s, a) => s + (current.get(a.id) ?? a.balanceCents), 0)
+  const hasSavings = spendable.length < data.accounts.length
 
   return (
     <>
@@ -197,7 +213,7 @@ export function AccountsEditor(props: EditorProps) {
         listLabel={t('accounts.title')}
         addLabel={t('accounts.add')}
         empty={t('accounts.empty')}
-        footer={items.length > 1 ? { label: t('accounts.total'), amount: f.signedMoney(total) } : undefined}
+        footer={spendable.length > 1 || (hasSavings && spendable.length > 0) ? { label: t(hasSavings ? 'accounts.totalSpendable' : 'accounts.total'), amount: f.signedMoney(total) } : undefined}
         renderRow={(a) => ({
           title: a.name,
           meta: `${t(`accounts.kinds.${a.kind}`)} · ${t('accounts.asOf', { date: f.date(todayIso(new Date(a.asOf))) })}`,

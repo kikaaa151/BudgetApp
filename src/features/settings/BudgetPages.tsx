@@ -36,9 +36,14 @@ export function AccountsSettingsPage() {
       summary={
         o.balanceCents === null
           ? t('pages.accounts.empty')
-          : t('pages.accounts.summary', { count: o.accountCount, amount: f.signedMoney(o.balanceCents) })
+          : [
+              o.spendableCount ? t('pages.accounts.summary', { count: o.spendableCount, amount: f.signedMoney(o.balanceCents) }) : null,
+              o.savingsBalanceCents > 0 ? t('pages.accounts.savingsSummary', { amount: f.money(o.savingsBalanceCents) }) : null,
+            ]
+              .filter(Boolean)
+              .join(' ') || t('pages.accounts.empty')
       }
-      howItWorks={[t('pages.accounts.how1'), t('pages.accounts.how2')]}
+      howItWorks={[t('pages.accounts.how1'), t('pages.accounts.how2'), t('pages.accounts.how3')]}
     >
       <AccountsEditor />
     </SettingsSubpage>

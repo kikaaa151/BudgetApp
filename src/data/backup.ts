@@ -27,7 +27,7 @@ const profile = z.object({
 const tables = {
   income_sources: z.object({ ...row, name: z.string().min(1).max(100), amountCents: cents, frequency, kind: z.enum(['regular', 'irregular']) }),
   income_receipts: z.object({ ...row, ...balanceLink, sourceId: id, amountCents: positiveCents, receivedOn: isoDate, note: z.string().max(200) }),
-  accounts: z.object({ ...row, name: z.string().min(1).max(100), kind: z.enum(['bank', 'cash']), balanceCents: z.number().int().min(-MAX_CENTS).max(MAX_CENTS), asOf: stamp, createdAt: stamp.optional() }),
+  accounts: z.object({ ...row, name: z.string().min(1).max(100), kind: z.enum(['bank', 'cash', 'savings']), balanceCents: z.number().int().min(-MAX_CENTS).max(MAX_CENTS), asOf: stamp, createdAt: stamp.optional() }),
   fixed_payments: z.object({ ...row, ...balanceLink, fixedId: id, dueDate: isoDate, amountCents: cents, paidOn: isoDate }),
   fixed_expenses: z.object({
     ...row,

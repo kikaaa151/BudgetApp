@@ -24,7 +24,7 @@ test('register → onboarding → add expense → data comes back from the accou
   await page.getByRole('checkbox').check()
   await button('Vytvoriť účet').click()
 
-  await expect(page.getByText('Krok 1 z 5')).toBeVisible()
+  await expect(page.getByText('Krok 1 z 6')).toBeVisible()
   expect(mock.rpcCalls).toContain('materialize_my_recurring')
 
   await button('Ďalej').click()
@@ -35,18 +35,22 @@ test('register → onboarding → add expense → data comes back from the accou
   await expect(page.getByText('2 000,00 €').first()).toBeVisible()
   await button('Ďalej').click()
 
-  await expect(page.getByText('Krok 2 z 5')).toBeVisible()
+  await expect(page.getByText('Krok 2 z 6')).toBeVisible()
   await page.getByLabel('Názov').fill('Nájom')
   await page.getByLabel('Suma mesačne').fill('650')
   await button('Pridať fixný výdavok').click()
   await button('Ďalej').click()
 
-  await expect(page.getByText('Krok 3 z 5')).toBeVisible()
+  await expect(page.getByText('Krok 3 z 6')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Koľko máš teraz peňazí?' })).toBeVisible()
+  await button('Preskočiť').click()
+
+  await expect(page.getByText('Krok 4 z 6')).toBeVisible()
   await button('20 %').click()
   await button('Ďalej').click()
-  await expect(page.getByText('Krok 4 z 5')).toBeVisible()
+  await expect(page.getByText('Krok 5 z 6')).toBeVisible()
   await button('Preskočiť').click()
-  await expect(page.getByText('Krok 5 z 5')).toBeVisible()
+  await expect(page.getByText('Krok 6 z 6')).toBeVisible()
   await button('Dokončiť').click()
 
   await page.waitForURL(/#\/dashboard/)
@@ -98,6 +102,29 @@ test('login shows field errors and a clear message when GitHub sign-in is off', 
 
   await page.getByRole('button', { name: 'Pokračovať cez GitHub' }).click()
   await expect(page.getByText('Prihlásenie cez GitHub ešte nie je zapnuté. Použi e-mail a heslo.')).toBeVisible()
+})
+
+test('register page signs up with GitHub through the Supabase authorize endpoint', async ({ page }) => {
+  await mockSupabase(page)
+  await fakeAuth(page, '/auth/v1/settings*', 200, { external: { email: true, github: true, google: true } })
+  let authorize = null as URL | null
+  await page.route(`${SUPABASE}/auth/v1/authorize*`, (route) => {
+    authorize = new URL(route.request().url())
+    return route.fulfill({ status: 200, contentType: 'text/html', body: '<p>GitHub</p>' })
+  })
+
+  await page.goto('#/start')
+  await expect(page.getByRole('link', { name: 'Prihlásiť sa', exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Vytvoriť účet', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Vytvoriť účet' })).toBeVisible()
+  const appUrl = await page.evaluate(() => `${window.location.origin}${window.location.pathname}`)
+
+  await expect(page.getByRole('button', { name: 'Zaregistrovať sa cez Google' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'zásadami ochrany údajov' })).toHaveAttribute('href', '#/privacy')
+  await page.getByRole('button', { name: 'Zaregistrovať sa cez GitHub' }).click()
+
+  await expect.poll(() => authorize?.searchParams.get('provider')).toBe('github')
+  expect(authorize!.searchParams.get('redirect_to')).toBe(appUrl)
 })
 
 const SUPABASE = 'https://mock-supabase.test'

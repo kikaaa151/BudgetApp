@@ -97,6 +97,7 @@
     "markPaid": "Označiť ako zaplatené",
     "paidSection": "Zaplatené ({{count}})",
     "paidListLabel": "Zaplatené platby",
-    "balance": "Na účte {{amount}}"
+    "balance": "Na účte {{amount}}",
+    "savingsBalance": "Na sporiacom účte {{amount}}"
   }
 }

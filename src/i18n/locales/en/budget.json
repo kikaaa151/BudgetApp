@@ -94,7 +94,8 @@
       "target": "Target amount",
       "date": "Deadline",
       "dateHint": "Optional. From the deadline we work out how much to set aside each month."
-    }
+    },
+    "prefilled": "Prefilled from your savings account."
   },
   "categories": {
     "title": "Categories",
@@ -185,16 +186,19 @@
     "kind": "Type",
     "kinds": {
       "bank": "Bank account",
-      "cash": "Cash"
+      "cash": "Cash",
+      "savings": "Savings account"
     },
     "defaultName": {
       "bank": "Current account",
-      "cash": "Wallet"
+      "cash": "Wallet",
+      "savings": "Savings account"
     },
     "name": "Name",
     "balance": {
       "bank": "Current account balance",
-      "cash": "Cash you have now"
+      "cash": "Cash you have now",
+      "savings": "Current savings account balance"
     },
     "balanceHint": "The amount right now. If you are overdrawn, put a minus in front, e.g. -120.",
     "balanceHintEdit": "Balance entered {{date}}. Save the current amount and we count expenses from now on.",
@@ -209,6 +213,8 @@
       "due": "due {{date}}",
       "skip": "Nothing is paid",
       "confirm": "Save"
-    }
+    },
+    "savingsHint": "A savings account does not count as money to spend.",
+    "totalSpendable": "Total to spend"
   }
 }

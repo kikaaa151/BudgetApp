@@ -1,7 +1,7 @@
 import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { balanceLink, defaultAccount } from '../../data/accounts'
+import { balanceLink, defaultAccount, isSpendable } from '../../data/accounts'
 import { useDashboard, useData } from '../../data/store'
 import type { IncomeReceiptRow, IncomeRow } from '../../data/types'
 import { useFormat } from '../../lib/format'
@@ -32,6 +32,7 @@ function ReceiptDialog({ source, receipt, onClose }: ReceiptDialogProps) {
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [initialAccountId] = useState(() => receipt?.accountId ?? defaultAccount(data.accounts)?.id ?? '')
   const [accountId, setAccountId] = useState(initialAccountId)
+  const accounts = data.accounts.filter((a) => isSpendable(a) || a.id === initialAccountId)
   const form = useFormState({
     amount: receipt ? f.amountInput(receipt.amountCents) : '',
     date: receipt?.receivedOn ?? today,
@@ -110,12 +111,12 @@ function ReceiptDialog({ source, receipt, onClose }: ReceiptDialogProps) {
             error={errorText(form.errors.date)}
             {...form.bind('date')}
           />
-          {data.accounts.length > 1 ? (
+          {accounts.length > 1 ? (
             <SelectField
               label={t('receipts.account')}
               name="account"
               value={accountId}
-              options={data.accounts.map((a) => ({ value: a.id, label: a.name }))}
+              options={accounts.map((a) => ({ value: a.id, label: a.name }))}
               onChange={(e) => setAccountId(e.target.value)}
             />
           ) : null}

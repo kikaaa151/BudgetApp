@@ -147,7 +147,8 @@
     "unpaid_one": "{{count}} nezaplatená",
     "unpaid_few": "{{count}} nezaplatené",
     "unpaid_many": "{{count}} nezaplatenej",
-    "unpaid_other": "{{count}} nezaplatených"
+    "unpaid_other": "{{count}} nezaplatených",
+    "plusSavings": "+ sporiaci {{amount}}"
   },
   "pages": {
     "accounts": {
@@ -157,7 +158,9 @@
       "summary_one": "Na {{count}} účte máš {{amount}}.",
       "summary_few": "Na {{count}} účtoch máš spolu {{amount}}.",
       "summary_many": "Na {{count}} účtoch máš spolu {{amount}}.",
-      "summary_other": "Na {{count}} účtoch máš spolu {{amount}}."
+      "summary_other": "Na {{count}} účtoch máš spolu {{amount}}.",
+      "savingsSummary": "Na sporiacom účte máš {{amount}}.",
+      "how3": "Sporiaci účet ukazujeme zvlášť. Do sumy, ktorú môžeš minúť, sa nepočíta."
     },
     "income": {
       "summary": "Mesačne rátame s {{amount}}.",

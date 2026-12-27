@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { dueItems } from '../core/cash'
 import { periodFor } from '../core/period'
 import { DEFAULT_CATEGORY_KEYS, DEFAULT_CATEGORY_SETUP } from '../core/types'
-import { balanceLink, balances } from './accounts'
+import { balanceLink, balances, defaultAccount } from './accounts'
 import { materializeRecurring } from './materialize'
 import { fixedPaymentRow } from './payments'
 import { buildDashboard } from './selectors'
@@ -76,6 +76,35 @@ describe('cash on the dashboard', () => {
     expect(d.cash!.forecast.unpaidFixedCents).toBe(130_000)
     data.accounts = [{ ...data.accounts[0]!, createdAt: '2026-12-29T08:00:00.000Z' }]
     expect(buildDashboard(data, '2027-01-03').cash!.items.map((i) => i.dueDate)).toEqual(['2027-01-28'])
+  })
+
+  it('a savings account is shown apart and does not change what can be spent', () => {
+    const data = scenario()
+    data.accounts = [...data.accounts, { id: 'save', updatedAt: asOf, name: 'Sporiaci', kind: 'savings', balanceCents: 500_000, asOf }]
+    const without = buildDashboard(scenario(), today)
+    const d = buildDashboard(data, today)
+    expect(d.cash!.totalBalanceCents).toBe(10_000)
+    expect(d.cash!.savingsBalanceCents).toBe(500_000)
+    expect(d.cash!.forecast).toEqual(without.cash!.forecast)
+    expect(d.todayCents).toBe(without.todayCents)
+  })
+
+  it('only savings accounts → no cash forecast, the plan alone decides', () => {
+    const data = scenario()
+    data.accounts = [{ id: 'save', updatedAt: asOf, name: 'Sporiaci', kind: 'savings', balanceCents: 500_000, asOf }]
+    const d = buildDashboard(data, today)
+    expect(d.cash).toBeNull()
+    expect(d.todayCents).toBe(d.pace.dailyCents)
+  })
+
+  it('the default account is never a savings account', () => {
+    const savings = { id: 'save', updatedAt: asOf, name: 'Sporiaci', kind: 'savings' as const, balanceCents: 1, asOf }
+    const cash = { ...savings, id: 'cash', kind: 'cash' as const }
+    const bank = { ...savings, id: 'bank', kind: 'bank' as const }
+    expect(defaultAccount([savings, cash, bank])?.id).toBe('bank')
+    expect(defaultAccount([savings, cash])?.id).toBe('cash')
+    expect(defaultAccount([savings])).toBeUndefined()
+    expect(balanceLink([savings], today, now)).toEqual({ accountId: null, balanceAt: null })
   })
 
   it('a manual expense today is subtracted once; one dated before the balance day is already in it', () => {

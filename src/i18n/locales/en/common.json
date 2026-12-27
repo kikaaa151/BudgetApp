@@ -68,7 +68,8 @@
     "privacy": "Privacy",
     "notAdvice": "This is not financial advice. Calculations are estimates.",
     "login": "Sign in",
-    "loginHint": "Your data is stored in your account and available on all your devices."
+    "loginHint": "Your data is stored in your account and available on all your devices.",
+    "register": "Create account"
   },
   "demo": {
     "banner": "You're viewing a demo with made-up data.",

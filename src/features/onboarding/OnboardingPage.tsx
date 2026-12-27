@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
+import { balances, isSpendable } from '../../data/accounts'
 import { useData } from '../../data/store'
 import { Button } from '../../ui/Button'
 import { StatusNote } from '../../ui/primitives'
@@ -12,15 +13,12 @@ import { useEnsureDefaultCategories } from '../budget/hooks'
 import { IncomeEditor } from '../budget/IncomeEditor'
 import { ProfilePaydayField } from '../budget/PaydayField'
 import { SavingsEditor } from '../budget/SavingsEditor'
-
-const STEPS = ['income', 'fixed', 'savings', 'goals', 'categories'] as const
-const OPTIONAL = new Set<number>([3, 4])
-const STEP_KEY = 'budgetapp.onboardingStep'
+import { BalancesStep, type BalancesStepHandle } from './BalancesStep'
+import { OPTIONAL, parseStoredStep, SKIPPABLE, STEP_KEY, STEPS, type StepName } from './steps'
 
 function storedStep(): number {
   try {
-    const n = Number(localStorage.getItem(STEP_KEY))
-    return Number.isInteger(n) && n >= 0 && n < STEPS.length ? n : 0
+    return parseStoredStep(localStorage.getItem(STEP_KEY))
   } catch {
     return 0
   }
@@ -28,8 +26,9 @@ function storedStep(): number {
 
 function storeStep(step: number | null): void {
   try {
-    if (step === null) localStorage.removeItem(STEP_KEY)
-    else localStorage.setItem(STEP_KEY, String(step))
+    const name = step === null ? undefined : STEPS[step]
+    if (!name) localStorage.removeItem(STEP_KEY)
+    else localStorage.setItem(STEP_KEY, name)
   } catch {
     // storage unavailable
   }
@@ -47,6 +46,7 @@ export default function OnboardingPage() {
   const [error, setError] = useState<StepError>(null)
   const [busy, setBusy] = useState(false)
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const balancesRef = useRef<BalancesStepHandle>(null)
   const firstRender = useRef(true)
   const profileInit = useRef(false)
   const onDraftChange = useCallback((d: boolean) => setDraft(d), [])
@@ -92,6 +92,18 @@ export default function OnboardingPage() {
   const next = async () => {
     if (draft) return setError('draft')
     if (STEPS[step] === 'income' && data.income_sources.length === 0) return setError('needIncome')
+    if (STEPS[step] === 'balances' && balancesRef.current) {
+      setBusy(true)
+      setError(null)
+      try {
+        const valid = await balancesRef.current.submit()
+        setBusy(false)
+        if (!valid) return
+      } catch {
+        setBusy(false)
+        return setError('save')
+      }
+    }
     if (STEPS[step] === 'savings') {
       setBusy(true)
       try {
@@ -108,10 +120,14 @@ export default function OnboardingPage() {
 
   const skip = () => goTo(step + 1)
 
-  const name = STEPS[step] ?? 'income'
+  const name: StepName = STEPS[step] ?? 'income'
+  const savingsBalanceCents = useMemo(() => {
+    const all = balances(data)
+    return data.accounts.filter((a) => !isSpendable(a)).reduce((sum, a) => sum + (all.get(a.id) ?? a.balanceCents), 0)
+  }, [data])
   const last = step === STEPS.length - 1
   const shownError = (error === 'draft' && !draft) || (error === 'needIncome' && data.income_sources.length > 0) ? null : error
-  const content: Record<(typeof STEPS)[number], ReactNode> = {
+  const content: Record<StepName, ReactNode> = {
     income: (
       <>
         <IncomeEditor onDraftChange={onDraftChange} openAddWhenEmpty />
@@ -121,8 +137,9 @@ export default function OnboardingPage() {
       </>
     ),
     fixed: <FixedEditor onDraftChange={onDraftChange} openAddWhenEmpty />,
+    balances: <BalancesStep ref={balancesRef} />,
     savings: <SavingsEditor value={pct} onChange={setPct} />,
-    goals: <GoalsEditor onDraftChange={onDraftChange} level={2} />,
+    goals: <GoalsEditor onDraftChange={onDraftChange} level={2} reserveSavedDefaultCents={savingsBalanceCents} />,
     categories: <CategoriesEditor onDraftChange={onDraftChange} />,
   }
 
@@ -133,7 +150,7 @@ export default function OnboardingPage() {
         {t(`steps.${name}.title`)}
       </h1>
       <p className="mt-2 text-muted">{t(`steps.${name}.lead`)}</p>
-      {OPTIONAL.has(step) ? <p className="mt-2 text-sm text-muted">{t(`steps.${name}.optional`)}</p> : null}
+      {OPTIONAL.has(name) ? <p className="mt-2 text-sm text-muted">{t(`steps.${name}.optional`)}</p> : null}
 
       <div key={name} className="mt-6">
         {content[name]}
@@ -157,7 +174,7 @@ export default function OnboardingPage() {
               {last ? t('finish') : t('common:actions.next')}
             </Button>
           </div>
-          {step === 3 ? (
+          {SKIPPABLE.has(name) ? (
             <Button variant="ghost" className="justify-self-start" onClick={skip} disabled={busy}>
               {t('skip')}
             </Button>

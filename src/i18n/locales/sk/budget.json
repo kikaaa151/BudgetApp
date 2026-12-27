@@ -98,7 +98,8 @@
       "target": "Cieľová suma",
       "date": "Termín",
       "dateHint": "Nepovinné. Podľa termínu vypočítame, koľko treba odkladať mesačne."
-    }
+    },
+    "prefilled": "Predvyplnené zo sporiaceho účtu."
   },
   "categories": {
     "title": "Kategórie",
@@ -193,16 +194,19 @@
     "kind": "Druh",
     "kinds": {
       "bank": "Bankový účet",
-      "cash": "Hotovosť"
+      "cash": "Hotovosť",
+      "savings": "Sporiaci účet"
     },
     "defaultName": {
       "bank": "Bežný účet",
-      "cash": "Peňaženka"
+      "cash": "Peňaženka",
+      "savings": "Sporiaci účet"
     },
     "name": "Názov",
     "balance": {
       "bank": "Aktuálny zostatok na účte",
-      "cash": "Koľko máš teraz v hotovosti"
+      "cash": "Koľko máš teraz v hotovosti",
+      "savings": "Koľko máš teraz na sporiacom účte"
     },
     "balanceHint": "Suma práve teraz. Ak si v mínuse, napíš pred sumu mínus, napr. -120.",
     "balanceHintEdit": "Zostatok zadaný {{date}}. Ulož aktuálnu sumu, výdavky budeme odpočítavať od teraz.",
@@ -217,6 +221,8 @@
       "due": "splatné {{date}}",
       "skip": "Nič nie je zaplatené",
       "confirm": "Uložiť"
-    }
+    },
+    "savingsHint": "Sporiaci účet sa do peňazí na míňanie nepočíta.",
+    "totalSpendable": "Spolu na míňanie"
   }
 }

@@ -93,6 +93,7 @@
     "markPaid": "Als bezahlt markieren",
     "paidSection": "Bezahlt ({{count}})",
     "paidListLabel": "Bezahlte Zahlungen",
-    "balance": "Kontostand {{amount}}"
+    "balance": "Kontostand {{amount}}",
+    "savingsBalance": "Sparkonto {{amount}}"
   }
 }

@@ -12,12 +12,14 @@ import {
 import { spendingTrend, type TrendPoint } from '../core/trend'
 import type { BudgetInput, Priority } from '../core/types'
 import { applyWindfall, DEFAULT_WINDFALL_SAVINGS_PCT, type PeriodBudget } from '../core/windfall'
-import type { AppData, ExpenseRow, GoalRow } from './types'
-import { balances } from './accounts'
+import type { AccountRow, AppData, ExpenseRow, GoalRow } from './types'
+import { balances, isSpendable, spendableAccounts } from './accounts'
 
 export interface CashState {
   balances: Map<string, number>
+  /** Bank + cash only; savings are not money to spend. */
   totalBalanceCents: number
+  savingsBalanceCents: number
   items: DueItem[]
   forecast: CashForecast
   balanceAsOf: string | null
@@ -63,15 +65,25 @@ export function effectiveGoals(goals: readonly GoalRow[], essentialMonthly: numb
 }
 
 export function cashState(data: AppData, period: Period, today: IsoDate): CashState | null {
-  if (!data.accounts.length) return null
+  const spendable = spendableAccounts(data.accounts)
+  if (!spendable.length) return null
   const all = balances(data)
-  const totalBalanceCents = [...all.values()].reduce((s, b) => s + b, 0)
-  const asOf = data.accounts.map((a) => a.asOf).sort()[0] ?? null
-  const trackedFrom = data.accounts.map((a) => a.createdAt ?? a.asOf).sort()[0]?.slice(0, 10) ?? today
+  const sum = (rows: readonly AccountRow[]) => rows.reduce((s, a) => s + (all.get(a.id) ?? a.balanceCents), 0)
+  const totalBalanceCents = sum(spendable)
+  const savingsBalanceCents = sum(data.accounts.filter((a) => !isSpendable(a)))
+  const asOf = spendable.map((a) => a.asOf).sort()[0] ?? null
+  const trackedFrom = spendable.map((a) => a.createdAt ?? a.asOf).sort()[0]?.slice(0, 10) ?? today
   const previous = periodFor(addDays(period.start, -1), data.profile?.payday ?? 1)
   const carried = dueItems(data.fixed_expenses, data.fixed_payments, previous, today).filter((i) => !i.paid && i.dueDate >= trackedFrom)
   const items = [...carried, ...dueItems(data.fixed_expenses, data.fixed_payments, period, today)]
-  return { balances: all, totalBalanceCents, items, forecast: cashForecast(totalBalanceCents, items, today, period), balanceAsOf: asOf }
+  return {
+    balances: all,
+    totalBalanceCents,
+    savingsBalanceCents,
+    items,
+    forecast: cashForecast(totalBalanceCents, items, today, period),
+    balanceAsOf: asOf,
+  }
 }
 
 export function buildDashboard(data: AppData, today: IsoDate): Dashboard {

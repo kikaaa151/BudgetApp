@@ -11,6 +11,11 @@
       "title": "Fixed costs",
       "lead": "Payments you have to make every month or once a year: rent, utilities, insurance, loan repayments. If you don't have any, just continue."
     },
+    "balances": {
+      "title": "How much money do you have now?",
+      "lead": "Enter the amounts you have right now. From them we tell you whether your money lasts until payday.",
+      "optional": "Optional. Leave empty what you don't have. You can also enter balances later in Settings."
+    },
     "savings": {
       "title": "How much do you want to save?",
       "lead": "Savings are set aside right after payday, before any spending. You can change this later in Settings."
@@ -29,5 +34,17 @@
   "errors": {
     "needIncome": "Add at least one income. Without it the budget can't be calculated.",
     "draft": "You have an unsaved entry. Save or cancel it, then continue."
+  },
+  "balances": {
+    "bank": "In your current account",
+    "cash": "In cash",
+    "savings": "In your savings account",
+    "bankHint": "If you are overdrawn, put a minus in front, e.g. -120.",
+    "savingsHint": "Does not count as money to spend.",
+    "names": {
+      "bank": "Current account",
+      "cash": "Cash",
+      "savings": "Savings account"
+    }
   }
 }
