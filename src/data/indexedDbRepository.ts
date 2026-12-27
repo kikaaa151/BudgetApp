@@ -2,6 +2,7 @@ import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import type { OutboxOp, SyncTable } from './outbox'
 import type { Repository, SpaceKind } from './repository'
 import { TABLES, emptyData, type AppData, type Profile, type TableName, type Tables } from './types'
+import { normalizeData } from './normalize'
 
 interface RecordEntry {
   space: string
@@ -67,7 +68,7 @@ export class IndexedDbRepository implements Repository {
       ;(data[table] as Tables[typeof table][]) = entries.map((e) => e.row as Tables[typeof table])
     }
     await tx.done
-    return data
+    return normalizeData(data)
   }
 
   async saveProfile(profile: Profile): Promise<void> {

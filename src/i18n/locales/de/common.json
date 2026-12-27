@@ -88,5 +88,15 @@
     "error": "Synchronisierung fehlgeschlagen. Deine Änderungen bleiben auf diesem Gerät.",
     "rejected_one": "Der Server hat {{count}} Änderung abgelehnt, angezeigt wird die Version aus dem Konto.",
     "rejected_other": "Der Server hat {{count}} Änderungen abgelehnt, angezeigt wird die Version aus dem Konto."
+  },
+  "crash": {
+    "title": "In der App ist ein Fehler aufgetreten",
+    "body": "Beim Anzeigen ist etwas schiefgelaufen. Deine Daten sind weiterhin auf diesem Gerät gespeichert. Lade die Seite neu; wenn der Fehler bleibt, lade deine Daten herunter und melde es uns auf GitHub.",
+    "reload": "Seite neu laden",
+    "download": "Daten vom Gerät herunterladen",
+    "downloadFailed": "Die Daten konnten nicht heruntergeladen werden. Lade die Seite neu.",
+    "wipeHint": "Wenn nichts anderes hilft, kannst du neu beginnen. Alle Daten auf diesem Gerät werden gelöscht.",
+    "wipe": "Neu beginnen",
+    "wipeConfirm": "Daten auf dem Gerät wirklich löschen"
   }
 }

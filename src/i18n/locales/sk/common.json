@@ -94,5 +94,15 @@
     "rejected_few": "Server odmietol {{count}} zmeny, zobrazuje sa verzia z účtu.",
     "rejected_many": "Server odmietol {{count}} zmeny, zobrazuje sa verzia z účtu.",
     "rejected_other": "Server odmietol {{count}} zmien, zobrazuje sa verzia z účtu."
+  },
+  "crash": {
+    "title": "Appka narazila na chybu",
+    "body": "Niečo sa pokazilo pri zobrazení. Tvoje dáta sú stále uložené v tomto zariadení. Skús stránku obnoviť; ak chyba pretrváva, stiahni si dáta a napíš nám na GitHub.",
+    "reload": "Obnoviť stránku",
+    "download": "Stiahnuť dáta zo zariadenia",
+    "downloadFailed": "Dáta sa nepodarilo stiahnuť. Skús obnoviť stránku.",
+    "wipeHint": "Ak nič iné nepomôže, môžeš začať odznova. Všetky dáta v tomto zariadení sa zmažú.",
+    "wipe": "Začať odznova",
+    "wipeConfirm": "Naozaj zmazať dáta v zariadení"
   }
 }

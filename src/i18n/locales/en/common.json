@@ -88,5 +88,15 @@
     "error": "Sync failed. Your changes are kept on this device.",
     "rejected_one": "The server rejected {{count}} change; showing the version from your account.",
     "rejected_other": "The server rejected {{count}} changes; showing the version from your account."
+  },
+  "crash": {
+    "title": "The app ran into an error",
+    "body": "Something went wrong while showing this screen. Your data is still stored on this device. Try reloading; if the error persists, download your data and let us know on GitHub.",
+    "reload": "Reload page",
+    "download": "Download data from this device",
+    "downloadFailed": "The data couldn't be downloaded. Try reloading the page.",
+    "wipeHint": "If nothing else helps, you can start over. All data on this device will be deleted.",
+    "wipe": "Start over",
+    "wipeConfirm": "Really delete data on this device"
   }
 }

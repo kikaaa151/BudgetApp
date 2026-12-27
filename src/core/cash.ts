@@ -53,6 +53,9 @@ export function paymentId(fixedId: string, dueDate: IsoDate): string {
 }
 
 export function dueDatesInPeriod(rule: DueRule, period: Period): IsoDate[] {
+  const validDay = Number.isInteger(rule.dueDay) && rule.dueDay >= 1 && rule.dueDay <= 31
+  const validMonth = rule.frequency !== 'yearly' || (Number.isInteger(rule.dueMonth) && rule.dueMonth! >= 1 && rule.dueMonth! <= 12)
+  if (!validDay || !validMonth) return []
   const [sy, sm] = period.start.split('-').map(Number) as [number, number]
   const dates = new Set<IsoDate>()
   for (let offset = 0; offset <= 2; offset++) {

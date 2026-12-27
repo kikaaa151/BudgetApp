@@ -22,6 +22,10 @@ export function formatters(language: string): Formatters {
   const plain = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false })
   const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 })
   const utc = (d: IsoDate) => new Date(`${d}T00:00:00Z`)
+  const safe = (format: Intl.DateTimeFormat) => (d: IsoDate) => {
+    const date = utc(d)
+    return Number.isNaN(date.getTime()) ? '–' : format.format(date)
+  }
   const dm = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'numeric', timeZone: 'UTC' })
   const dmy = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' })
   const mon = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' })
@@ -30,9 +34,9 @@ export function formatters(language: string): Formatters {
     money: (c) => currency.format(c / 100),
     signedMoney: (c) => (c < 0 ? '−' : '') + currency.format(Math.abs(c) / 100),
     pct: (v) => percent.format(v / 100),
-    dayMonth: (d) => dm.format(utc(d)),
-    date: (d) => dmy.format(utc(d)),
-    monthShort: (d) => mon.format(utc(d)).replace('.', ''),
+    dayMonth: safe(dm),
+    date: safe(dmy),
+    monthShort: (d) => safe(mon)(d).replace('.', ''),
     amountInput: (c) => plain.format(c / 100),
   }
 }
