@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { DEFAULT_WINDFALL_SAVINGS_PCT } from '../../core/windfall'
 import { useData } from '../../data/store'
 import { useFormat } from '../../lib/format'
-import { setTheme, storedTheme, type Theme } from '../../lib/theme'
+import { setTheme, type Theme } from '../../lib/theme'
+import { useTheme } from '../../lib/useTheme'
 import { Button } from '../../ui/Button'
 import { ChoiceGroup } from '../../ui/Field'
 import { LanguageSelect } from '../../ui/LanguageSelect'
@@ -198,7 +199,7 @@ export function CategoriesSettingsPage() {
 export function AppearanceSettingsPage() {
   const { t, i18n } = useTranslation('settings')
   const { saveProfile } = useData()
-  const [theme, setThemeState] = useState<Theme>(storedTheme)
+  const theme = useTheme()
   const [languageError, setLanguageError] = useState(false)
 
   return (
@@ -215,7 +216,6 @@ export function AppearanceSettingsPage() {
           options={THEMES.map((value) => ({ value, label: t(`appearance.${value}`) }))}
           onChange={(value) => {
             setTheme(value)
-            setThemeState(value)
           }}
         />
         <div>

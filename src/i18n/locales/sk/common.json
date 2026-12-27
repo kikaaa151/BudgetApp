@@ -104,5 +104,12 @@
     "wipeHint": "Ak nič iné nepomôže, môžeš začať odznova. Všetky dáta v tomto zariadení sa zmažú.",
     "wipe": "Začať odznova",
     "wipeConfirm": "Naozaj zmazať dáta v zariadení"
+  },
+  "theme": {
+    "label": "Farebný režim",
+    "system": "Podľa systému",
+    "light": "Svetlý",
+    "dark": "Tmavý",
+    "toggle": "Farebný režim: {{mode}}. Prepnúť na: {{next}}"
   }
 }

@@ -16,7 +16,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useData } from '../../data/store'
 import { useFormat } from '../../lib/format'
-import { storedTheme } from '../../lib/theme'
+import { useTheme } from '../../lib/useTheme'
 import { ListGroup, ListRow } from '../../ui/layout'
 import { PageTitle } from '../../ui/primitives'
 import { useSettingsOverview } from './overview'
@@ -38,6 +38,7 @@ function TwoPart({ main, extra, warn = false }: { main: ReactNode; extra?: React
 
 export default function SettingsPage() {
   const { t, i18n } = useTranslation('settings')
+  const theme = useTheme()
   const { space, user } = useData()
   const f = useFormat()
   const o = useSettingsOverview()
@@ -113,7 +114,7 @@ export default function SettingsPage() {
           icon={Palette}
           title={t('rows.appearance')}
           to="/settings/appearance"
-          value={<TwoPart main={t(`appearance.${storedTheme()}`)} extra={t(`common:languages.${i18n.language}`)} />}
+          value={<TwoPart main={t(`appearance.${theme}`)} extra={t(`common:languages.${i18n.language}`)} />}
         />
         <ListRow icon={UserRound} title={t('rows.account')} to="/settings/account" value={account} />
         <ListRow icon={DatabaseBackup} title={t('rows.data')} to="/settings/data" hint={t('rows.dataHint')} />

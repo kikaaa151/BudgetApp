@@ -98,5 +98,12 @@
     "wipeHint": "Wenn nichts anderes hilft, kannst du neu beginnen. Alle Daten auf diesem Gerät werden gelöscht.",
     "wipe": "Neu beginnen",
     "wipeConfirm": "Daten auf dem Gerät wirklich löschen"
+  },
+  "theme": {
+    "label": "Farbmodus",
+    "system": "Wie System",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "toggle": "Farbmodus: {{mode}}. Wechseln zu: {{next}}"
   }
 }

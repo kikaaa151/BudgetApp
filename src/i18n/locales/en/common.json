@@ -98,5 +98,12 @@
     "wipeHint": "If nothing else helps, you can start over. All data on this device will be deleted.",
     "wipe": "Start over",
     "wipeConfirm": "Really delete data on this device"
+  },
+  "theme": {
+    "label": "Colour mode",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "toggle": "Colour mode: {{mode}}. Switch to: {{next}}"
   }
 }

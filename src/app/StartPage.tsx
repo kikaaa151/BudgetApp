@@ -6,6 +6,7 @@ import type { SpaceKind } from '../data/repository'
 import { isCloudConfigured } from '../lib/supabase'
 import { Button, buttonClass } from '../ui/Button'
 import { LanguageSelect } from '../ui/LanguageSelect'
+import { ThemeToggle } from '../ui/ThemeToggle'
 import { StatusNote } from '../ui/primitives'
 
 export function StartPage() {
@@ -50,6 +51,7 @@ export function StartPage() {
 
       <div className="mt-auto grid gap-4 border-t border-line pt-6">
         <LanguageSelect />
+        <ThemeToggle className="-mx-3" />
         <p className="text-sm text-muted">{t('start.notAdvice')}</p>
         <Link to="/privacy" className="inline-flex min-h-11 items-center text-sm font-medium text-accent">
           {t('start.privacy')}

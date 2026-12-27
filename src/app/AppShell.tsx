@@ -6,6 +6,7 @@ import { useData } from '../data/store'
 import { AddExpenseButton } from '../features/expenses/expenseDialogContext'
 import { Button } from '../ui/Button'
 import { LoadingState } from '../ui/primitives'
+import { ThemeToggle } from '../ui/ThemeToggle'
 import { SyncStatusLine } from './SyncStatusLine'
 
 const ITEMS = [
@@ -41,9 +42,16 @@ export function AppShell() {
             {t(key)}
           </NavLink>
         ))}
+        <div className="sticky bottom-6 mt-auto pt-6">
+          <ThemeToggle />
+        </div>
       </nav>
 
       <div className="min-w-0">
+        <header className="flex h-12 items-center justify-between border-b border-line bg-surface pr-1 pl-4 lg:hidden">
+          <span className="font-semibold">{t('appName')}</span>
+          <ThemeToggle compact />
+        </header>
         {space === 'demo' ? (
           <div className="flex flex-wrap items-center justify-between gap-x-4 border-b border-line bg-surface px-4 text-sm lg:px-12">
             <span className="py-2">{t('demo.banner')}</span>

@@ -22,6 +22,8 @@ export function applyTheme(theme: Theme): void {
   update()
 }
 
+export const THEME_EVENT = 'budgetapp:theme'
+
 export function setTheme(theme: Theme): void {
   try {
     localStorage.setItem(KEY, theme)
@@ -29,4 +31,9 @@ export function setTheme(theme: Theme): void {
     // storage unavailable
   }
   applyTheme(theme)
+  window.dispatchEvent(new Event(THEME_EVENT))
+}
+
+export function nextTheme(theme: Theme): Theme {
+  return theme === 'system' ? 'light' : theme === 'light' ? 'dark' : 'system'
 }
