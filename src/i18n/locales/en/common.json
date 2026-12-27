@@ -1,0 +1,80 @@
+{
+  "appName": "Budget",
+  "nav": {
+    "main": "Main navigation",
+    "dashboard": "Overview",
+    "expenses": "Expenses",
+    "assistant": "Assistant",
+    "settings": "Settings"
+  },
+  "actions": {
+    "addExpense": "Add expense",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "retry": "Try again",
+    "showMore_one": "Show {{count}} more",
+    "showMore_other": "Show {{count}} more",
+    "showLess": "Show less",
+    "undo": "Undo"
+  },
+  "states": {
+    "loading": "Loading…",
+    "saving": "Saving…",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Your data couldn't be loaded from this device. Try again, and if that doesn't help, reload the page.",
+    "saveError": "The change couldn't be saved. Check that your browser allows storing data, then try again.",
+    "offline": "You're offline. Changes are saved on this device."
+  },
+  "categories": {
+    "food": "Food and groceries",
+    "transport": "Transport",
+    "housing_other": "Household",
+    "health": "Health",
+    "entertainment": "Entertainment",
+    "clothing": "Clothing",
+    "other": "Other"
+  },
+  "priority": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "frequency": {
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "yearly": "Yearly"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "amount": "Enter an amount, for example 12.50.",
+    "amountPositive": "The amount must be more than zero.",
+    "amountTooLarge": "The amount is too large. The maximum is one million.",
+    "date": "Enter a valid date.",
+    "tooLong": "The text can have at most {{max}} characters."
+  },
+  "start": {
+    "title": "Budget",
+    "lead": "Enter your income, fixed costs and how much you want to save. Every day the app tells you how much you can spend, and on what.",
+    "startLocal": "Start",
+    "startLocalHint": "Your data stays in this browser only.",
+    "demo": "Try it with sample data",
+    "demoHint": "Made-up data, deleted when you leave the demo.",
+    "language": "Language",
+    "privacy": "Privacy",
+    "notAdvice": "This is not financial advice. Calculations are estimates."
+  },
+  "demo": {
+    "banner": "You're viewing a demo with made-up data.",
+    "leave": "Leave demo"
+  },
+  "languages": {
+    "sk": "Slovenčina",
+    "en": "English",
+    "de": "Deutsch"
+  }
+}

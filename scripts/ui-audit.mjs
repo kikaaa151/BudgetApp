@@ -68,6 +68,7 @@ for (const theme of themes) {
     for (const route of routes) {
       await page.goto(`${BASE}#/${route}`)
       await page.waitForLoadState('networkidle')
+      await page.locator('h1').first().waitFor({ timeout: 10_000 }).catch(() => {})
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(150)
       const name = `${route.replaceAll('/', '-')}-${theme}-${w}`

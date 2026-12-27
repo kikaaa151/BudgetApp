@@ -1,0 +1,81 @@
+{
+  "title": "Nastavenia",
+  "budget": {
+    "title": "Rozpočet",
+    "edit": "Príjmy, výdavky, kategórie a sporenie",
+    "editHint": "Upraviť, z čoho sa počíta tvoj rozpočet",
+    "recurring": "Opakované platby",
+    "recurringHint": "Predplatné a pravidelné výdavky",
+    "import": "Import z banky",
+    "importHint": "Načítať výdavky z CSV súboru"
+  },
+  "appearance": {
+    "title": "Vzhľad a jazyk",
+    "theme": "Farebný režim",
+    "system": "Podľa systému",
+    "light": "Svetlý",
+    "dark": "Tmavý"
+  },
+  "language": {
+    "saveError": "Jazyk sa zmenil, ale nepodarilo sa ho uložiť do profilu. Skús to znova."
+  },
+  "classifier": {
+    "title": "Klasifikátor kategórií",
+    "explanation": "Pri pridávaní výdavku appka podľa popisu navrhne kategóriu. Učí sa priamo v tomto zariadení z ukážkových popisov a z tvojich opráv.",
+    "accuracyLabel": "Presnosť na testovacích popisoch",
+    "accuracy": "{{pct}} ({{correct}} zo {{total}})",
+    "accuracyHint": "Testovacie popisy sa pri učení nepoužívajú, preto ukazujú reálnu presnosť.",
+    "corrections": "Tvoje opravy",
+    "perCategory": "Presnosť podľa kategórie",
+    "perCategoryValue": "{{correct}} zo {{total}}",
+    "noData": "Klasifikátor zatiaľ nemá s čím pracovať, chýbajú predvolené kategórie."
+  },
+  "data": {
+    "title": "Dáta",
+    "explanation": "Stiahni si zálohu všetkých dát alebo výdavky ako tabuľku pre Excel.",
+    "exportJson": "Exportovať zálohu (JSON)",
+    "exportCsv": "Exportovať výdavky (CSV)",
+    "exportError": "Súbor sa nepodarilo vytvoriť. Skús to znova.",
+    "exported": "Súbor {{name}} je stiahnutý."
+  },
+  "account": {
+    "title": "Účet a dáta v zariadení",
+    "demoTitle": "Ukážka",
+    "demoText": "Prezeráš vymyslené dáta. Po ukončení ukážky sa zmažú.",
+    "leaveDemo": "Ukončiť ukážku",
+    "localText": "Tvoje dáta sú uložené iba v tomto prehliadači.",
+    "wipe": "Vymazať všetky dáta v zariadení",
+    "wipeTitle": "Vymazať všetky dáta?",
+    "wipeText": "Zmaže sa rozpočet, výdavky, ciele aj opravy kategórií v tomto prehliadači. Nedá sa to vrátiť. Ak si chceš dáta nechať, najprv si stiahni zálohu.",
+    "confirmWord": "ZMAZAŤ",
+    "confirmLabel": "Pre potvrdenie napíš ZMAZAŤ",
+    "confirmError": "Napíš slovo ZMAZAŤ veľkými písmenami.",
+    "confirm": "Vymazať dáta",
+    "error": "Dáta sa nepodarilo vymazať. Skús to znova."
+  },
+  "footer": {
+    "notAdvice": "Nejde o finančné poradenstvo.",
+    "privacy": "Ochrana údajov",
+    "version": "Verzia {{version}}"
+  },
+  "privacy": {
+    "title": "Ochrana údajov",
+    "back": "Späť",
+    "updated": "Platí od decembra 2026.",
+    "whatTitle": "Čo ukladáme",
+    "what": "Iba to, čo do appky zadáš: príjmy, fixné výdavky, kategórie, ciele sporenia, výdavky, opakované platby a tvoje opravy kategórií. Okrem toho jazyk a farebný režim.",
+    "whereTitle": "Kde sú dáta uložené",
+    "whereNow": "Teraz sú všetky dáta iba v tomto prehliadači (IndexedDB). Na žiadny server sa neposielajú.",
+    "whereLater": "Neskôr pribudne voliteľný účet na synchronizáciu medzi zariadeniami. Ak si vytvoríš účet, dáta sa uložia v databáze Supabase v regióne EÚ. Prístup k nim je obmedzený pravidlami na úrovni riadkov (row level security), takže vidíš iba svoje dáta.",
+    "trackingTitle": "Žiadne sledovanie",
+    "tracking": "Appka nepoužíva analytiku, sledovanie ani reklamné cookies.",
+    "llmTitle": "Voliteľný jazykový model",
+    "llm": "Asistent počíta odpovede priamo v zariadení. Ak chceš, môžeš si zapnúť malý jazykový model, ktorý len preformuluje text odpovedí. Stiahne sa z Hugging Face až po tvojom súhlase a beží iba v tvojom prehliadači. Tvoje dáta sa nikam neposielajú.",
+    "controlTitle": "Export a vymazanie",
+    "control": "V Nastaveniach si môžeš kedykoľvek stiahnuť všetky dáta (JSON alebo CSV) a vymazať ich zo zariadenia.",
+    "adviceTitle": "Nejde o finančné poradenstvo",
+    "advice": "Výpočty a odpovede asistenta sú orientačné a vychádzajú iba z údajov, ktoré zadáš.",
+    "contactTitle": "Kontakt",
+    "contact": "Kontakt nájdeš v repozitári projektu na GitHube."
+  }
+}

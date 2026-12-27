@@ -76,6 +76,7 @@ describe('computeBudget', () => {
     expect(r.maxSavingsPct).toBe(66)
     expect(r.savingsCents).toBe(99_000)
     expect(r.spendableCents).toBe(1_000)
+    expect(r.suggestions.some((s) => s.kind === 'reduce_minimums')).toBe(false)
     expectConsistent(r)
   })
 

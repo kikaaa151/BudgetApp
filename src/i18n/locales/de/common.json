@@ -1,0 +1,80 @@
+{
+  "appName": "Budget",
+  "nav": {
+    "main": "Hauptnavigation",
+    "dashboard": "Übersicht",
+    "expenses": "Ausgaben",
+    "assistant": "Assistent",
+    "settings": "Einstellungen"
+  },
+  "actions": {
+    "addExpense": "Ausgabe hinzufügen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "back": "Zurück",
+    "next": "Weiter",
+    "retry": "Erneut versuchen",
+    "showMore_one": "{{count}} weitere anzeigen",
+    "showMore_other": "{{count}} weitere anzeigen",
+    "showLess": "Weniger anzeigen",
+    "undo": "Rückgängig"
+  },
+  "states": {
+    "loading": "Wird geladen…",
+    "saving": "Wird gespeichert…",
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "errorBody": "Die Daten konnten nicht vom Gerät geladen werden. Versuch es erneut, und wenn das nicht hilft, lade die Seite neu.",
+    "saveError": "Die Änderung konnte nicht gespeichert werden. Prüfe, ob dein Browser das Speichern von Daten erlaubt, und versuch es erneut.",
+    "offline": "Du bist offline. Änderungen werden auf diesem Gerät gespeichert."
+  },
+  "categories": {
+    "food": "Essen und Lebensmittel",
+    "transport": "Verkehr",
+    "housing_other": "Haushalt",
+    "health": "Gesundheit",
+    "entertainment": "Freizeit",
+    "clothing": "Kleidung",
+    "other": "Sonstiges"
+  },
+  "priority": {
+    "low": "Niedrig",
+    "medium": "Mittel",
+    "high": "Hoch"
+  },
+  "frequency": {
+    "weekly": "Wöchentlich",
+    "monthly": "Monatlich",
+    "yearly": "Jährlich"
+  },
+  "validation": {
+    "required": "Dieses Feld ist erforderlich.",
+    "amount": "Gib einen Betrag ein, zum Beispiel 12,50.",
+    "amountPositive": "Der Betrag muss größer als null sein.",
+    "amountTooLarge": "Der Betrag ist zu hoch. Höchstens eine Million.",
+    "date": "Gib ein gültiges Datum ein.",
+    "tooLong": "Der Text darf höchstens {{max}} Zeichen lang sein."
+  },
+  "start": {
+    "title": "Budget",
+    "lead": "Du gibst dein Einkommen, deine Fixkosten und deinen Sparbetrag ein. Die App sagt dir jeden Tag, wie viel du ausgeben kannst und wofür.",
+    "startLocal": "Loslegen",
+    "startLocalHint": "Die Daten bleiben nur in diesem Browser.",
+    "demo": "Mit Beispieldaten ausprobieren",
+    "demoHint": "Erfundene Daten, sie werden nach der Demo gelöscht.",
+    "language": "Sprache",
+    "privacy": "Datenschutz",
+    "notAdvice": "Keine Finanzberatung. Die Berechnungen sind Richtwerte."
+  },
+  "demo": {
+    "banner": "Du siehst eine Demo mit erfundenen Daten.",
+    "leave": "Demo beenden"
+  },
+  "languages": {
+    "sk": "Slovenčina",
+    "en": "English",
+    "de": "Deutsch"
+  }
+}

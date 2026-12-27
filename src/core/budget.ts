@@ -160,9 +160,9 @@ export function computeBudget(input: BudgetInput): BudgetResult {
     status = 'reduced_savings'
     const requestedSpendable = availableCents - percentOf(incomeCents, requestedSavingsPct)
     shortfallCents = minimumsCents - requestedSpendable
+    suggestions.push({ kind: 'lower_savings', pct: maxSavingsPct })
+    if (shortfallCents <= minimumsCents) suggestions.push({ kind: 'reduce_minimums', cents: shortfallCents })
     suggestions.push(
-      { kind: 'lower_savings', pct: maxSavingsPct },
-      { kind: 'reduce_minimums', cents: shortfallCents },
       { kind: 'reduce_fixed', cents: shortfallCents },
       { kind: 'increase_income', cents: incomeNeeded(incomeCents, fixedCents, minimumsCents, requestedSavingsPct) },
     )

@@ -1,0 +1,33 @@
+{
+  "stepOf": "Krok {{step}} z {{total}}",
+  "finish": "Dokončiť",
+  "skip": "Preskočiť",
+  "steps": {
+    "income": {
+      "title": "Aký máš príjem?",
+      "lead": "Zadaj príjmy, s ktorými môžeš rátať. Z nich vypočítame mesačný rozpočet."
+    },
+    "fixed": {
+      "title": "Fixné výdavky",
+      "lead": "Platby, ktoré musíš zaplatiť každý mesiac alebo raz za rok: nájom, energie, poistky, splátky. Ak žiadne nemáš, pokračuj ďalej."
+    },
+    "savings": {
+      "title": "Koľko chceš sporiť?",
+      "lead": "Sporenie odložíme hneď po výplate, ešte pred míňaním. Neskôr ho môžeš zmeniť v Nastaveniach."
+    },
+    "goals": {
+      "title": "Rezerva a ciele",
+      "lead": "Povedz, na čo sporíš. Sporenie potom rozdelíme medzi rezervu a ciele.",
+      "optional": "Nepovinné. Rezervu a ciele môžeš pridať aj neskôr v Nastaveniach."
+    },
+    "categories": {
+      "title": "Priority kategórií",
+      "lead": "Peniaze na míňanie rozdelíme podľa priority. Kategória s vyššou prioritou dostane väčší limit. Minimum je suma, pod ktorú limit neklesne.",
+      "optional": "Nepovinné. Predvolené nastavenie môžeš nechať tak a upraviť ho neskôr."
+    }
+  },
+  "errors": {
+    "needIncome": "Pridaj aspoň jeden príjem. Bez neho sa rozpočet nedá vypočítať.",
+    "draft": "Máš rozpísaný záznam. Ulož ho alebo ho zruš a potom pokračuj."
+  }
+}

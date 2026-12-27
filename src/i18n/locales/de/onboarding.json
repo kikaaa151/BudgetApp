@@ -1,0 +1,33 @@
+{
+  "stepOf": "Schritt {{step}} von {{total}}",
+  "finish": "Fertig",
+  "skip": "Überspringen",
+  "steps": {
+    "income": {
+      "title": "Wie hoch ist dein Einkommen?",
+      "lead": "Gib das Einkommen ein, mit dem du rechnen kannst. Daraus berechnen wir dein Monatsbudget."
+    },
+    "fixed": {
+      "title": "Fixkosten",
+      "lead": "Zahlungen, die jeden Monat oder einmal im Jahr fällig sind: Miete, Strom, Versicherungen, Raten. Wenn du keine hast, mach einfach weiter."
+    },
+    "savings": {
+      "title": "Wie viel möchtest du sparen?",
+      "lead": "Das Sparen legen wir gleich nach dem Zahltag zurück, noch vor dem Ausgeben. Du kannst es später in den Einstellungen ändern."
+    },
+    "goals": {
+      "title": "Rücklage und Ziele",
+      "lead": "Sag uns, wofür du sparst. Das Sparen teilen wir dann auf Rücklage und Ziele auf.",
+      "optional": "Optional. Rücklage und Ziele kannst du auch später in den Einstellungen hinzufügen."
+    },
+    "categories": {
+      "title": "Prioritäten der Kategorien",
+      "lead": "Das Geld zum Ausgeben verteilen wir nach Priorität. Eine Kategorie mit höherer Priorität bekommt ein größeres Limit. Das Minimum ist der Betrag, unter den das Limit nicht fällt.",
+      "optional": "Optional. Du kannst die Voreinstellung so lassen und später ändern."
+    }
+  },
+  "errors": {
+    "needIncome": "Füge mindestens ein Einkommen hinzu. Ohne Einkommen lässt sich das Budget nicht berechnen.",
+    "draft": "Du hast einen offenen Eintrag. Speichere oder verwirf ihn und mach dann weiter."
+  }
+}

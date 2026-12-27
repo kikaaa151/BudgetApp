@@ -1,0 +1,33 @@
+{
+  "stepOf": "Step {{step}} of {{total}}",
+  "finish": "Finish",
+  "skip": "Skip",
+  "steps": {
+    "income": {
+      "title": "What's your income?",
+      "lead": "Enter the income you can count on. We'll use it to work out your monthly budget."
+    },
+    "fixed": {
+      "title": "Fixed costs",
+      "lead": "Payments you have to make every month or once a year: rent, utilities, insurance, loan repayments. If you don't have any, just continue."
+    },
+    "savings": {
+      "title": "How much do you want to save?",
+      "lead": "Savings are set aside right after payday, before any spending. You can change this later in Settings."
+    },
+    "goals": {
+      "title": "Emergency fund and goals",
+      "lead": "Tell us what you're saving for. Your savings will then be split between the emergency fund and your goals.",
+      "optional": "Optional. You can add an emergency fund and goals later in Settings."
+    },
+    "categories": {
+      "title": "Category priorities",
+      "lead": "Money for spending is split by priority. A category with higher priority gets a bigger limit. The minimum is the amount the limit won't drop below.",
+      "optional": "Optional. You can keep the defaults and change them later."
+    }
+  },
+  "errors": {
+    "needIncome": "Add at least one income. Without it the budget can't be calculated.",
+    "draft": "You have an unsaved entry. Save or cancel it, then continue."
+  }
+}

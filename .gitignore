@@ -28,3 +28,7 @@ supabase/.temp
 supabase/.branches
 supabase/functions/.env
 .env
+
+playwright-report/
+test-results/
+docs/screenshots/agent-*/

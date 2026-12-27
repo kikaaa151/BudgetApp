@@ -29,7 +29,7 @@ export class NaiveBayesClassifier {
   private totalDocWeight = 0
   private readonly alpha: number
 
-  constructor(alpha = 1) {
+  constructor(alpha = 0.3) {
     this.alpha = alpha
   }
 

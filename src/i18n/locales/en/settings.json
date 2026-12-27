@@ -1,0 +1,81 @@
+{
+  "title": "Settings",
+  "budget": {
+    "title": "Budget",
+    "edit": "Income, costs, categories and savings",
+    "editHint": "Change what your budget is based on",
+    "recurring": "Recurring payments",
+    "recurringHint": "Subscriptions and regular expenses",
+    "import": "Import from bank",
+    "importHint": "Load expenses from a CSV file"
+  },
+  "appearance": {
+    "title": "Appearance and language",
+    "theme": "Color mode",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "saveError": "The language changed, but it couldn't be saved to your profile. Try again."
+  },
+  "classifier": {
+    "title": "Category classifier",
+    "explanation": "When you add an expense, the app suggests a category based on the description. It learns right on this device from sample descriptions and your corrections.",
+    "accuracyLabel": "Accuracy on test descriptions",
+    "accuracy": "{{pct}} ({{correct}} of {{total}})",
+    "accuracyHint": "Test descriptions aren't used for learning, so they show the real accuracy.",
+    "corrections": "Your corrections",
+    "perCategory": "Accuracy by category",
+    "perCategoryValue": "{{correct}} of {{total}}",
+    "noData": "The classifier has nothing to work with yet, the default categories are missing."
+  },
+  "data": {
+    "title": "Data",
+    "explanation": "Download a backup of all your data, or your expenses as a spreadsheet for Excel.",
+    "exportJson": "Export backup (JSON)",
+    "exportCsv": "Export expenses (CSV)",
+    "exportError": "The file couldn't be created. Try again.",
+    "exported": "{{name}} has been downloaded."
+  },
+  "account": {
+    "title": "Account and data on this device",
+    "demoTitle": "Demo",
+    "demoText": "You're viewing made-up data. It will be deleted when you leave the demo.",
+    "leaveDemo": "Leave demo",
+    "localText": "Your data is stored only in this browser.",
+    "wipe": "Delete all data on this device",
+    "wipeTitle": "Delete all data?",
+    "wipeText": "This deletes your budget, expenses, goals and category corrections in this browser. It can't be undone. If you want to keep your data, download a backup first.",
+    "confirmWord": "DELETE",
+    "confirmLabel": "To confirm, type DELETE",
+    "confirmError": "Type the word DELETE in capital letters.",
+    "confirm": "Delete data",
+    "error": "The data couldn't be deleted. Try again."
+  },
+  "footer": {
+    "notAdvice": "This is not financial advice.",
+    "privacy": "Privacy",
+    "version": "Version {{version}}"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "back": "Back",
+    "updated": "Effective from December 2026.",
+    "whatTitle": "What we store",
+    "what": "Only what you enter in the app: income, fixed costs, categories, savings goals, expenses, recurring payments and your category corrections. Plus your language and color mode.",
+    "whereTitle": "Where your data is stored",
+    "whereNow": "Right now all data is only in this browser (IndexedDB). It isn't sent to any server.",
+    "whereLater": "Later there will be an optional account for syncing between devices. If you create an account, your data will be stored in a Supabase database in the EU region. Access is restricted by row level security, so you only see your own data.",
+    "trackingTitle": "No tracking",
+    "tracking": "The app uses no analytics, tracking or advertising cookies.",
+    "llmTitle": "Optional language model",
+    "llm": "The assistant calculates answers right on your device. If you like, you can turn on a small language model that only rephrases the answers. It's downloaded from Hugging Face only with your consent and runs only in your browser. Your data isn't sent anywhere.",
+    "controlTitle": "Export and deletion",
+    "control": "In Settings you can download all your data (JSON or CSV) at any time and delete it from the device.",
+    "adviceTitle": "This is not financial advice",
+    "advice": "Calculations and the assistant's answers are estimates and are based only on the data you enter.",
+    "contactTitle": "Contact",
+    "contact": "You'll find contact details in the project repository on GitHub."
+  }
+}

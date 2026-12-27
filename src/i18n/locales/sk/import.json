@@ -1,0 +1,104 @@
+{
+  "title": "Import z CSV",
+  "back": "Výdavky",
+  "step": "Krok {{n}} z {{total}}",
+  "steps": {
+    "file": "Vyber súbor",
+    "mapping": "Priraď stĺpce",
+    "preview": "Skontroluj výdavky",
+    "confirm": "Potvrď import"
+  },
+  "file": {
+    "intro": "Stiahni si výpis z internet bankingu vo formáte CSV a nahraj ho sem. Súbor sa spracuje iba v tomto zariadení, nikam sa neodosiela.",
+    "choose": "Vybrať CSV súbor",
+    "drop": "Súbor môžeš sem aj pretiahnuť myšou.",
+    "dropActive": "Pusti súbor sem.",
+    "reading": "Čítam súbor…",
+    "chosen_one": "{{name}}: {{count}} riadok",
+    "chosen_few": "{{name}}: {{count}} riadky",
+    "chosen_many": "{{name}}: {{count}} riadku",
+    "chosen_other": "{{name}}: {{count}} riadkov",
+    "encoding": "Súbor bol v kódovaní Windows-1250, diakritiku som opravil."
+  },
+  "problems": {
+    "empty": "Súbor je prázdny. Vyber iný súbor s výpisom.",
+    "tooLarge": "Súbor je väčší ako 5 MB. Exportuj z banky kratšie obdobie.",
+    "noRows": "V súbore je iba hlavička bez pohybov. Exportuj obdobie, v ktorom máš platby.",
+    "unparseable": "Súbor sa nedá prečítať ako CSV. Skontroluj, že ide o CSV export z banky, nie PDF ani Excel.",
+    "read": "Súbor sa nepodarilo načítať. Skús ho vybrať znova.",
+    "type": "Toto nie je CSV súbor. Vyber súbor s príponou .csv."
+  },
+  "mapping": {
+    "intro": "Skontroluj, čo je v ktorom stĺpci. Predvyplnil som to podľa hlavičky súboru.",
+    "date": "Dátum",
+    "amount": "Suma",
+    "description": "Popis",
+    "description2": "Druhý stĺpec popisu (nepovinné)",
+    "none": "Nepoužiť",
+    "column": "Stĺpec {{n}}",
+    "dateFormat": "Formát dátumu",
+    "sign": "Ktoré riadky sú výdavky",
+    "signNegative": "Záporné sumy sú výdavky, kladné preskočím",
+    "signAll": "Všetky riadky sú výdavky",
+    "preview": "Prvé riadky zo súboru",
+    "previewLabel": "Ukážka prvých {{count}} riadkov zo súboru",
+    "sameColumn": "Dátum a suma nemôžu byť v rovnakom stĺpci. Vyber iný stĺpec.",
+    "noDescription": "Popis musí byť v inom stĺpci ako dátum a suma. Vyber iný stĺpec."
+  },
+  "dateFormats": {
+    "DD.MM.YYYY": "DD.MM.RRRR (27.12.2026)",
+    "YYYY-MM-DD": "RRRR-MM-DD (2026-12-27)",
+    "DD/MM/YYYY": "DD/MM/RRRR (27/12/2026)",
+    "MM/DD/YYYY": "MM/DD/RRRR (12/27/2026)"
+  },
+  "preview": {
+    "intro": "Odškrtni, čo nechceš pridať, a skontroluj kategórie. Riadky s výstrahou si pozri bližšie.",
+    "new": "Nové",
+    "duplicates": "Duplicity",
+    "errors": "Chyby",
+    "income": "Preskočené príjmy",
+    "selectAll": "Vybrať všetky",
+    "listLabel": "Výdavky zo súboru",
+    "include": "Importovať {{name}}",
+    "categoryFor": "Kategória pre {{name}}",
+    "line": "riadok {{line}}",
+    "imported": "Už importované, preskočím.",
+    "possible": "Možná duplicita, rovnaký dátum a suma už je medzi výdavkami.",
+    "lowConfidence": "Kategóriou si nie som istý, skontroluj ju.",
+    "errorsTitle": "Riadky, ktoré sa nedali načítať",
+    "errorLine": "Riadok {{line}}: {{reason}}",
+    "reasons": {
+      "date": "dátum nemá vybraný formát. Skús iný formát dátumu v kroku 2.",
+      "amount": "suma chýba alebo je nulová.",
+      "description": "chýba popis."
+    },
+    "selected_one": "Vybraný {{count}} výdavok za {{amount}}",
+    "selected_few": "Vybrané {{count}} výdavky za {{amount}}",
+    "selected_many": "Vybraného {{count}} výdavku za {{amount}}",
+    "selected_other": "Vybraných {{count}} výdavkov za {{amount}}",
+    "nothingSelected": "Vyber aspoň jeden výdavok, ktorý chceš pridať.",
+    "noCandidates": "V súbore nie sú žiadne výdavky na import. Skontroluj priradenie stĺpcov v kroku 2."
+  },
+  "confirm": {
+    "intro_one": "Pridám {{count}} výdavok v sume {{amount}}.",
+    "intro_few": "Pridám {{count}} výdavky v sume {{amount}}.",
+    "intro_many": "Pridám {{count}} výdavku v sume {{amount}}.",
+    "intro_other": "Pridám {{count}} výdavkov v sume {{amount}}.",
+    "range": "Dátumy od {{from}} do {{to}}",
+    "byCategory": "Podľa kategórií",
+    "learn": "Kategórie, ktoré si zmenil, si zapamätám pre ďalšie výdavky.",
+    "submit_one": "Importovať {{count}} výdavok",
+    "submit_few": "Importovať {{count}} výdavky",
+    "submit_many": "Importovať {{count}} výdavku",
+    "submit_other": "Importovať {{count}} výdavkov"
+  },
+  "done": {
+    "title_one": "Hotovo, pridal som {{count}} výdavok.",
+    "title_few": "Hotovo, pridal som {{count}} výdavky.",
+    "title_many": "Hotovo, pridal som {{count}} výdavku.",
+    "title_other": "Hotovo, pridal som {{count}} výdavkov.",
+    "hint": "Limity kategórií sú už prepočítané.",
+    "show": "Zobraziť výdavky",
+    "another": "Importovať ďalší súbor"
+  }
+}

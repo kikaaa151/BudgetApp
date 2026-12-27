@@ -120,12 +120,12 @@ export function ChoiceGroup<T extends string>({ legend, name, value, options, on
   return (
     <fieldset aria-describedby={error ? errorId : undefined}>
       <legend className="mb-1 text-sm font-medium">{legend}</legend>
-      <div className={`grid ${cols} overflow-hidden rounded-sm border ${error ? 'border-danger' : 'border-line-strong'}`}>
+      <div className={`grid ${cols} gap-px overflow-hidden rounded-sm border bg-line ${error ? 'border-danger' : 'border-line-strong'}`}>
         {options.map((o) => (
           <label
             key={o.value}
-            className={`flex min-h-11 cursor-pointer items-center gap-2 border-b border-line px-3 text-sm odd:border-r has-focus-visible:outline-2 has-focus-visible:outline-accent ${
-              value === o.value ? 'bg-accent-soft font-medium' : ''
+            className={`flex min-h-11 cursor-pointer items-center gap-2 px-3 text-sm has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent ${
+              value === o.value ? 'bg-accent-soft font-medium' : 'bg-surface'
             }`}
           >
             <input
@@ -138,6 +138,9 @@ export function ChoiceGroup<T extends string>({ legend, name, value, options, on
             />
             {o.label}
           </label>
+        ))}
+        {Array.from({ length: (columns - (options.length % columns)) % columns }, (_, i) => (
+          <span key={`filler-${i}`} className="bg-surface" aria-hidden />
         ))}
       </div>
       {error ? (

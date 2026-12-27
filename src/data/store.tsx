@@ -57,7 +57,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<AppData>(emptyData)
   const repoRef = useRef<Repository | null>(space ? repositoryFor(space) : null)
   const dataRef = useRef(data)
-  dataRef.current = data
+  useEffect(() => {
+    dataRef.current = data
+  }, [data])
 
   const load = useCallback(
     async (repo: Repository) => {

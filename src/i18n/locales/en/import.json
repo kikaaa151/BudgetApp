@@ -1,0 +1,94 @@
+{
+  "title": "Import from CSV",
+  "back": "Expenses",
+  "step": "Step {{n}} of {{total}}",
+  "steps": {
+    "file": "Choose a file",
+    "mapping": "Match columns",
+    "preview": "Check expenses",
+    "confirm": "Confirm import"
+  },
+  "file": {
+    "intro": "Download a statement from your online banking in CSV format and upload it here. The file is processed only on this device and is never sent anywhere.",
+    "choose": "Choose CSV file",
+    "drop": "You can also drag the file here.",
+    "dropActive": "Drop the file here.",
+    "reading": "Reading file…",
+    "chosen_one": "{{name}}: {{count}} row",
+    "chosen_other": "{{name}}: {{count}} rows",
+    "encoding": "The file used Windows-1250 encoding, I fixed the accented characters."
+  },
+  "problems": {
+    "empty": "The file is empty. Choose another file with your statement.",
+    "tooLarge": "The file is larger than 5 MB. Export a shorter period from your bank.",
+    "noRows": "The file only has a header and no transactions. Export a period with payments.",
+    "unparseable": "The file can't be read as CSV. Make sure it's a CSV export from your bank, not a PDF or Excel file.",
+    "read": "The file couldn't be loaded. Try choosing it again.",
+    "type": "This isn't a CSV file. Choose a file ending in .csv."
+  },
+  "mapping": {
+    "intro": "Check what's in each column. I've filled it in based on the file header.",
+    "date": "Date",
+    "amount": "Amount",
+    "description": "Description",
+    "description2": "Second description column (optional)",
+    "none": "Don't use",
+    "column": "Column {{n}}",
+    "dateFormat": "Date format",
+    "sign": "Which rows are expenses",
+    "signNegative": "Negative amounts are expenses, I'll skip positive ones",
+    "signAll": "All rows are expenses",
+    "preview": "First rows of the file",
+    "previewLabel": "Preview of the first {{count}} rows of the file",
+    "sameColumn": "Date and amount can't be in the same column. Choose another column.",
+    "noDescription": "The description must be in a different column from date and amount. Choose another column."
+  },
+  "dateFormats": {
+    "DD.MM.YYYY": "DD.MM.YYYY (27.12.2026)",
+    "YYYY-MM-DD": "YYYY-MM-DD (2026-12-27)",
+    "DD/MM/YYYY": "DD/MM/YYYY (27/12/2026)",
+    "MM/DD/YYYY": "MM/DD/YYYY (12/27/2026)"
+  },
+  "preview": {
+    "intro": "Untick what you don't want to add and check the categories. Take a closer look at rows with a warning.",
+    "new": "New",
+    "duplicates": "Duplicates",
+    "errors": "Errors",
+    "income": "Skipped income",
+    "selectAll": "Select all",
+    "listLabel": "Expenses from the file",
+    "include": "Import {{name}}",
+    "categoryFor": "Category for {{name}}",
+    "line": "row {{line}}",
+    "imported": "Already imported, I'll skip it.",
+    "possible": "Possible duplicate, an expense with the same date and amount already exists.",
+    "lowConfidence": "I'm not sure about the category, please check it.",
+    "errorsTitle": "Rows that couldn't be read",
+    "errorLine": "Row {{line}}: {{reason}}",
+    "reasons": {
+      "date": "the date doesn't match the chosen format. Try another date format in step 2.",
+      "amount": "the amount is missing or zero.",
+      "description": "the description is missing."
+    },
+    "selected_one": "{{count}} expense selected, {{amount}}",
+    "selected_other": "{{count}} expenses selected, {{amount}}",
+    "nothingSelected": "Select at least one expense to add.",
+    "noCandidates": "There are no expenses to import in the file. Check the column matching in step 2."
+  },
+  "confirm": {
+    "intro_one": "I'll add {{count}} expense totalling {{amount}}.",
+    "intro_other": "I'll add {{count}} expenses totalling {{amount}}.",
+    "range": "Dates from {{from}} to {{to}}",
+    "byCategory": "By category",
+    "learn": "I'll remember the categories you changed for future expenses.",
+    "submit_one": "Import {{count}} expense",
+    "submit_other": "Import {{count}} expenses"
+  },
+  "done": {
+    "title_one": "Done, I added {{count}} expense.",
+    "title_other": "Done, I added {{count}} expenses.",
+    "hint": "Category limits are already updated.",
+    "show": "Show expenses",
+    "another": "Import another file"
+  }
+}

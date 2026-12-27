@@ -1,0 +1,106 @@
+{
+  "title": "Výdavky",
+  "period": {
+    "range": "{{from}} – {{to}}",
+    "previous": "Predchádzajúce obdobie",
+    "next": "Nasledujúce obdobie",
+    "current": "Aktuálne obdobie",
+    "backToCurrent": "Späť na aktuálne",
+    "spent": "Minuté v období",
+    "count_one": "{{count}} výdavok",
+    "count_few": "{{count}} výdavky",
+    "count_many": "{{count}} výdavku",
+    "count_other": "{{count}} výdavkov",
+    "filtered": "Podľa filtra {{amount}} ({{count}})"
+  },
+  "filters": {
+    "label": "Filtre",
+    "search": "Hľadať v popise",
+    "searchPlaceholder": "napríklad Lidl",
+    "category": "Kategória",
+    "allCategories": "Všetky kategórie",
+    "clear": "Zrušiť filtre"
+  },
+  "links": {
+    "recurring": "Opakované platby",
+    "import": "Import z CSV"
+  },
+  "list": {
+    "label": "Výdavky v období",
+    "today": "Dnes",
+    "yesterday": "Včera",
+    "fromRecurring": "opakovaná platba",
+    "fromImport": "import"
+  },
+  "empty": {
+    "title": "V tomto období zatiaľ nemáš žiadne výdavky.",
+    "hint": "Pridaj výdavok hneď, ako zaplatíš, alebo naimportuj výpis z banky."
+  },
+  "filteredEmpty": {
+    "title": "Filtru nezodpovedá žiadny výdavok.",
+    "hint": "Skús iné slovo alebo inú kategóriu."
+  },
+  "form": {
+    "addTitle": "Pridať výdavok",
+    "editTitle": "Upraviť výdavok",
+    "amount": "Suma",
+    "description": "Popis",
+    "descriptionPlaceholder": "napríklad Lidl nákup",
+    "category": "Kategória",
+    "date": "Dátum",
+    "submitAdd": "Pridať výdavok",
+    "submitEdit": "Uložiť zmeny",
+    "suggested": "Navrhnutá kategória:",
+    "confidence": "(istota {{pct}})",
+    "confirmQuestion": "Je to {{options}}?",
+    "pickHint": "Vyber, čo sedí. Nabudúce to už budem vedieť.",
+    "categoryRequired": "Vyber kategóriu.",
+    "descriptionRequired": "Zadaj popis, napríklad Netflix.",
+    "dateRequired": "Zadaj dátum, napríklad 27. 12. 2026.",
+    "dateTooEarly": "Dátum je príliš starý. Zadaj dátum od roku 2000.",
+    "dateTooLate": "Dátum môže byť najneskôr {{max}}. Skontroluj rok.",
+    "fromRecurring": "Tento výdavok pridala opakovaná platba. Zmena sa týka iba tohto výdavku.",
+    "delete": "Zmazať výdavok",
+    "deleteConfirm": "Naozaj zmazať tento výdavok? Nedá sa to vrátiť.",
+    "deleteYes": "Áno, zmazať",
+    "deleteNo": "Nechať"
+  },
+  "recurring": {
+    "title": "Opakované platby",
+    "back": "Výdavky",
+    "add": "Pridať opakovanú platbu",
+    "hint": "Opakované platby sa pridajú medzi výdavky automaticky v deň splatnosti, keď otvoríš appku.",
+    "listLabel": "Zoznam opakovaných platieb",
+    "next": "ďalšia {{date}}",
+    "ended": "ukončená",
+    "paused": "pozastavená",
+    "empty": {
+      "title": "Zatiaľ nemáš žiadne opakované platby.",
+      "hint": "Pridaj predplatné alebo pravidelné platby, napríklad Netflix alebo permanentku do fitka. Nemusíš ich potom zapisovať ručne."
+    },
+    "form": {
+      "addTitle": "Nová opakovaná platba",
+      "editTitle": "Upraviť opakovanú platbu",
+      "amount": "Suma",
+      "description": "Popis",
+      "descriptionPlaceholder": "napríklad Netflix",
+      "category": "Kategória",
+      "pickCategory": "Vyber kategóriu",
+      "frequency": "Ako často",
+      "startDate": "Prvá platba",
+      "startHint": "Ak je v minulosti, doplním aj platby od tohto dátumu do dnes.",
+      "startHintEdit": "Pri zmene dátumu alebo frekvencie sa minulé platby znova nepridajú.",
+      "endDate": "Posledná platba (nepovinné)",
+      "endHint": "Nechaj prázdne, ak platba nemá koniec.",
+      "endBeforeStart": "Posledná platba nemôže byť pred prvou. Uprav dátum.",
+      "active": "Platba je aktívna",
+      "activeHint": "Pozastavená platba sa nepridáva medzi výdavky.",
+      "submitAdd": "Pridať platbu",
+      "submitEdit": "Uložiť zmeny",
+      "delete": "Zmazať platbu",
+      "deleteConfirm": "Zmazať túto opakovanú platbu? Už pridané výdavky ostanú.",
+      "deleteYes": "Áno, zmazať",
+      "deleteNo": "Nechať"
+    }
+  }
+}

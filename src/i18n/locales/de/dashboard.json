@@ -1,0 +1,57 @@
+{
+  "todayTitle": "Heute kannst du ausgeben",
+  "meta_one": "pro Tag, noch {{count}} Tag bis zum Zahltag {{date}} · übrig {{left}}",
+  "meta_other": "pro Tag, noch {{count}} Tage bis zum Zahltag {{date}} · übrig {{left}}",
+  "uncovered": "Die Ausgaben liegen {{amount}} über dem gesamten Budget. Der Rest geht vom Sparen ab.",
+  "status": {
+    "deficit": "Dein Einkommen deckt die Fixkosten nicht, es fehlen {{amount}}. Passe Einkommen oder Fixkosten an.",
+    "below_minimums": "Nach den Fixkosten reicht es nicht für die Mindestbeträge der Kategorien, es fehlen {{amount}}. Die Limits sind anteilig gekürzt.",
+    "reduced_savings": "Sparen von {{requested}} ist mit den Mindestbeträgen nicht möglich. Ich rechne mit dem realistischen Maximum von {{max}}.",
+    "fix": "Budget anpassen"
+  },
+  "categories": {
+    "title": "Kategorien",
+    "edit": "Limits ändern",
+    "amount": "{{spent}} von {{limit}}",
+    "of": "von {{limit}}",
+    "progress": "{{name}}: {{pct}} des Limits ausgegeben",
+    "coveredOverspend": "Überzogen und ausgeglichen. Ursprüngliches Limit {{original}}, um {{amount}} aus {{from}} erhöht.",
+    "exceeded": "Um {{amount}} überzogen, andere Kategorien können das nicht mehr ausgleichen.",
+    "exhausted": "Aufgebraucht, nichts mehr übrig.",
+    "warning": "Achtung, {{pct}} ausgegeben.",
+    "gave": "Ursprüngliches Limit {{original}}, {{amount}} an {{to}} abgegeben.",
+    "empty": "Du hast noch keine Kategorien."
+  },
+  "savings": {
+    "title": "Sparen",
+    "income": "Einkommen",
+    "fixed": "Fixkosten",
+    "savings": "Sparen, {{pct}} vom Einkommen",
+    "spendable": "Zum Ausgeben",
+    "splitTitle": "Wohin {{amount}} diesen Monat gehen",
+    "reserveNote": "Gespart {{saved}} von {{target}}. Bekommt, was nach den Zielen mit Termin übrig bleibt.",
+    "goalNote": "Gespart {{saved}} von {{target}}, Termin {{date}}.",
+    "goalNoDate": "Gespart {{saved}} von {{target}}.",
+    "onTrack": "Im Plan, nötig sind {{amount}} pro Monat.",
+    "behind": "Nicht im Plan, nötig sind {{amount}} pro Monat. Spar mehr oder verschieb den Termin.",
+    "progress": "{{name}}: {{pct}} gespart",
+    "unassigned": "Nicht zugeordnet",
+    "noGoals": "Du hast kein Ziel und keine Rücklage festgelegt.",
+    "addGoal": "Ziel hinzufügen"
+  },
+  "trend": {
+    "title": "Gibst du mehr aus als sonst?",
+    "summary": "Bisher {{spent}}, der Durchschnitt {{from}}–{{to}} liegt bei {{average}}.",
+    "noHistory": "Bisher {{spent}}. Den Durchschnitt zeige ich, sobald der erste volle Zeitraum vorbei ist.",
+    "average": "Durchschnitt {{amount}}",
+    "chartLabel": "Ausgaben der letzten 6 Zeiträume. Durchschnitt {{average}}, aktueller Zeitraum bisher {{spent}}.",
+    "legendAverage": "Durchschnitt abgeschlossener Zeiträume {{from}}–{{to}}",
+    "legendCurrent": "* {{month}} läuft noch, endet am {{date}}"
+  },
+  "recent": {
+    "title": "Letzte Ausgaben",
+    "all": "Alle",
+    "empty": "Noch keine Ausgaben.",
+    "emptyHint": "Füge deine erste Ausgabe hinzu, und die Limits werden sofort neu berechnet."
+  }
+}

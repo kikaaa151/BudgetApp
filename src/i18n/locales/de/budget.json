@@ -1,0 +1,141 @@
+{
+  "validation": {
+    "amountNegative": "Der Betrag darf nicht negativ sein. Gib 0 oder mehr ein.",
+    "datePast": "Der Termin muss in der Zukunft liegen. Wähle ein späteres Datum oder lass das Feld leer.",
+    "savedOverTarget": "Der gesparte Betrag ist höher als das Ziel. Erhöhe den Zielbetrag oder korrigiere den gesparten Betrag."
+  },
+  "income": {
+    "title": "Einkommen",
+    "add": "Einkommen hinzufügen",
+    "editTitle": "Einkommen bearbeiten",
+    "name": "Name",
+    "namePlaceholder": "z. B. Gehalt",
+    "type": "Art des Einkommens",
+    "types": {
+      "regular": "Regelmäßig monatlich",
+      "irregular": "Unregelmäßig",
+      "yearly": "Jährlich"
+    },
+    "amount": {
+      "regular": "Betrag pro Monat",
+      "irregular": "Sicherer Betrag pro Monat",
+      "yearly": "Betrag pro Jahr"
+    },
+    "hint": {
+      "regular": "Der Nettobetrag, der auf deinem Konto ankommt, z. B. das Gehalt.",
+      "irregular": "Z. B. Nebenjobs oder Honorare. Gib das Minimum ein, mit dem du auch in einem schwachen Monat rechnen kannst. Was mehr kommt, ist ein Bonus.",
+      "yearly": "Z. B. ein 13. Gehalt oder eine Jahresprämie. Ins Monatsbudget rechnen wir ein Zwölftel ein."
+    },
+    "meta": {
+      "regular": "Regelmäßig, monatlich",
+      "irregular": "Unregelmäßig, sicherer Betrag pro Monat",
+      "yearly": "Jährlich, {{amount}} pro Monat"
+    },
+    "empty": "Noch kein Einkommen.",
+    "total": "Gesamt pro Monat"
+  },
+  "fixed": {
+    "title": "Fixkosten",
+    "add": "Fixkosten hinzufügen",
+    "editTitle": "Fixkosten bearbeiten",
+    "name": "Name",
+    "namePlaceholder": "z. B. Miete",
+    "frequency": "Wie oft du zahlst",
+    "amount": {
+      "monthly": "Betrag pro Monat",
+      "yearly": "Betrag pro Jahr"
+    },
+    "yearlyHint": "Wir legen jeden Monat ein Zwölftel zurück, damit das Geld für die Zahlung bereitliegt.",
+    "meta": {
+      "yearly": "Jährlich, {{amount}} pro Monat"
+    },
+    "empty": "Noch keine Fixkosten.",
+    "total": "Gesamt pro Monat"
+  },
+  "goals": {
+    "reserveName": "Rücklage",
+    "savedOf": "Gespart {{saved}} von {{target}}",
+    "until": "bis {{date}}",
+    "saved": "Schon gespart",
+    "savedHint": "Optional. Wenn noch nichts, lass das Feld leer.",
+    "reserve": {
+      "title": "Rücklage",
+      "lead": "Geld für unerwartete Ausgaben, zum Beispiel eine Autoreparatur oder einen Einkommensausfall.",
+      "add": "Rücklage festlegen",
+      "editTitle": "Rücklage bearbeiten",
+      "target": "Zielbetrag der Rücklage",
+      "targetHint": "Oft empfohlen werden 3 bis 6 Monatsausgaben."
+    },
+    "goal": {
+      "title": "Ziele",
+      "lead": "Wofür du sparst. Ziele mit Termin bekommen das Gesparte zuerst.",
+      "add": "Ziel hinzufügen",
+      "editTitle": "Ziel bearbeiten",
+      "name": "Name des Ziels",
+      "namePlaceholder": "z. B. Urlaub",
+      "target": "Zielbetrag",
+      "date": "Termin",
+      "dateHint": "Optional. Aus dem Termin berechnen wir, wie viel du monatlich zurücklegen musst."
+    }
+  },
+  "categories": {
+    "title": "Kategorien",
+    "add": "Kategorie hinzufügen",
+    "name": "Name der Kategorie",
+    "namePlaceholder": "z. B. Haustiere",
+    "priority": "Priorität",
+    "min": "Minimum pro Monat",
+    "minHint": "Optional. Das Limit der Kategorie fällt nicht unter diesen Betrag.",
+    "headerName": "Kategorie",
+    "headerLimit": "Limit pro Monat",
+    "priorityMeta": "Priorität: {{priority}}",
+    "minMeta": "Minimum {{amount}}",
+    "empty": "Noch keine Kategorien.",
+    "inUse": "Du kannst die Kategorie nicht löschen, sie wird von {{uses}} verwendet. Verschiebe diese zuerst in eine andere Kategorie.",
+    "and": " und ",
+    "expenseCount_one": "{{count}} Ausgabe",
+    "expenseCount_other": "{{count}} Ausgaben",
+    "recurringCount_one": "{{count}} Dauerzahlung",
+    "recurringCount_other": "{{count}} Dauerzahlungen"
+  },
+  "savings": {
+    "label": "Wie viel deines Einkommens möchtest du sparen",
+    "presets": "Schnellwahl",
+    "noIncome": "Sobald du ein Einkommen eingibst, siehst du hier, wie viel dir zum Ausgeben bleibt.",
+    "income": "Einkommen",
+    "fixed": "Fixkosten",
+    "savings": "Sparen, {{pct}} vom Einkommen",
+    "spendable": "Zum Ausgeben",
+    "status": {
+      "reduced_savings": "Bei {{requested}} würden dir monatlich {{amount}} fehlen. Realistisch kannst du höchstens {{max}} sparen, also {{savings}} pro Monat.",
+      "below_minimums": "Selbst ohne Sparen deckst du die Mindestbeträge der Kategorien nicht. Monatlich fehlen {{amount}}.",
+      "deficit": "Die Fixkosten sind so hoch wie das Einkommen oder höher, für Sparen und Ausgaben bleibt nichts. Monatlich fehlen {{amount}}."
+    },
+    "suggestTitle": "Eine dieser Änderungen reicht:",
+    "suggest": {
+      "lower_savings": "Sparen auf {{pct}} senken",
+      "reduce_minimums": "Mindestbeträge um {{amount}} senken",
+      "reduce_fixed": "Fixkosten um {{amount}} senken",
+      "increase_income": "Einkommen um {{amount}} erhöhen"
+    },
+    "applyMax": "{{pct}} einstellen",
+    "save": "Sparquote speichern",
+    "saved": "Sparquote gespeichert."
+  },
+  "payday": {
+    "label": "Zahltag",
+    "hint": "Das Budget läuft von Zahltag zu Zahltag. Kommt das Gehalt am 29. bis 31., rechnen wir in kürzeren Monaten mit dem letzten Tag des Monats.",
+    "day": "{{day}}. Tag im Monat"
+  },
+  "settings": {
+    "title": "Budget",
+    "back": "Einstellungen",
+    "sections": {
+      "income": "Einkommen",
+      "fixed": "Fixkosten",
+      "savings": "Sparen",
+      "goals": "Ziele und Rücklage",
+      "categories": "Kategorien"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "todayTitle": "You can spend today",
+  "meta_one": "per day for {{count}} more day until payday {{date}} · {{left}} left",
+  "meta_other": "per day for {{count}} more days until payday {{date}} · {{left}} left",
+  "uncovered": "Spending is {{amount}} over the whole budget. The difference will come out of your savings.",
+  "status": {
+    "deficit": "Your income doesn't cover fixed costs, {{amount}} is missing. Adjust your income or fixed costs.",
+    "below_minimums": "After fixed costs there isn't enough for the category minimums, {{amount}} is missing. Limits are reduced proportionally.",
+    "reduced_savings": "Saving {{requested}} isn't possible while category minimums apply. I'm using the realistic maximum of {{max}}.",
+    "fix": "Edit budget"
+  },
+  "categories": {
+    "title": "Categories",
+    "edit": "Edit limits",
+    "amount": "{{spent}} of {{limit}}",
+    "of": "of {{limit}}",
+    "progress": "{{name}}: {{pct}} of limit spent",
+    "coveredOverspend": "Overspent and balanced out. Original limit {{original}} raised by {{amount}} from {{from}}.",
+    "exceeded": "Overspent by {{amount}}, other categories can't cover it anymore.",
+    "exhausted": "Used up, nothing left.",
+    "warning": "Careful, {{pct}} spent.",
+    "gave": "Original limit {{original}}, {{amount}} moved to {{to}}.",
+    "empty": "You don't have any categories yet."
+  },
+  "savings": {
+    "title": "Savings",
+    "income": "Income",
+    "fixed": "Fixed costs",
+    "savings": "Savings {{pct}} of income",
+    "spendable": "To spend",
+    "splitTitle": "Where {{amount}} goes this month",
+    "reserveNote": "Saved {{saved}} of {{target}}. Gets what's left after goals with a deadline.",
+    "goalNote": "Saved {{saved}} of {{target}}, due {{date}}.",
+    "goalNoDate": "Saved {{saved}} of {{target}}.",
+    "onTrack": "On track, {{amount}} a month needed.",
+    "behind": "Behind, {{amount}} a month needed. Save more or move the deadline.",
+    "progress": "{{name}}: {{pct}} saved",
+    "unassigned": "Unassigned",
+    "noGoals": "You haven't set a goal or an emergency fund.",
+    "addGoal": "Add goal"
+  },
+  "trend": {
+    "title": "Spending more than usual?",
+    "summary": "So far {{spent}}, the {{from}}–{{to}} average is {{average}}.",
+    "noHistory": "So far {{spent}}. I'll show the average once the first full period ends.",
+    "average": "average {{amount}}",
+    "chartLabel": "Spending over the last 6 periods. Average {{average}}, current period so far {{spent}}.",
+    "legendAverage": "average of completed periods {{from}}–{{to}}",
+    "legendCurrent": "* {{month}} is still running, ends {{date}}"
+  },
+  "recent": {
+    "title": "Recent expenses",
+    "all": "All",
+    "empty": "No expenses yet.",
+    "emptyHint": "Add your first expense and the limits update right away."
+  }
+}

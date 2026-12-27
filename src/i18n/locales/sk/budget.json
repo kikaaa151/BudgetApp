@@ -1,0 +1,145 @@
+{
+  "validation": {
+    "amountNegative": "Suma nemôže byť záporná. Zadaj 0 alebo viac.",
+    "datePast": "Termín musí byť v budúcnosti. Vyber neskorší dátum alebo pole nechaj prázdne.",
+    "savedOverTarget": "Nasporená suma je vyššia ako cieľ. Zvýš cieľovú sumu alebo oprav nasporenú."
+  },
+  "income": {
+    "title": "Príjmy",
+    "add": "Pridať príjem",
+    "editTitle": "Upraviť príjem",
+    "name": "Názov",
+    "namePlaceholder": "napr. Mzda",
+    "type": "Druh príjmu",
+    "types": {
+      "regular": "Pravidelný mesačný",
+      "irregular": "Nepravidelný",
+      "yearly": "Ročný"
+    },
+    "amount": {
+      "regular": "Suma mesačne",
+      "irregular": "Istá suma mesačne",
+      "yearly": "Suma za rok"
+    },
+    "hint": {
+      "regular": "Čistá suma, ktorá ti príde na účet, napr. mzda.",
+      "irregular": "Napr. brigády alebo honoráre. Zadaj minimum, s ktorým môžeš rátať aj v slabom mesiaci. Čo príde navyše, je bonus.",
+      "yearly": "Napr. 13. plat alebo ročné prémie. Do mesačného rozpočtu rátame dvanástinu."
+    },
+    "meta": {
+      "regular": "Pravidelný, mesačne",
+      "irregular": "Nepravidelný, istá suma mesačne",
+      "yearly": "Ročne, mesačne {{amount}}"
+    },
+    "empty": "Zatiaľ žiadny príjem.",
+    "total": "Spolu mesačne"
+  },
+  "fixed": {
+    "title": "Fixné výdavky",
+    "add": "Pridať fixný výdavok",
+    "editTitle": "Upraviť fixný výdavok",
+    "name": "Názov",
+    "namePlaceholder": "napr. Nájom",
+    "frequency": "Ako často platíš",
+    "amount": {
+      "monthly": "Suma mesačne",
+      "yearly": "Suma za rok"
+    },
+    "yearlyHint": "Každý mesiac odložíme dvanástinu, aby si mal na platbu pripravené.",
+    "meta": {
+      "yearly": "Ročne, mesačne {{amount}}"
+    },
+    "empty": "Zatiaľ žiadne fixné výdavky.",
+    "total": "Spolu mesačne"
+  },
+  "goals": {
+    "reserveName": "Finančná rezerva",
+    "savedOf": "Nasporené {{saved}} z {{target}}",
+    "until": "do {{date}}",
+    "saved": "Už nasporené",
+    "savedHint": "Nepovinné. Ak zatiaľ nič, nechaj prázdne.",
+    "reserve": {
+      "title": "Finančná rezerva",
+      "lead": "Peniaze na nečakané výdavky, napríklad opravu auta alebo výpadok príjmu.",
+      "add": "Nastaviť rezervu",
+      "editTitle": "Upraviť rezervu",
+      "target": "Cieľová suma rezervy",
+      "targetHint": "Často sa uvádzajú 3 až 6 mesačných výdavkov."
+    },
+    "goal": {
+      "title": "Ciele",
+      "lead": "Na čo si šetríš. Ciele s termínom dostanú zo sporenia prednostne.",
+      "add": "Pridať cieľ",
+      "editTitle": "Upraviť cieľ",
+      "name": "Názov cieľa",
+      "namePlaceholder": "napr. Dovolenka",
+      "target": "Cieľová suma",
+      "date": "Termín",
+      "dateHint": "Nepovinné. Podľa termínu vypočítame, koľko treba odkladať mesačne."
+    }
+  },
+  "categories": {
+    "title": "Kategórie",
+    "add": "Pridať kategóriu",
+    "name": "Názov kategórie",
+    "namePlaceholder": "napr. Domáce zvieratá",
+    "priority": "Priorita",
+    "min": "Minimum mesačne",
+    "minHint": "Nepovinné. Limit kategórie nebude nižší ako táto suma.",
+    "headerName": "Kategória",
+    "headerLimit": "Limit mesačne",
+    "priorityMeta": "Priorita: {{priority}}",
+    "minMeta": "minimum {{amount}}",
+    "empty": "Zatiaľ žiadne kategórie.",
+    "inUse": "Kategóriu nemôžeš zmazať, používa ju {{uses}}. Najprv ich presuň do inej kategórie.",
+    "and": " a ",
+    "expenseCount_one": "{{count}} výdavok",
+    "expenseCount_few": "{{count}} výdavky",
+    "expenseCount_many": "{{count}} výdavku",
+    "expenseCount_other": "{{count}} výdavkov",
+    "recurringCount_one": "{{count}} opakovaná platba",
+    "recurringCount_few": "{{count}} opakované platby",
+    "recurringCount_many": "{{count}} opakovanej platby",
+    "recurringCount_other": "{{count}} opakovaných platieb"
+  },
+  "savings": {
+    "label": "Koľko z príjmu chceš sporiť",
+    "presets": "Rýchla voľba",
+    "noIncome": "Keď zadáš príjem, uvidíš tu, koľko ti zostane na míňanie.",
+    "income": "Príjem",
+    "fixed": "Fixné výdavky",
+    "savings": "Sporenie {{pct}} z príjmu",
+    "spendable": "Na míňanie",
+    "status": {
+      "reduced_savings": "Pri {{requested}} by ti mesačne chýbalo {{amount}}. Reálne môžeš sporiť najviac {{max}}, teda {{savings}} mesačne.",
+      "below_minimums": "Ani bez sporenia nepokryješ minimá kategórií. Mesačne chýba {{amount}}.",
+      "deficit": "Fixné výdavky sú rovnaké alebo vyššie ako príjem, na sporenie ani míňanie nezostáva. Mesačne chýba {{amount}}."
+    },
+    "suggestTitle": "Stačí jedna z týchto zmien:",
+    "suggest": {
+      "lower_savings": "Znížiť sporenie na {{pct}}",
+      "reduce_minimums": "Znížiť minimá kategórií o {{amount}}",
+      "reduce_fixed": "Znížiť fixné výdavky o {{amount}}",
+      "increase_income": "Zvýšiť príjem o {{amount}}"
+    },
+    "applyMax": "Nastaviť {{pct}}",
+    "save": "Uložiť sporenie",
+    "saved": "Sporenie je uložené."
+  },
+  "payday": {
+    "label": "Deň výplaty",
+    "hint": "Rozpočet beží od výplaty do výplaty. Ak chodí výplata 29. až 31., v kratších mesiacoch rátame s posledným dňom mesiaca.",
+    "day": "{{day}}. deň v mesiaci"
+  },
+  "settings": {
+    "title": "Rozpočet",
+    "back": "Nastavenia",
+    "sections": {
+      "income": "Príjem",
+      "fixed": "Fixné výdavky",
+      "savings": "Sporenie",
+      "goals": "Ciele a rezerva",
+      "categories": "Kategórie"
+    }
+  }
+}

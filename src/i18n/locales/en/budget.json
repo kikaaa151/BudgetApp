@@ -1,0 +1,141 @@
+{
+  "validation": {
+    "amountNegative": "The amount can't be negative. Enter 0 or more.",
+    "datePast": "The deadline must be in the future. Pick a later date or leave the field empty.",
+    "savedOverTarget": "The saved amount is higher than the target. Raise the target or correct the saved amount."
+  },
+  "income": {
+    "title": "Income",
+    "add": "Add income",
+    "editTitle": "Edit income",
+    "name": "Name",
+    "namePlaceholder": "e.g. Salary",
+    "type": "Type of income",
+    "types": {
+      "regular": "Regular monthly",
+      "irregular": "Irregular",
+      "yearly": "Yearly"
+    },
+    "amount": {
+      "regular": "Amount per month",
+      "irregular": "Guaranteed amount per month",
+      "yearly": "Amount per year"
+    },
+    "hint": {
+      "regular": "The net amount that reaches your account, e.g. your salary.",
+      "irregular": "E.g. side jobs or fees. Enter the minimum you can count on even in a weak month. Anything extra is a bonus.",
+      "yearly": "E.g. a 13th salary or yearly bonus. We count one twelfth towards the monthly budget."
+    },
+    "meta": {
+      "regular": "Regular, monthly",
+      "irregular": "Irregular, guaranteed amount monthly",
+      "yearly": "Yearly, {{amount}} per month"
+    },
+    "empty": "No income yet.",
+    "total": "Total per month"
+  },
+  "fixed": {
+    "title": "Fixed costs",
+    "add": "Add fixed cost",
+    "editTitle": "Edit fixed cost",
+    "name": "Name",
+    "namePlaceholder": "e.g. Rent",
+    "frequency": "How often you pay",
+    "amount": {
+      "monthly": "Amount per month",
+      "yearly": "Amount per year"
+    },
+    "yearlyHint": "We set aside one twelfth every month so the money is ready when the payment is due.",
+    "meta": {
+      "yearly": "Yearly, {{amount}} per month"
+    },
+    "empty": "No fixed costs yet.",
+    "total": "Total per month"
+  },
+  "goals": {
+    "reserveName": "Emergency fund",
+    "savedOf": "Saved {{saved}} of {{target}}",
+    "until": "by {{date}}",
+    "saved": "Already saved",
+    "savedHint": "Optional. Leave empty if you haven't saved anything yet.",
+    "reserve": {
+      "title": "Emergency fund",
+      "lead": "Money for unexpected costs, like a car repair or a gap in income.",
+      "add": "Set up emergency fund",
+      "editTitle": "Edit emergency fund",
+      "target": "Target amount",
+      "targetHint": "A common rule is 3 to 6 months of expenses."
+    },
+    "goal": {
+      "title": "Goals",
+      "lead": "What you're saving for. Goals with a deadline get savings first.",
+      "add": "Add goal",
+      "editTitle": "Edit goal",
+      "name": "Goal name",
+      "namePlaceholder": "e.g. Holiday",
+      "target": "Target amount",
+      "date": "Deadline",
+      "dateHint": "Optional. From the deadline we work out how much to set aside each month."
+    }
+  },
+  "categories": {
+    "title": "Categories",
+    "add": "Add category",
+    "name": "Category name",
+    "namePlaceholder": "e.g. Pets",
+    "priority": "Priority",
+    "min": "Minimum per month",
+    "minHint": "Optional. The category limit won't go below this amount.",
+    "headerName": "Category",
+    "headerLimit": "Monthly limit",
+    "priorityMeta": "Priority: {{priority}}",
+    "minMeta": "minimum {{amount}}",
+    "empty": "No categories yet.",
+    "inUse": "You can't delete this category, it's used by {{uses}}. Move them to another category first.",
+    "and": " and ",
+    "expenseCount_one": "{{count}} expense",
+    "expenseCount_other": "{{count}} expenses",
+    "recurringCount_one": "{{count}} recurring payment",
+    "recurringCount_other": "{{count}} recurring payments"
+  },
+  "savings": {
+    "label": "How much of your income do you want to save",
+    "presets": "Quick pick",
+    "noIncome": "Once you enter your income, you'll see here how much is left to spend.",
+    "income": "Income",
+    "fixed": "Fixed costs",
+    "savings": "Savings {{pct}} of income",
+    "spendable": "To spend",
+    "status": {
+      "reduced_savings": "At {{requested}} you'd be {{amount}} short each month. Realistically you can save at most {{max}}, that's {{savings}} a month.",
+      "below_minimums": "Even without saving you can't cover the category minimums. {{amount}} is missing each month.",
+      "deficit": "Fixed costs are equal to or higher than your income, so nothing is left for saving or spending. {{amount}} is missing each month."
+    },
+    "suggestTitle": "Any one of these changes is enough:",
+    "suggest": {
+      "lower_savings": "Lower savings to {{pct}}",
+      "reduce_minimums": "Lower category minimums by {{amount}}",
+      "reduce_fixed": "Lower fixed costs by {{amount}}",
+      "increase_income": "Raise income by {{amount}}"
+    },
+    "applyMax": "Set {{pct}}",
+    "save": "Save savings rate",
+    "saved": "Savings rate saved."
+  },
+  "payday": {
+    "label": "Payday",
+    "hint": "The budget runs from payday to payday. If you're paid on the 29th to 31st, shorter months use the last day of the month.",
+    "day": "Day {{day}} of the month"
+  },
+  "settings": {
+    "title": "Budget",
+    "back": "Settings",
+    "sections": {
+      "income": "Income",
+      "fixed": "Fixed costs",
+      "savings": "Savings",
+      "goals": "Goals and emergency fund",
+      "categories": "Categories"
+    }
+  }
+}

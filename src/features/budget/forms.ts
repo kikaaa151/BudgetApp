@@ -1,0 +1,121 @@
+import type { BudgetResult, Suggestion } from '../../core/budget'
+import type { Cents } from '../../core/money'
+import { parseAmount } from '../../core/money'
+import type { IsoDate } from '../../core/period'
+import { DEFAULT_CATEGORY_KEYS, DEFAULT_CATEGORY_SETUP, type DefaultCategoryKey, type Frequency, type IncomeSource } from '../../core/types'
+import type { CategoryRow, ExpenseRow, RecurringRow } from '../../data/types'
+
+export const MAX_AMOUNT_CENTS: Cents = 100_000_000
+export const MAX_NAME_LENGTH = 100
+export const CUSTOM_BASE_SHARE = 10
+export const DEFAULT_PAYDAY = 2
+export const DEFAULT_SAVINGS_PCT = 20
+export const SAVINGS_PRESETS = [10, 20, 30] as const
+
+export type ValidationError =
+  | 'required'
+  | 'tooLong'
+  | 'amount'
+  | 'amountPositive'
+  | 'amountNegative'
+  | 'amountTooLarge'
+  | 'date'
+  | 'datePast'
+  | 'savedOverTarget'
+
+export type Result<T> = { ok: true; value: T } | { ok: false; error: ValidationError }
+
+const ok = <T>(value: T): Result<T> => ({ ok: true, value })
+const fail = <T>(error: ValidationError): Result<T> => ({ ok: false, error })
+
+export function validateName(raw: string): Result<string> {
+  const name = raw.trim().replace(/\s+/g, ' ')
+  if (!name) return fail('required')
+  if (name.length > MAX_NAME_LENGTH) return fail('tooLong')
+  return ok(name)
+}
+
+export function validateAmount(raw: string, { allowZero = false }: { allowZero?: boolean } = {}): Result<Cents> {
+  const text = raw.trim()
+  if (!text) return allowZero ? ok(0) : fail('required')
+  const cents = parseAmount(text)
+  if (cents === null) return fail('amount')
+  if (cents < 0) return fail(allowZero ? 'amountNegative' : 'amountPositive')
+  if (cents === 0 && !allowZero) return fail('amountPositive')
+  if (cents > MAX_AMOUNT_CENTS) return fail('amountTooLarge')
+  return ok(cents)
+}
+
+export function isIsoDate(value: string): value is IsoDate {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const d = new Date(`${value}T00:00:00Z`)
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value
+}
+
+export function validateTargetDate(raw: string, today: IsoDate): Result<IsoDate | null> {
+  const text = raw.trim()
+  if (!text) return ok(null)
+  if (!isIsoDate(text)) return fail('date')
+  if (text <= today) return fail('datePast')
+  return ok(text)
+}
+
+export function validateSaved(raw: string, targetCents: Cents | null): Result<Cents> {
+  const saved = validateAmount(raw, { allowZero: true })
+  if (!saved.ok) return saved
+  if (targetCents !== null && saved.value > targetCents) return fail('savedOverTarget')
+  return saved
+}
+
+export function clampPayday(day: number): number {
+  if (!Number.isFinite(day)) return DEFAULT_PAYDAY
+  return Math.min(31, Math.max(1, Math.round(day)))
+}
+
+export type IncomeType = 'regular' | 'irregular' | 'yearly'
+export const INCOME_TYPES: readonly IncomeType[] = ['regular', 'irregular', 'yearly']
+
+export function incomeType(source: Pick<IncomeSource, 'kind' | 'frequency'>): IncomeType {
+  if (source.frequency === 'yearly') return 'yearly'
+  return source.kind === 'irregular' ? 'irregular' : 'regular'
+}
+
+export function incomeFields(type: IncomeType): { kind: IncomeSource['kind']; frequency: Frequency } {
+  if (type === 'yearly') return { kind: 'regular', frequency: 'yearly' }
+  return { kind: type, frequency: 'monthly' }
+}
+
+export function buildDefaultCategories(
+  nameOf: (key: DefaultCategoryKey) => string,
+  makeId: () => string,
+): Omit<CategoryRow, 'updatedAt'>[] {
+  return DEFAULT_CATEGORY_KEYS.map((key) => ({
+    id: makeId(),
+    key,
+    name: nameOf(key),
+    minCents: 0,
+    ...DEFAULT_CATEGORY_SETUP[key],
+  }))
+}
+
+export function usefulSuggestions(budget: Pick<BudgetResult, 'suggestions' | 'minimumsCents'>): Suggestion[] {
+  return budget.suggestions.filter((s) => s.kind !== 'reduce_minimums' || s.cents <= budget.minimumsCents)
+}
+
+export interface CategoryUsage {
+  expenses: number
+  recurring: number
+  canDelete: boolean
+}
+
+export function categoryUsage(
+  category: Pick<CategoryRow, 'id' | 'key'>,
+  expenses: readonly Pick<ExpenseRow, 'categoryId'>[],
+  recurring: readonly Pick<RecurringRow, 'categoryId'>[],
+): CategoryUsage {
+  const used = {
+    expenses: expenses.filter((e) => e.categoryId === category.id).length,
+    recurring: recurring.filter((r) => r.categoryId === category.id).length,
+  }
+  return { ...used, canDelete: !category.key && used.expenses === 0 && used.recurring === 0 }
+}

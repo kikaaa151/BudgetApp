@@ -1,0 +1,104 @@
+{
+  "title": "Expenses",
+  "period": {
+    "range": "{{from}} – {{to}}",
+    "previous": "Previous period",
+    "next": "Next period",
+    "current": "Current period",
+    "backToCurrent": "Back to current",
+    "spent": "Spent this period",
+    "count_one": "{{count}} expense",
+    "count_other": "{{count}} expenses",
+    "filtered": "Filtered {{amount}} ({{count}})"
+  },
+  "filters": {
+    "label": "Filters",
+    "search": "Search description",
+    "searchPlaceholder": "for example Lidl",
+    "category": "Category",
+    "allCategories": "All categories",
+    "clear": "Clear filters"
+  },
+  "links": {
+    "recurring": "Recurring payments",
+    "import": "Import from CSV"
+  },
+  "list": {
+    "label": "Expenses in this period",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "fromRecurring": "recurring payment",
+    "fromImport": "import"
+  },
+  "empty": {
+    "title": "No expenses in this period yet.",
+    "hint": "Add an expense as soon as you pay, or import a bank statement."
+  },
+  "filteredEmpty": {
+    "title": "No expenses match the filter.",
+    "hint": "Try a different word or category."
+  },
+  "form": {
+    "addTitle": "Add expense",
+    "editTitle": "Edit expense",
+    "amount": "Amount",
+    "description": "Description",
+    "descriptionPlaceholder": "for example Lidl groceries",
+    "category": "Category",
+    "date": "Date",
+    "submitAdd": "Add expense",
+    "submitEdit": "Save changes",
+    "suggested": "Suggested category:",
+    "confidence": "({{pct}} sure)",
+    "confirmQuestion": "Is it {{options}}?",
+    "pickHint": "Pick the one that fits. I'll know next time.",
+    "categoryRequired": "Pick a category.",
+    "descriptionRequired": "Enter a description, for example Netflix.",
+    "dateRequired": "Enter a date, for example 27/12/2026.",
+    "dateTooEarly": "The date is too far back. Enter a date from 2000 onwards.",
+    "dateTooLate": "The date can be {{max}} at the latest. Check the year.",
+    "fromRecurring": "This expense was added by a recurring payment. The change only affects this expense.",
+    "delete": "Delete expense",
+    "deleteConfirm": "Delete this expense? This can't be undone.",
+    "deleteYes": "Yes, delete",
+    "deleteNo": "Keep"
+  },
+  "recurring": {
+    "title": "Recurring payments",
+    "back": "Expenses",
+    "add": "Add recurring payment",
+    "hint": "Recurring payments are added to your expenses automatically on the due date, when you open the app.",
+    "listLabel": "List of recurring payments",
+    "next": "next {{date}}",
+    "ended": "ended",
+    "paused": "paused",
+    "empty": {
+      "title": "You don't have any recurring payments yet.",
+      "hint": "Add subscriptions or regular payments, for example Netflix or a gym membership. Then you don't have to enter them by hand."
+    },
+    "form": {
+      "addTitle": "New recurring payment",
+      "editTitle": "Edit recurring payment",
+      "amount": "Amount",
+      "description": "Description",
+      "descriptionPlaceholder": "for example Netflix",
+      "category": "Category",
+      "pickCategory": "Pick a category",
+      "frequency": "How often",
+      "startDate": "First payment",
+      "startHint": "If it's in the past, I'll also add the payments from that date until today.",
+      "startHintEdit": "Changing the date or frequency won't add past payments again.",
+      "endDate": "Last payment (optional)",
+      "endHint": "Leave empty if the payment has no end.",
+      "endBeforeStart": "The last payment can't be before the first one. Adjust the date.",
+      "active": "Payment is active",
+      "activeHint": "A paused payment isn't added to your expenses.",
+      "submitAdd": "Add payment",
+      "submitEdit": "Save changes",
+      "delete": "Delete payment",
+      "deleteConfirm": "Delete this recurring payment? Expenses already added will stay.",
+      "deleteYes": "Yes, delete",
+      "deleteNo": "Keep"
+    }
+  }
+}

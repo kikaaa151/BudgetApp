@@ -1,0 +1,94 @@
+{
+  "title": "CSV-Import",
+  "back": "Ausgaben",
+  "step": "Schritt {{n}} von {{total}}",
+  "steps": {
+    "file": "Datei wählen",
+    "mapping": "Spalten zuordnen",
+    "preview": "Ausgaben prüfen",
+    "confirm": "Import bestätigen"
+  },
+  "file": {
+    "intro": "Lade im Online-Banking einen Kontoauszug als CSV herunter und lade ihn hier hoch. Die Datei wird nur auf diesem Gerät verarbeitet und nirgendwohin gesendet.",
+    "choose": "CSV-Datei wählen",
+    "drop": "Du kannst die Datei auch hierher ziehen.",
+    "dropActive": "Datei hier ablegen.",
+    "reading": "Datei wird gelesen…",
+    "chosen_one": "{{name}}: {{count}} Zeile",
+    "chosen_other": "{{name}}: {{count}} Zeilen",
+    "encoding": "Die Datei war in Windows-1250 kodiert, ich habe die Sonderzeichen korrigiert."
+  },
+  "problems": {
+    "empty": "Die Datei ist leer. Wähle eine andere Datei mit dem Kontoauszug.",
+    "tooLarge": "Die Datei ist größer als 5 MB. Exportiere bei deiner Bank einen kürzeren Zeitraum.",
+    "noRows": "Die Datei enthält nur eine Kopfzeile ohne Umsätze. Exportiere einen Zeitraum, in dem du Zahlungen hast.",
+    "unparseable": "Die Datei lässt sich nicht als CSV lesen. Prüfe, ob es ein CSV-Export deiner Bank ist und kein PDF oder Excel.",
+    "read": "Die Datei konnte nicht geladen werden. Wähle sie noch einmal aus.",
+    "type": "Das ist keine CSV-Datei. Wähle eine Datei mit der Endung .csv."
+  },
+  "mapping": {
+    "intro": "Prüfe, was in welcher Spalte steht. Ich habe es anhand der Kopfzeile vorausgefüllt.",
+    "date": "Datum",
+    "amount": "Betrag",
+    "description": "Beschreibung",
+    "description2": "Zweite Spalte für Beschreibung (optional)",
+    "none": "Nicht verwenden",
+    "column": "Spalte {{n}}",
+    "dateFormat": "Datumsformat",
+    "sign": "Welche Zeilen Ausgaben sind",
+    "signNegative": "Negative Beträge sind Ausgaben, positive überspringe ich",
+    "signAll": "Alle Zeilen sind Ausgaben",
+    "preview": "Erste Zeilen der Datei",
+    "previewLabel": "Vorschau der ersten {{count}} Zeilen der Datei",
+    "sameColumn": "Datum und Betrag können nicht in derselben Spalte stehen. Wähle eine andere Spalte.",
+    "noDescription": "Die Beschreibung muss in einer anderen Spalte stehen als Datum und Betrag. Wähle eine andere Spalte."
+  },
+  "dateFormats": {
+    "DD.MM.YYYY": "TT.MM.JJJJ (27.12.2026)",
+    "YYYY-MM-DD": "JJJJ-MM-TT (2026-12-27)",
+    "DD/MM/YYYY": "TT/MM/JJJJ (27/12/2026)",
+    "MM/DD/YYYY": "MM/TT/JJJJ (12/27/2026)"
+  },
+  "preview": {
+    "intro": "Entferne das Häkchen bei allem, was du nicht hinzufügen willst, und prüfe die Kategorien. Zeilen mit Warnung solltest du dir genauer ansehen.",
+    "new": "Neu",
+    "duplicates": "Duplikate",
+    "errors": "Fehler",
+    "income": "Übersprungene Einnahmen",
+    "selectAll": "Alle auswählen",
+    "listLabel": "Ausgaben aus der Datei",
+    "include": "{{name}} importieren",
+    "categoryFor": "Kategorie für {{name}}",
+    "line": "Zeile {{line}}",
+    "imported": "Bereits importiert, wird übersprungen.",
+    "possible": "Mögliches Duplikat, eine Ausgabe mit gleichem Datum und Betrag gibt es schon.",
+    "lowConfidence": "Bei der Kategorie bin ich mir nicht sicher, bitte prüfen.",
+    "errorsTitle": "Zeilen, die nicht gelesen werden konnten",
+    "errorLine": "Zeile {{line}}: {{reason}}",
+    "reasons": {
+      "date": "Das Datum passt nicht zum gewählten Format. Versuch in Schritt 2 ein anderes Datumsformat.",
+      "amount": "Der Betrag fehlt oder ist null.",
+      "description": "Die Beschreibung fehlt."
+    },
+    "selected_one": "{{count}} Ausgabe ausgewählt, {{amount}}",
+    "selected_other": "{{count}} Ausgaben ausgewählt, {{amount}}",
+    "nothingSelected": "Wähle mindestens eine Ausgabe aus, die du hinzufügen möchtest.",
+    "noCandidates": "Die Datei enthält keine Ausgaben zum Importieren. Prüfe die Spaltenzuordnung in Schritt 2."
+  },
+  "confirm": {
+    "intro_one": "Ich füge {{count}} Ausgabe über {{amount}} hinzu.",
+    "intro_other": "Ich füge {{count}} Ausgaben über insgesamt {{amount}} hinzu.",
+    "range": "Daten vom {{from}} bis {{to}}",
+    "byCategory": "Nach Kategorien",
+    "learn": "Kategorien, die du geändert hast, merke ich mir für künftige Ausgaben.",
+    "submit_one": "{{count}} Ausgabe importieren",
+    "submit_other": "{{count}} Ausgaben importieren"
+  },
+  "done": {
+    "title_one": "Fertig, ich habe {{count}} Ausgabe hinzugefügt.",
+    "title_other": "Fertig, ich habe {{count}} Ausgaben hinzugefügt.",
+    "hint": "Die Kategorielimits sind bereits neu berechnet.",
+    "show": "Ausgaben anzeigen",
+    "another": "Weitere Datei importieren"
+  }
+}

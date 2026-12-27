@@ -1,0 +1,81 @@
+{
+  "title": "Einstellungen",
+  "budget": {
+    "title": "Budget",
+    "edit": "Einkommen, Ausgaben, Kategorien und Sparen",
+    "editHint": "Ändern, woraus dein Budget berechnet wird",
+    "recurring": "Dauerzahlungen",
+    "recurringHint": "Abos und regelmäßige Ausgaben",
+    "import": "Import von der Bank",
+    "importHint": "Ausgaben aus einer CSV-Datei laden"
+  },
+  "appearance": {
+    "title": "Aussehen und Sprache",
+    "theme": "Farbmodus",
+    "system": "Wie System",
+    "light": "Hell",
+    "dark": "Dunkel"
+  },
+  "language": {
+    "saveError": "Die Sprache wurde geändert, konnte aber nicht im Profil gespeichert werden. Versuch es erneut."
+  },
+  "classifier": {
+    "title": "Kategorie-Erkennung",
+    "explanation": "Wenn du eine Ausgabe hinzufügst, schlägt die App anhand der Beschreibung eine Kategorie vor. Sie lernt direkt auf diesem Gerät aus Beispielbeschreibungen und deinen Korrekturen.",
+    "accuracyLabel": "Genauigkeit bei Testbeschreibungen",
+    "accuracy": "{{pct}} ({{correct}} von {{total}})",
+    "accuracyHint": "Testbeschreibungen werden beim Lernen nicht verwendet und zeigen daher die echte Genauigkeit.",
+    "corrections": "Deine Korrekturen",
+    "perCategory": "Genauigkeit nach Kategorie",
+    "perCategoryValue": "{{correct}} von {{total}}",
+    "noData": "Die Erkennung hat noch keine Grundlage, die Standardkategorien fehlen."
+  },
+  "data": {
+    "title": "Daten",
+    "explanation": "Lade eine Sicherung aller Daten herunter oder deine Ausgaben als Tabelle für Excel.",
+    "exportJson": "Sicherung exportieren (JSON)",
+    "exportCsv": "Ausgaben exportieren (CSV)",
+    "exportError": "Die Datei konnte nicht erstellt werden. Versuch es erneut.",
+    "exported": "Die Datei {{name}} wurde heruntergeladen."
+  },
+  "account": {
+    "title": "Konto und Daten auf dem Gerät",
+    "demoTitle": "Demo",
+    "demoText": "Du siehst erfundene Daten. Sie werden gelöscht, wenn du die Demo beendest.",
+    "leaveDemo": "Demo beenden",
+    "localText": "Deine Daten sind nur in diesem Browser gespeichert.",
+    "wipe": "Alle Daten auf dem Gerät löschen",
+    "wipeTitle": "Alle Daten löschen?",
+    "wipeText": "Budget, Ausgaben, Ziele und Kategoriekorrekturen in diesem Browser werden gelöscht. Das lässt sich nicht rückgängig machen. Wenn du die Daten behalten willst, lade zuerst eine Sicherung herunter.",
+    "confirmWord": "LÖSCHEN",
+    "confirmLabel": "Zur Bestätigung LÖSCHEN eingeben",
+    "confirmError": "Gib das Wort LÖSCHEN in Großbuchstaben ein.",
+    "confirm": "Daten löschen",
+    "error": "Die Daten konnten nicht gelöscht werden. Versuch es erneut."
+  },
+  "footer": {
+    "notAdvice": "Keine Finanzberatung.",
+    "privacy": "Datenschutz",
+    "version": "Version {{version}}"
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "back": "Zurück",
+    "updated": "Gültig ab Dezember 2026.",
+    "whatTitle": "Was wir speichern",
+    "what": "Nur das, was du in die App eingibst: Einkommen, Fixkosten, Kategorien, Sparziele, Ausgaben, Dauerzahlungen und deine Kategoriekorrekturen. Außerdem Sprache und Farbmodus.",
+    "whereTitle": "Wo die Daten gespeichert sind",
+    "whereNow": "Derzeit sind alle Daten nur in diesem Browser (IndexedDB). Sie werden an keinen Server gesendet.",
+    "whereLater": "Später kommt ein optionales Konto zur Synchronisierung zwischen Geräten hinzu. Wenn du ein Konto anlegst, werden die Daten in einer Supabase-Datenbank in der EU-Region gespeichert. Der Zugriff ist durch Row Level Security eingeschränkt, du siehst also nur deine eigenen Daten.",
+    "trackingTitle": "Kein Tracking",
+    "tracking": "Die App verwendet keine Analyse, kein Tracking und keine Werbe-Cookies.",
+    "llmTitle": "Optionales Sprachmodell",
+    "llm": "Der Assistent berechnet die Antworten direkt auf dem Gerät. Wenn du möchtest, kannst du ein kleines Sprachmodell einschalten, das die Antworten nur umformuliert. Es wird erst nach deiner Zustimmung von Hugging Face geladen und läuft nur in deinem Browser. Deine Daten werden nirgendwohin gesendet.",
+    "controlTitle": "Export und Löschen",
+    "control": "In den Einstellungen kannst du jederzeit alle Daten herunterladen (JSON oder CSV) und vom Gerät löschen.",
+    "adviceTitle": "Keine Finanzberatung",
+    "advice": "Berechnungen und Antworten des Assistenten sind Richtwerte und beruhen nur auf den Daten, die du eingibst.",
+    "contactTitle": "Kontakt",
+    "contact": "Kontaktdaten findest du im Projekt-Repository auf GitHub."
+  }
+}

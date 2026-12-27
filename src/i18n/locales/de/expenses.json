@@ -1,0 +1,104 @@
+{
+  "title": "Ausgaben",
+  "period": {
+    "range": "{{from}} – {{to}}",
+    "previous": "Vorheriger Zeitraum",
+    "next": "Nächster Zeitraum",
+    "current": "Aktueller Zeitraum",
+    "backToCurrent": "Zurück zum aktuellen",
+    "spent": "Ausgegeben im Zeitraum",
+    "count_one": "{{count}} Ausgabe",
+    "count_other": "{{count}} Ausgaben",
+    "filtered": "Laut Filter {{amount}} ({{count}})"
+  },
+  "filters": {
+    "label": "Filter",
+    "search": "In Beschreibung suchen",
+    "searchPlaceholder": "zum Beispiel Lidl",
+    "category": "Kategorie",
+    "allCategories": "Alle Kategorien",
+    "clear": "Filter zurücksetzen"
+  },
+  "links": {
+    "recurring": "Dauerzahlungen",
+    "import": "CSV-Import"
+  },
+  "list": {
+    "label": "Ausgaben im Zeitraum",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "fromRecurring": "Dauerzahlung",
+    "fromImport": "Import"
+  },
+  "empty": {
+    "title": "In diesem Zeitraum hast du noch keine Ausgaben.",
+    "hint": "Trag eine Ausgabe gleich nach dem Bezahlen ein oder importiere einen Kontoauszug."
+  },
+  "filteredEmpty": {
+    "title": "Keine Ausgabe passt zum Filter.",
+    "hint": "Versuch ein anderes Wort oder eine andere Kategorie."
+  },
+  "form": {
+    "addTitle": "Ausgabe hinzufügen",
+    "editTitle": "Ausgabe bearbeiten",
+    "amount": "Betrag",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "zum Beispiel Einkauf bei Lidl",
+    "category": "Kategorie",
+    "date": "Datum",
+    "submitAdd": "Ausgabe hinzufügen",
+    "submitEdit": "Änderungen speichern",
+    "suggested": "Vorgeschlagene Kategorie:",
+    "confidence": "({{pct}} sicher)",
+    "confirmQuestion": "Ist es {{options}}?",
+    "pickHint": "Wähl, was passt. Beim nächsten Mal weiß ich es.",
+    "categoryRequired": "Wähle eine Kategorie.",
+    "descriptionRequired": "Gib eine Beschreibung ein, zum Beispiel Netflix.",
+    "dateRequired": "Gib ein Datum ein, zum Beispiel 27.12.2026.",
+    "dateTooEarly": "Das Datum liegt zu weit zurück. Gib ein Datum ab dem Jahr 2000 ein.",
+    "dateTooLate": "Das Datum darf höchstens {{max}} sein. Prüfe das Jahr.",
+    "fromRecurring": "Diese Ausgabe wurde von einer Dauerzahlung angelegt. Die Änderung gilt nur für diese Ausgabe.",
+    "delete": "Ausgabe löschen",
+    "deleteConfirm": "Diese Ausgabe wirklich löschen? Das lässt sich nicht rückgängig machen.",
+    "deleteYes": "Ja, löschen",
+    "deleteNo": "Behalten"
+  },
+  "recurring": {
+    "title": "Dauerzahlungen",
+    "back": "Ausgaben",
+    "add": "Dauerzahlung hinzufügen",
+    "hint": "Dauerzahlungen werden am Fälligkeitstag automatisch zu den Ausgaben hinzugefügt, wenn du die App öffnest.",
+    "listLabel": "Liste der Dauerzahlungen",
+    "next": "nächste {{date}}",
+    "ended": "beendet",
+    "paused": "pausiert",
+    "empty": {
+      "title": "Du hast noch keine Dauerzahlungen.",
+      "hint": "Füge Abos oder regelmäßige Zahlungen hinzu, zum Beispiel Netflix oder das Fitnessstudio. Dann musst du sie nicht von Hand eintragen."
+    },
+    "form": {
+      "addTitle": "Neue Dauerzahlung",
+      "editTitle": "Dauerzahlung bearbeiten",
+      "amount": "Betrag",
+      "description": "Beschreibung",
+      "descriptionPlaceholder": "zum Beispiel Netflix",
+      "category": "Kategorie",
+      "pickCategory": "Kategorie wählen",
+      "frequency": "Wie oft",
+      "startDate": "Erste Zahlung",
+      "startHint": "Liegt sie in der Vergangenheit, ergänze ich auch die Zahlungen von diesem Datum bis heute.",
+      "startHintEdit": "Wenn du Datum oder Häufigkeit änderst, werden vergangene Zahlungen nicht erneut hinzugefügt.",
+      "endDate": "Letzte Zahlung (optional)",
+      "endHint": "Leer lassen, wenn die Zahlung kein Ende hat.",
+      "endBeforeStart": "Die letzte Zahlung kann nicht vor der ersten liegen. Passe das Datum an.",
+      "active": "Zahlung ist aktiv",
+      "activeHint": "Eine pausierte Zahlung wird nicht zu den Ausgaben hinzugefügt.",
+      "submitAdd": "Zahlung hinzufügen",
+      "submitEdit": "Änderungen speichern",
+      "delete": "Zahlung löschen",
+      "deleteConfirm": "Diese Dauerzahlung löschen? Bereits hinzugefügte Ausgaben bleiben erhalten.",
+      "deleteYes": "Ja, löschen",
+      "deleteNo": "Behalten"
+    }
+  }
+}
