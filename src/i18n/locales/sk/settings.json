@@ -55,7 +55,9 @@
       "schema": "Záloha má chybné alebo chýbajúce údaje ({{detail}}). Nič sa nezmenilo.",
       "references": "Záloha odkazuje na neexistujúcu kategóriu alebo platbu ({{detail}}). Nič sa nezmenilo.",
       "duplicates": "Záloha obsahuje duplicitné záznamy ({{detail}}). Nič sa nezmenilo."
-    }
+    },
+    "warningCloud": "Všetky súčasné dáta v účte sa nahradia, a to na všetkých zariadeniach. Ak ich chceš mať, najprv si stiahni zálohu.",
+    "offline": "Obnova do účtu potrebuje pripojenie na internet. Pripoj sa a skús to znova. Nič sa nezmenilo."
   },
   "account": {
     "title": "Účet a dáta v zariadení",
@@ -70,7 +72,27 @@
     "confirmLabel": "Pre potvrdenie napíš ZMAZAŤ",
     "confirmError": "Napíš slovo ZMAZAŤ veľkými písmenami.",
     "confirm": "Vymazať dáta",
-    "error": "Dáta sa nepodarilo vymazať. Skús to znova."
+    "error": "Dáta sa nepodarilo vymazať. Skús to znova.",
+    "login": "Prihlásiť sa",
+    "loginHint": "S účtom budeš mať dáta na všetkých svojich zariadeniach. Po prihlásení ti ponúkneme nahrať dáta z tohto zariadenia."
+  },
+  "cloud": {
+    "title": "Účet",
+    "signedInAs": "Prihlásený e-mail",
+    "syncText": "Dáta sa ukladajú v účte a kópia ostáva v tomto zariadení, takže appka funguje aj offline. Zmeny sa odošlú, keď budeš online.",
+    "syncNow": "Synchronizovať teraz",
+    "signOut": "Odhlásiť sa",
+    "signOutError": "Odhlásenie sa nepodarilo. Skús to znova.",
+    "unsentTitle": "Niektoré zmeny nie sú odoslané",
+    "unsentText": "Zmeny, ktoré ešte nie sú v účte: {{count}}. Bez pripojenia sa nedajú odoslať. Ak sa odhlásiš teraz, stratia sa. Pripoj sa a počkaj na synchronizáciu.",
+    "signOutAnyway": "Odhlásiť aj tak",
+    "deleteTitle": "Zmazanie účtu",
+    "deleteText": "Zmaže sa účet a všetky dáta v ňom na serveri aj v tomto zariadení. Nedá sa to vrátiť. Ak si chceš dáta nechať, najprv si stiahni zálohu.",
+    "delete": "Zmazať účet a všetky dáta",
+    "deleteConfirmTitle": "Zmazať účet a všetky dáta?",
+    "deleteConfirmText": "Účet, rozpočet, výdavky, ciele aj opravy kategórií sa natrvalo zmažú zo servera aj z tohto zariadenia.",
+    "deleteConfirm": "Zmazať účet",
+    "deleteError": "Účet sa nepodarilo zmazať. Skontroluj pripojenie a skús to znova."
   },
   "footer": {
     "notAdvice": "Nejde o finančné poradenstvo.",
@@ -82,19 +104,19 @@
     "back": "Späť",
     "updated": "Platí od decembra 2026.",
     "whatTitle": "Čo ukladáme",
-    "what": "Iba to, čo do appky zadáš: príjmy, fixné výdavky, kategórie, ciele sporenia, výdavky, opakované platby a tvoje opravy kategórií. Okrem toho jazyk a farebný režim.",
+    "what": "Iba to, čo do appky zadáš: príjmy, fixné výdavky, kategórie, ciele sporenia, výdavky, opakované platby a tvoje opravy kategórií. Okrem toho jazyk a farebný režim, a ak si vytvoríš účet, aj tvoj e-mail.",
     "whereTitle": "Kde sú dáta uložené",
-    "whereNow": "Teraz sú všetky dáta iba v tomto prehliadači (IndexedDB). Na žiadny server sa neposielajú.",
-    "whereLater": "Neskôr pribudne voliteľný účet na synchronizáciu medzi zariadeniami. Ak si vytvoríš účet, dáta sa uložia v databáze Supabase v regióne EÚ. Prístup k nim je obmedzený pravidlami na úrovni riadkov (row level security), takže vidíš iba svoje dáta.",
+    "whereNow": "Bez účtu sú všetky dáta iba v tomto prehliadači (IndexedDB). Na žiadny server sa neposielajú.",
     "trackingTitle": "Žiadne sledovanie",
     "tracking": "Appka nepoužíva analytiku, sledovanie ani reklamné cookies.",
     "llmTitle": "Voliteľný jazykový model",
     "llm": "Asistent počíta odpovede priamo v zariadení. Ak chceš, môžeš si zapnúť malý jazykový model, ktorý len preformuluje text odpovedí. Stiahne sa z Hugging Face až po tvojom súhlase a beží iba v tvojom prehliadači. Tvoje dáta sa nikam neposielajú.",
     "controlTitle": "Export a vymazanie",
-    "control": "V Nastaveniach si môžeš kedykoľvek stiahnuť všetky dáta (JSON alebo CSV) a vymazať ich zo zariadenia.",
+    "control": "V Nastaveniach si môžeš kedykoľvek stiahnuť všetky dáta (JSON alebo CSV) a vymazať ich zo zariadenia. Účet zmažeš v Nastaveniach tlačidlom Zmazať účet a všetky dáta – zmažú sa aj všetky dáta na serveri.",
     "adviceTitle": "Nejde o finančné poradenstvo",
     "advice": "Výpočty a odpovede asistenta sú orientačné a vychádzajú iba z údajov, ktoré zadáš.",
     "contactTitle": "Kontakt",
-    "contact": "Kontakt nájdeš v repozitári projektu na GitHube."
+    "contact": "Kontakt nájdeš v repozitári projektu na GitHube.",
+    "whereAccount": "Ak sa prihlásiš, dáta sa ukladajú v databáze v dátovom centre Supabase a kópia ostáva v tomto prehliadači, aby appka fungovala aj offline. Prístup k nim je obmedzený pravidlami na úrovni riadkov (row level security), takže vidíš iba svoje dáta. Na prihlásenie Supabase spracúva tvoj e-mail, pri prihlásení cez GitHub alebo Google aj základné údaje profilu od poskytovateľa."
   }
 }

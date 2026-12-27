@@ -19,7 +19,7 @@ Osobný rozpočet, ktorý podľa príjmu, fixných výdavkov a zvoleného percen
 - **Výdavky:** rýchle pridanie, úprava, mazanie, opakované platby, import CSV s mapovaním stĺpcov a detekciou duplicít.
 - **Klasifikátor kategórií** (naive Bayes v TypeScripte) sa učí z tvojich opráv; pri nízkej istote sa opýta.
 - **Asistent** odpovedá na otázky typu „Môžem si kúpiť niečo za 60 €?“ číslami z výpočtového jadra. Voliteľný lokálny jazykový model (~280 MB, po súhlase) iba preformuluje text.
-- **Demo režim** s vymyslenými dátami, lokálne dáta v IndexedDB, PWA (funguje offline), svetlý a tmavý režim, SK/EN/DE.
+- **Demo režim** s vymyslenými dátami, lokálne dáta v IndexedDB, voliteľný účet so synchronizáciou a offline režimom, PWA (funguje offline), svetlý a tmavý režim, SK/EN/DE.
 
 ## Ako sa počíta rozpočet
 
@@ -90,10 +90,11 @@ npm run dev          # http://localhost:5173/BudgetApp/
 | skript | čo robí |
 |---|---|
 | `npm test` | unit testy (Vitest) |
-| `npm run test:e2e` | E2E: onboarding → prehľad → pridanie výdavku (mobil aj desktop) |
+| `npm run test:e2e` | E2E: onboarding → prehľad → pridanie výdavku, záloha, registrácia a synchronizácia proti mocku Supabase (mobil aj desktop) |
 | `npm run typecheck` / `npm run lint` | TypeScript, oxlint |
 | `npm run build` | produkčný build do `dist/` |
 | `npm run audit:ui` | screenshoty 375/1440 px, svetlý/tmavý, kontrola kontrastu ≥ 4,5:1, písma ≥ 12 px, dotykových plôch ≥ 44 px, labelov a pretečenia (potrebuje bežiaci `npm run dev`) |
+| `node scripts/audit-auth.mjs` | rovnaký audit pre prihlásenie, registráciu, zabudnuté a nové heslo (potrebuje `npm run dev` s `.env.local`) |
 | `npm run icons` | vygeneruje PWA ikony z `public/favicon.svg` |
 | `npm run eval:classifier` | presnosť klasifikátora na odloženej testovacej sade |
 
@@ -101,9 +102,29 @@ npm run dev          # http://localhost:5173/BudgetApp/
 
 - **Ukážka** – vymyslené dáta, po ukončení ukážky sa zmažú.
 - **Lokálne** – dáta iba v IndexedDB tohto prehliadača. V Nastaveniach je export JSON/CSV, obnova zo zálohy JSON (validácia cez zod vrátane `schemaVersion`, náhľad počtu záznamov, potvrdenie; zápis v jednej IndexedDB transakcii, pri chybe ostanú pôvodné dáta) a úplné zmazanie.
-- **Účet (Supabase)** – pripravené v [supabase/](supabase), napojenie prihlásenia je ďalšia fáza.
+- **Účet (Supabase)** – prihlásenie e-mailom a heslom alebo cez GitHub/Google, dáta sa synchronizujú medzi zariadeniami a appka funguje aj offline (pozri nižšie).
 
-Prístup k dátam ide cez rozhranie `Repository` ([src/data/repository.ts](src/data/repository.ts)), takže Supabase sa pridá ako ďalšia implementácia bez zmeny obrazoviek.
+Prístup k dátam ide cez rozhranie `Repository` ([src/data/repository.ts](src/data/repository.ts)): `IndexedDbRepository` pre ukážku a lokálne dáta, `SupabaseRepository` ([src/data/supabaseRepository.ts](src/data/supabaseRepository.ts)) pre účet. Obrazovky sa nemenia.
+
+## Prihlásenie a synchronizácia
+
+- **Offline najprv.** V účte appka pracuje s lokálnou kópiou v IndexedDB (priestor `cloud:<user id>`). Každá zmena sa hneď zapíše do kópie aj do fronty (`outbox`) v jednej transakcii, takže nič sa nestratí ani bez pripojenia.
+- **Synchronizácia** beží pri štarte, po návrate online, pri návrate na kartu, ~1 s po zmene a každých 5 minút, keď je appka viditeľná. Najprv odošle frontu (viac zmien toho istého riadku sa zlúči; mazania listov, potom upserty od rodičov k deťom, potom ostatné mazania, aby sedeli cudzie kľúče), potom zavolá `materialize_my_recurring()` (opakované platby v účte generuje server, nie klient) a nakoniec stiahne všetky tabuľky po 1000 riadkoch. Riadky, ktoré ešte čakajú vo fronte, sa stiahnutím neprepíšu. Pri konflikte vyhrá novší `updated_at` (trigger `keep_newest`). Stav vidno v hornom riadku („Uložené v účte“, „Offline – 3 zmeny čakajú na odoslanie“, chyba s „Skúsiť znova“).
+- **Mapovanie** camelCase ↔ snake_case je v [src/data/mapping.ts](src/data/mapping.ts) (časové pečiatky sa normalizujú na `toISOString()`, `user_id` posiela iba repozitár).
+- **Lokálne dáta → účet.** Keď sa prihlási niekto, kto má v zariadení lokálny rozpočet, appka raz ponúkne nahrať ho do prázdneho účtu (`replace_my_data`). Ak účet už dáta má, predvolene ostanú dáta z účtu; lokálne ostanú v prehliadači, kým ich nevymažeš.
+- **Obnova zo zálohy** v účte ide cez RPC `replace_my_data` (atomicky na serveri), preto potrebuje pripojenie.
+- **Odhlásenie** najprv odošle čakajúce zmeny (ak sa nedá, appka sa opýta), potom zmaže lokálnu kópiu účtu. **Zmazanie účtu** volá Edge Function `delete-account` a dáta sa zmažú kaskádou.
+- **Presmerovania (PKCE + HashRouter):** OAuth a odkazy z e-mailov sa vracajú na `https://<origin>/BudgetApp/?code=…`; supabase-js kód vymení za session, appka vyčistí URL a otvorí správnu obrazovku. Reset hesla používa `?flow=recovery` → `#/reset-password`.
+
+Nastavenie v Supabase dashboarde:
+
+1. **Authentication → URL Configuration:** Site URL `https://kikaaa151.github.io/BudgetApp/`, Redirect URLs `https://kikaaa151.github.io/BudgetApp/**` a pre vývoj `http://localhost:5173/BudgetApp/**`.
+2. **Authentication → Sign In / Providers:** zapnúť Email (potvrdzovanie e-mailu podľa potreby), GitHub a Google s vlastným Client ID/Secret; callback URL poskytovateľa je `https://<ref>.supabase.co/auth/v1/callback`. Kým poskytovateľ nie je zapnutý, appka zobrazí „Prihlásenie cez GitHub ešte nie je zapnuté“.
+3. Minimálna dĺžka hesla 8 znakov (rovnaká ako v appke).
+4. Vstavaný e-mail posiela iba 2 e-maily za hodinu – na reálne použitie nastav vlastné SMTP.
+5. Do klienta patrí iba **publishable** kľúč (`VITE_SUPABASE_PUBLISHABLE_KEY`), nikdy secret/service role.
+
+E2E test [e2e/auth.spec.ts](e2e/auth.spec.ts) beží proti in-memory mocku Supabase (`https://mock-supabase.test`, [e2e/supabaseMock.ts](e2e/supabaseMock.ts)); Playwright pri builde nastaví mock URL a testovací publishable kľúč, takže sa nikdy nevolá skutočný projekt.
 
 ## Supabase
 
@@ -139,7 +160,7 @@ Každá tabuľka má `user_id`, RLS politiky `user_id = auth.uid()` pre select/i
 
 ## Ochrana údajov
 
-Žiadna analytika, sledovanie ani reklamné cookies. Dáta sú v prehliadači (IndexedDB); ak si neskôr vytvoríš účet, uložia sa v Supabase chránené RLS. Jazykový model sa stiahne z Hugging Face iba po súhlase a beží lokálne. Celé zásady sú v aplikácii na stránke Ochrana údajov.
+Žiadna analytika, sledovanie ani reklamné cookies. Bez účtu sú dáta iba v prehliadači (IndexedDB); s účtom sa uložia v Supabase chránené RLS a kópia ostáva v prehliadači. Účet so všetkými dátami sa dá zmazať v Nastaveniach. Jazykový model sa stiahne z Hugging Face iba po súhlase a beží lokálne. Celé zásady sú v aplikácii na stránke Ochrana údajov.
 
 ## Štruktúra
 
@@ -148,8 +169,8 @@ src/
   core/        výpočty (budget, pacing, period, savings, simulate, recurring) + testy
   ai/          klasifikátor, asistent, voliteľný LLM
   import/      parsovanie CSV
-  data/        typy, Repository, IndexedDB, demo dáta, store, selektory, export
-  features/    obrazovky (dashboard, onboarding, budget, expenses, import, assistant, settings)
+  data/        typy, Repository, IndexedDB, Supabase repozitár + outbox, mapovanie, demo dáta, store, selektory, export
+  features/    obrazovky (dashboard, onboarding, budget, expenses, import, assistant, settings, auth)
   ui/          komponenty (Button, Field, Dialog, primitives)
   i18n/        sk / en / de
 supabase/      migrácie, RLS testy, Edge Function

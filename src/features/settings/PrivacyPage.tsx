@@ -26,7 +26,7 @@ export default function PrivacyPage() {
           {key === 'where' ? (
             <>
               <p className="mt-2">{t('privacy.whereNow')}</p>
-              <p className="mt-2">{t('privacy.whereLater')}</p>
+              <p className="mt-2">{t('privacy.whereAccount')}</p>
             </>
           ) : (
             <p className="mt-2">{t(`privacy.${key}`)}</p>

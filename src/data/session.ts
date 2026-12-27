@@ -27,5 +27,14 @@ export async function enterSpace(kind: SpaceKind, today: IsoDate): Promise<Repos
 
 export async function leaveSpace(kind: SpaceKind, { wipe }: { wipe: boolean }): Promise<void> {
   if (wipe || kind === 'demo') await repositoryFor(kind).clear()
-  localStorage.removeItem(KEY)
+  forgetSpace()
+}
+
+/** Stops opening the demo/local space on start; its data stays in IndexedDB. */
+export function forgetSpace(): void {
+  try {
+    localStorage.removeItem(KEY)
+  } catch {
+    // storage unavailable
+  }
 }

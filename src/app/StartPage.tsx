@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useData } from '../data/store'
 import type { SpaceKind } from '../data/repository'
-import { Button } from '../ui/Button'
+import { isCloudConfigured } from '../lib/supabase'
+import { Button, buttonClass } from '../ui/Button'
 import { LanguageSelect } from '../ui/LanguageSelect'
 import { StatusNote } from '../ui/primitives'
 
@@ -36,6 +37,14 @@ export function StartPage() {
           </Button>
           <p className="mt-1 text-sm text-muted">{t('start.demoHint')}</p>
         </div>
+        {isCloudConfigured ? (
+          <div>
+            <Link to="/login" className={buttonClass('secondary', true)}>
+              {t('start.login')}
+            </Link>
+            <p className="mt-1 text-sm text-muted">{t('start.loginHint')}</p>
+          </div>
+        ) : null}
         {error ? <StatusNote tone="danger">{t('states.saveError')}</StatusNote> : null}
       </div>
 

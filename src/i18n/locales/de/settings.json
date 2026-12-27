@@ -53,7 +53,9 @@
       "schema": "Die Sicherung enthält fehlerhafte oder fehlende Daten ({{detail}}). Es wurde nichts geändert.",
       "references": "Die Sicherung verweist auf eine Kategorie oder Zahlung, die nicht existiert ({{detail}}). Es wurde nichts geändert.",
       "duplicates": "Die Sicherung enthält doppelte Einträge ({{detail}}). Es wurde nichts geändert."
-    }
+    },
+    "warningCloud": "Alle aktuellen Daten im Konto werden ersetzt, auf allen Geräten. Wenn du sie behalten willst, lade zuerst eine Sicherung herunter.",
+    "offline": "Die Wiederherstellung ins Konto braucht eine Internetverbindung. Verbinde dich und versuche es erneut. Es wurde nichts geändert."
   },
   "account": {
     "title": "Konto und Daten auf dem Gerät",
@@ -68,7 +70,27 @@
     "confirmLabel": "Zur Bestätigung LÖSCHEN eingeben",
     "confirmError": "Gib das Wort LÖSCHEN in Großbuchstaben ein.",
     "confirm": "Daten löschen",
-    "error": "Die Daten konnten nicht gelöscht werden. Versuch es erneut."
+    "error": "Die Daten konnten nicht gelöscht werden. Versuch es erneut.",
+    "login": "Anmelden",
+    "loginHint": "Mit einem Konto hast du deine Daten auf all deinen Geräten. Nach der Anmeldung bieten wir dir an, die Daten von diesem Gerät hochzuladen."
+  },
+  "cloud": {
+    "title": "Konto",
+    "signedInAs": "Angemeldete E-Mail",
+    "syncText": "Deine Daten werden im Konto gespeichert und eine Kopie bleibt auf diesem Gerät, damit die App auch offline funktioniert. Änderungen werden gesendet, sobald du online bist.",
+    "syncNow": "Jetzt synchronisieren",
+    "signOut": "Abmelden",
+    "signOutError": "Die Abmeldung ist fehlgeschlagen. Versuche es erneut.",
+    "unsentTitle": "Einige Änderungen wurden nicht gesendet",
+    "unsentText": "Änderungen, die noch nicht im Konto sind: {{count}}. Ohne Verbindung können sie nicht gesendet werden. Wenn du dich jetzt abmeldest, gehen sie verloren. Verbinde dich und warte auf die Synchronisierung.",
+    "signOutAnyway": "Trotzdem abmelden",
+    "deleteTitle": "Konto löschen",
+    "deleteText": "Löscht das Konto und alle Daten darin auf dem Server und auf diesem Gerät. Das kann nicht rückgängig gemacht werden. Wenn du die Daten behalten willst, lade zuerst eine Sicherung herunter.",
+    "delete": "Konto und alle Daten löschen",
+    "deleteConfirmTitle": "Konto und alle Daten löschen?",
+    "deleteConfirmText": "Konto, Budget, Ausgaben, Ziele und Kategoriekorrekturen werden dauerhaft vom Server und von diesem Gerät gelöscht.",
+    "deleteConfirm": "Konto löschen",
+    "deleteError": "Das Konto konnte nicht gelöscht werden. Prüfe die Verbindung und versuche es erneut."
   },
   "footer": {
     "notAdvice": "Keine Finanzberatung.",
@@ -80,19 +102,19 @@
     "back": "Zurück",
     "updated": "Gültig ab Dezember 2026.",
     "whatTitle": "Was wir speichern",
-    "what": "Nur das, was du in die App eingibst: Einkommen, Fixkosten, Kategorien, Sparziele, Ausgaben, Dauerzahlungen und deine Kategoriekorrekturen. Außerdem Sprache und Farbmodus.",
+    "what": "Nur das, was du eingibst: Einkommen, Fixkosten, Kategorien, Sparziele, Ausgaben, wiederkehrende Zahlungen und deine Kategoriekorrekturen. Außerdem Sprache und Farbmodus und, wenn du ein Konto erstellst, deine E-Mail.",
     "whereTitle": "Wo die Daten gespeichert sind",
-    "whereNow": "Derzeit sind alle Daten nur in diesem Browser (IndexedDB). Sie werden an keinen Server gesendet.",
-    "whereLater": "Später kommt ein optionales Konto zur Synchronisierung zwischen Geräten hinzu. Wenn du ein Konto anlegst, werden die Daten in einer Supabase-Datenbank in der EU-Region gespeichert. Der Zugriff ist durch Row Level Security eingeschränkt, du siehst also nur deine eigenen Daten.",
+    "whereNow": "Ohne Konto bleiben alle Daten nur in diesem Browser (IndexedDB). Nichts wird an einen Server gesendet.",
     "trackingTitle": "Kein Tracking",
     "tracking": "Die App verwendet keine Analyse, kein Tracking und keine Werbe-Cookies.",
     "llmTitle": "Optionales Sprachmodell",
     "llm": "Der Assistent berechnet die Antworten direkt auf dem Gerät. Wenn du möchtest, kannst du ein kleines Sprachmodell einschalten, das die Antworten nur umformuliert. Es wird erst nach deiner Zustimmung von Hugging Face geladen und läuft nur in deinem Browser. Deine Daten werden nirgendwohin gesendet.",
     "controlTitle": "Export und Löschen",
-    "control": "In den Einstellungen kannst du jederzeit alle Daten herunterladen (JSON oder CSV) und vom Gerät löschen.",
+    "control": "In den Einstellungen kannst du jederzeit alle Daten herunterladen (JSON oder CSV) und von diesem Gerät löschen. Dein Konto löschst du in den Einstellungen mit „Konto und alle Daten löschen“ – dabei werden auch alle Daten auf dem Server gelöscht.",
     "adviceTitle": "Keine Finanzberatung",
     "advice": "Berechnungen und Antworten des Assistenten sind Richtwerte und beruhen nur auf den Daten, die du eingibst.",
     "contactTitle": "Kontakt",
-    "contact": "Kontaktdaten findest du im Projekt-Repository auf GitHub."
+    "contact": "Kontaktdaten findest du im Projekt-Repository auf GitHub.",
+    "whereAccount": "Wenn du dich anmeldest, werden deine Daten in einer Datenbank in einem Supabase-Rechenzentrum gespeichert und eine Kopie bleibt in diesem Browser, damit die App offline funktioniert. Der Zugriff ist durch Row Level Security eingeschränkt, du siehst also nur deine eigenen Daten. Für die Anmeldung verarbeitet Supabase deine E-Mail und bei GitHub oder Google grundlegende Profildaten dieses Anbieters."
   }
 }

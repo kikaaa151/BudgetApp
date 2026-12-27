@@ -53,7 +53,9 @@
       "schema": "The backup has invalid or missing data ({{detail}}). Nothing was changed.",
       "references": "The backup refers to a category or payment that does not exist ({{detail}}). Nothing was changed.",
       "duplicates": "The backup contains duplicate records ({{detail}}). Nothing was changed."
-    }
+    },
+    "warningCloud": "All current data in your account will be replaced, on every device. If you want to keep it, download a backup first.",
+    "offline": "Restoring to your account needs an internet connection. Connect and try again. Nothing has changed."
   },
   "account": {
     "title": "Account and data on this device",
@@ -68,7 +70,27 @@
     "confirmLabel": "To confirm, type DELETE",
     "confirmError": "Type the word DELETE in capital letters.",
     "confirm": "Delete data",
-    "error": "The data couldn't be deleted. Try again."
+    "error": "The data couldn't be deleted. Try again.",
+    "login": "Sign in",
+    "loginHint": "With an account, your data is available on all your devices. After signing in, we will offer to upload the data from this device."
+  },
+  "cloud": {
+    "title": "Account",
+    "signedInAs": "Signed-in e-mail",
+    "syncText": "Your data is stored in your account and a copy stays on this device, so the app also works offline. Changes are sent once you are online.",
+    "syncNow": "Sync now",
+    "signOut": "Sign out",
+    "signOutError": "Signing out failed. Please try again.",
+    "unsentTitle": "Some changes have not been sent",
+    "unsentText": "Changes not yet in your account: {{count}}. They cannot be sent without a connection. If you sign out now, they will be lost. Connect and wait for the sync.",
+    "signOutAnyway": "Sign out anyway",
+    "deleteTitle": "Delete account",
+    "deleteText": "Deletes the account and all its data on the server and on this device. This cannot be undone. If you want to keep your data, download a backup first.",
+    "delete": "Delete account and all data",
+    "deleteConfirmTitle": "Delete account and all data?",
+    "deleteConfirmText": "Your account, budget, expenses, goals and category corrections will be permanently deleted from the server and this device.",
+    "deleteConfirm": "Delete account",
+    "deleteError": "The account could not be deleted. Check your connection and try again."
   },
   "footer": {
     "notAdvice": "This is not financial advice.",
@@ -80,19 +102,19 @@
     "back": "Back",
     "updated": "Effective from December 2026.",
     "whatTitle": "What we store",
-    "what": "Only what you enter in the app: income, fixed costs, categories, savings goals, expenses, recurring payments and your category corrections. Plus your language and color mode.",
+    "what": "Only what you enter: income, fixed expenses, categories, savings goals, expenses, recurring payments and your category corrections. Plus language and colour mode, and your e-mail if you create an account.",
     "whereTitle": "Where your data is stored",
-    "whereNow": "Right now all data is only in this browser (IndexedDB). It isn't sent to any server.",
-    "whereLater": "Later there will be an optional account for syncing between devices. If you create an account, your data will be stored in a Supabase database in the EU region. Access is restricted by row level security, so you only see your own data.",
+    "whereNow": "Without an account, all data stays in this browser only (IndexedDB). Nothing is sent to any server.",
     "trackingTitle": "No tracking",
     "tracking": "The app uses no analytics, tracking or advertising cookies.",
     "llmTitle": "Optional language model",
     "llm": "The assistant calculates answers right on your device. If you like, you can turn on a small language model that only rephrases the answers. It's downloaded from Hugging Face only with your consent and runs only in your browser. Your data isn't sent anywhere.",
     "controlTitle": "Export and deletion",
-    "control": "In Settings you can download all your data (JSON or CSV) at any time and delete it from the device.",
+    "control": "In Settings you can download all data (JSON or CSV) at any time and delete it from this device. You can delete your account in Settings with Delete account and all data – this also deletes all data on the server.",
     "adviceTitle": "This is not financial advice",
     "advice": "Calculations and the assistant's answers are estimates and are based only on the data you enter.",
     "contactTitle": "Contact",
-    "contact": "You'll find contact details in the project repository on GitHub."
+    "contact": "You'll find contact details in the project repository on GitHub.",
+    "whereAccount": "If you sign in, your data is stored in a database in a Supabase data centre and a copy stays in this browser so the app works offline. Access is restricted by row level security, so you only see your own data. To sign you in, Supabase processes your e-mail and, when you use GitHub or Google, basic profile data from that provider."
   }
 }

@@ -66,7 +66,9 @@
     "demoHint": "Erfundene Daten, sie werden nach der Demo gelöscht.",
     "language": "Sprache",
     "privacy": "Datenschutz",
-    "notAdvice": "Keine Finanzberatung. Die Berechnungen sind Richtwerte."
+    "notAdvice": "Keine Finanzberatung. Die Berechnungen sind Richtwerte.",
+    "login": "Anmelden",
+    "loginHint": "Deine Daten werden im Konto gespeichert und sind auf all deinen Geräten verfügbar."
   },
   "demo": {
     "banner": "Du siehst eine Demo mit erfundenen Daten.",
@@ -76,5 +78,15 @@
     "sk": "Slovenčina",
     "en": "English",
     "de": "Deutsch"
+  },
+  "sync": {
+    "synced": "Im Konto gespeichert",
+    "syncing": "Wird im Konto gespeichert…",
+    "offline": "Offline – Änderungen werden auf diesem Gerät gespeichert",
+    "offlinePending_one": "Offline – {{count}} Änderung wartet auf das Senden",
+    "offlinePending_other": "Offline – {{count}} Änderungen warten auf das Senden",
+    "error": "Synchronisierung fehlgeschlagen. Deine Änderungen bleiben auf diesem Gerät.",
+    "rejected_one": "Der Server hat {{count}} Änderung abgelehnt, angezeigt wird die Version aus dem Konto.",
+    "rejected_other": "Der Server hat {{count}} Änderungen abgelehnt, angezeigt wird die Version aus dem Konto."
   }
 }

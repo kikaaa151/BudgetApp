@@ -66,7 +66,9 @@
     "demoHint": "Made-up data, deleted when you leave the demo.",
     "language": "Language",
     "privacy": "Privacy",
-    "notAdvice": "This is not financial advice. Calculations are estimates."
+    "notAdvice": "This is not financial advice. Calculations are estimates.",
+    "login": "Sign in",
+    "loginHint": "Your data is stored in your account and available on all your devices."
   },
   "demo": {
     "banner": "You're viewing a demo with made-up data.",
@@ -76,5 +78,15 @@
     "sk": "Slovenčina",
     "en": "English",
     "de": "Deutsch"
+  },
+  "sync": {
+    "synced": "Saved to your account",
+    "syncing": "Saving to your account…",
+    "offline": "Offline – changes are saved on this device",
+    "offlinePending_one": "Offline – {{count}} change waiting to be sent",
+    "offlinePending_other": "Offline – {{count}} changes waiting to be sent",
+    "error": "Sync failed. Your changes are kept on this device.",
+    "rejected_one": "The server rejected {{count}} change; showing the version from your account.",
+    "rejected_other": "The server rejected {{count}} changes; showing the version from your account."
   }
 }

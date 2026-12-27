@@ -6,6 +6,7 @@ import { useData } from '../data/store'
 import { AddExpenseButton } from '../features/expenses/expenseDialogContext'
 import { Button } from '../ui/Button'
 import { LoadingState } from '../ui/primitives'
+import { SyncStatusLine } from './SyncStatusLine'
 
 const ITEMS = [
   { to: '/dashboard', icon: House, key: 'nav.dashboard' },
@@ -58,6 +59,7 @@ export function AppShell() {
               : 'pb-[calc(var(--nav-h)+var(--safe-b)+16px)]'
           }`}
         >
+          <SyncStatusLine className="justify-end" />
           <Suspense fallback={<LoadingState />}>
             <Outlet />
           </Suspense>

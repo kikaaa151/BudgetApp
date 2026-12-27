@@ -68,7 +68,9 @@
     "demoHint": "Vymyslené dáta, po odchode z ukážky sa zmažú.",
     "language": "Jazyk",
     "privacy": "Ochrana údajov",
-    "notAdvice": "Nejde o finančné poradenstvo. Výpočty sú orientačné."
+    "notAdvice": "Nejde o finančné poradenstvo. Výpočty sú orientačné.",
+    "login": "Prihlásiť sa",
+    "loginHint": "Dáta sa uložia v účte a uvidíš ich na všetkých svojich zariadeniach."
   },
   "demo": {
     "banner": "Prezeráš ukážku s vymyslenými dátami.",
@@ -78,5 +80,19 @@
     "sk": "Slovenčina",
     "en": "English",
     "de": "Deutsch"
+  },
+  "sync": {
+    "synced": "Uložené v účte",
+    "syncing": "Ukladám do účtu…",
+    "offline": "Offline – zmeny sa uložia v tomto zariadení",
+    "offlinePending_one": "Offline – {{count}} zmena čaká na odoslanie",
+    "offlinePending_few": "Offline – {{count}} zmeny čakajú na odoslanie",
+    "offlinePending_many": "Offline – {{count}} zmeny čaká na odoslanie",
+    "offlinePending_other": "Offline – {{count}} zmien čaká na odoslanie",
+    "error": "Synchronizácia zlyhala. Zmeny ostali v tomto zariadení.",
+    "rejected_one": "Server odmietol {{count}} zmenu, zobrazuje sa verzia z účtu.",
+    "rejected_few": "Server odmietol {{count}} zmeny, zobrazuje sa verzia z účtu.",
+    "rejected_many": "Server odmietol {{count}} zmeny, zobrazuje sa verzia z účtu.",
+    "rejected_other": "Server odmietol {{count}} zmien, zobrazuje sa verzia z účtu."
   }
 }

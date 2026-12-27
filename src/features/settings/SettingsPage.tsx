@@ -5,14 +5,17 @@ import { Link } from 'react-router'
 import { parseBackup, type ParsedBackup } from '../../data/backup'
 import { toCsv, toJson } from '../../data/export'
 import { useData } from '../../data/store'
+import { SyncError } from '../../data/supabaseRepository'
 import { useCategoryName } from '../../lib/categories'
 import { useFormat } from '../../lib/format'
+import { isCloudConfigured } from '../../lib/supabase'
 import { setTheme, storedTheme, type Theme } from '../../lib/theme'
 import { Button, buttonClass } from '../../ui/Button'
 import { Dialog } from '../../ui/Dialog'
 import { TextField } from '../../ui/Field'
 import { LanguageSelect } from '../../ui/LanguageSelect'
 import { PageTitle, Section, StatusNote } from '../../ui/primitives'
+import { CloudAccountSection } from './CloudAccountSection'
 
 const APP_VERSION = (import.meta.env.VITE_APP_VERSION as string | undefined) ?? '0.1.0'
 const THEMES: readonly Theme[] = ['system', 'light', 'dark']
@@ -45,7 +48,7 @@ function LinkRow({ to, title, hint }: { to: string; title: string; hint: string 
 function DataSection() {
   const { t } = useTranslation('settings')
   const { t: tc } = useTranslation()
-  const { data, today, restore } = useData()
+  const { data, today, restore, space } = useData()
   const f = useFormat()
   const categoryName = useCategoryName()
   const [result, setResult] = useState<{ ok: boolean; name?: string } | null>(null)
@@ -79,8 +82,8 @@ function DataSection() {
       await restore(backup.data)
       setImportState({ tone: 'ok', text: t('restore.done', { count: backup.counts.expenses }) })
       setBackup(null)
-    } catch {
-      setImportState({ tone: 'danger', text: t('restore.failed') })
+    } catch (e) {
+      setImportState({ tone: 'danger', text: e instanceof SyncError && e.kind === 'offline' ? t('restore.offline') : t('restore.failed') })
       setBackup(null)
     } finally {
       setRestoring(false)
@@ -144,7 +147,7 @@ function DataSection() {
               ))}
             </dl>
             <StatusNote tone="warning" className="mt-3">
-              {t('restore.warning')}
+              {space === 'cloud' ? t('restore.warningCloud') : t('restore.warning')}
             </StatusNote>
             <div className="mt-6 grid grid-cols-[auto_1fr] gap-2">
               <Button onClick={() => setBackup(null)} disabled={restoring}>
@@ -199,6 +202,8 @@ function AccountSection() {
     void wipe()
   }
 
+  if (space === 'cloud') return <CloudAccountSection />
+
   if (space === 'demo') {
     return (
       <Section title={t('account.demoTitle')}>
@@ -218,9 +223,17 @@ function AccountSection() {
   return (
     <Section title={t('account.title')}>
       <p className="text-sm text-muted">{t('account.localText')}</p>
-      <Button variant="danger" className="mt-3" onClick={() => setOpen(true)}>
-        {t('account.wipe')}
-      </Button>
+      {isCloudConfigured ? <p className="mt-3 text-sm text-muted">{t('account.loginHint')}</p> : null}
+      <div className="mt-3 flex flex-wrap gap-2">
+        {isCloudConfigured ? (
+          <Link to="/login" className={buttonClass('secondary')}>
+            {t('account.login')}
+          </Link>
+        ) : null}
+        <Button variant="danger" onClick={() => setOpen(true)}>
+          {t('account.wipe')}
+        </Button>
+      </div>
       <Dialog open={open} title={t('account.wipeTitle')} onClose={close}>
         <form onSubmit={submit} noValidate>
           <p className="text-sm">{t('account.wipeText')}</p>

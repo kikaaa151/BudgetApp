@@ -1,6 +1,7 @@
 import { dueOccurrences } from '../core/recurring'
 import type { IsoDate } from '../core/period'
 import { balanceLink } from './accounts'
+import { deterministicId } from '../lib/id'
 import type { AppData, ExpenseRow, RecurringRow } from './types'
 
 export function materializeRecurring(
@@ -17,7 +18,7 @@ export function materializeRecurring(
     const dates = dueOccurrences(rule, today)
     if (!dates.length) continue
     for (const date of dates) {
-      const id = `${rule.id}:${date}`
+      const id = deterministicId(`${rule.id}:${date}`)
       if (existing.has(id)) continue
       expenses.push({
         id,

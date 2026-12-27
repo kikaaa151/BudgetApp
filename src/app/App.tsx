@@ -1,7 +1,9 @@
-import { lazy, Suspense, type ReactNode } from 'react'
-import { HashRouter, Navigate, Route, Routes } from 'react-router'
+import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react'
+import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { useData } from '../data/store'
 import { ExpenseDialogProvider } from '../features/expenses/expenseDialogContext'
+import { useAuth } from '../lib/auth'
+import { cleanAuthUrl, initialRedirect, isCloudConfigured } from '../lib/supabase'
 import { ErrorState, LoadingState } from '../ui/primitives'
 import { AppShell } from './AppShell'
 import { StartPage } from './StartPage'
@@ -15,27 +17,90 @@ const AssistantPage = lazy(() => import('../features/assistant/AssistantPage'))
 const SettingsPage = lazy(() => import('../features/settings/SettingsPage'))
 const BudgetSettingsPage = lazy(() => import('../features/settings/BudgetSettingsPage'))
 const PrivacyPage = lazy(() => import('../features/settings/PrivacyPage'))
+const LoginPage = lazy(() => import('../features/auth/LoginPage'))
+const RegisterPage = lazy(() => import('../features/auth/RegisterPage'))
+const ForgotPage = lazy(() => import('../features/auth/ForgotPage'))
+const ResetPasswordPage = lazy(() => import('../features/auth/ResetPasswordPage'))
+const MoveLocalDataPage = lazy(() => import('../features/auth/MoveLocalDataPage'))
 
 function Gate({ children, onboarding = false }: { children: ReactNode; onboarding?: boolean }) {
-  const { space, status, data, reload } = useData()
+  const { space, status, data, reload, migration } = useData()
   if (!space) return <Navigate to="/start" replace />
   if (status === 'loading') return <LoadingState />
   if (status === 'error') return <ErrorState onRetry={() => void reload()} />
+  if (migration) return <MoveLocalDataPage />
   const done = data.profile?.onboardingDone ?? false
   if (!done && !onboarding) return <Navigate to="/onboarding" replace />
   if (done && onboarding) return <Navigate to="/dashboard" replace />
   return <>{children}</>
 }
 
-export function App() {
+/** Login screens are only for signed-out users of a configured project. */
+function SignedOutOnly({ children }: { children: ReactNode }) {
   const { space } = useData()
+  if (!isCloudConfigured) return <Navigate to="/start" replace />
+  if (space === 'cloud') return <Navigate to="/dashboard" replace />
+  return <>{children}</>
+}
+
+/** After an OAuth / e-mail link (`?code=` is exchanged by supabase-js), clean the URL and open the right screen. */
+function AuthRedirect() {
+  const { ready, user, recovery } = useAuth()
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const pending = useRef(initialRedirect.callback || initialRedirect.recovery)
+
+  useEffect(() => {
+    if (!ready) return
+    let route: string | null = null
+    if (recovery && user) route = pathname === '/reset-password' ? null : '/reset-password'
+    else if (pending.current) route = user ? '/dashboard' : '/login'
+    pending.current = false
+    if (!route) return
+    cleanAuthUrl(route)
+    navigate(route, { replace: true })
+  }, [ready, user, recovery, pathname, navigate])
+
+  return null
+}
+
+export function App() {
+  const { ready } = useAuth()
+  const { space } = useData()
+  if (!ready) return <LoadingState />
   return (
     <HashRouter>
+      <AuthRedirect />
       <ExpenseDialogProvider>
         <Suspense fallback={<LoadingState />}>
           <Routes>
             <Route path="/start" element={space ? <Navigate to="/dashboard" replace /> : <StartPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
+            <Route
+              path="/login"
+              element={
+                <SignedOutOnly>
+                  <LoginPage />
+                </SignedOutOnly>
+              }
+            />
+            <Route
+              path="/register"
+              element={
+                <SignedOutOnly>
+                  <RegisterPage />
+                </SignedOutOnly>
+              }
+            />
+            <Route
+              path="/forgot"
+              element={
+                <SignedOutOnly>
+                  <ForgotPage />
+                </SignedOutOnly>
+              }
+            />
+            <Route path="/reset-password" element={isCloudConfigured ? <ResetPasswordPage /> : <Navigate to="/start" replace />} />
             <Route
               path="/onboarding"
               element={

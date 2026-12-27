@@ -23,5 +23,11 @@ export default defineConfig({
     url: `http://localhost:${PORT}/BudgetApp/`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // E2E never talks to a real project: e2e/auth.spec.ts mocks this URL with page.route.
+    env: {
+      ...process.env,
+      VITE_SUPABASE_URL: 'https://mock-supabase.test',
+      VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test',
+    } as Record<string, string>,
   },
 })
