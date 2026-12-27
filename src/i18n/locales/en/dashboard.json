@@ -64,5 +64,28 @@
     "all": "All",
     "empty": "No expenses yet.",
     "emptyHint": "Add your first expense and the limits update right away."
+  },
+  "cash": {
+    "shortfall": "Your account has {{balance}}, and {{unpaid}} still has to be paid before payday. {{shortfall}} is missing.",
+    "shortfallPaid": "Your account has {{balance}}. {{shortfall}} is missing until payday.",
+    "limited": "Limited by your account balance ({{balance}}).",
+    "enterBalance": "Enter account balance"
+  },
+  "payments": {
+    "title": "Payments before payday",
+    "edit": "Edit",
+    "empty": "No fixed payments are due before payday.",
+    "emptyHint": "Fixed expenses due in this period show up here.",
+    "listLabel": "Fixed payments due before payday",
+    "due": "due {{date}}",
+    "overdue": "overdue",
+    "paid": "Paid",
+    "paidFor": "Paid: {{name}}",
+    "unpaidTotal": "Unpaid total",
+    "allPaid": "All payments before payday are paid.",
+    "pickTitle": "Paid: {{name}}",
+    "pickLead": "{{amount}}, due {{date}}.",
+    "paidFrom": "Paid from",
+    "markPaid": "Mark as paid"
   }
 }

@@ -1,0 +1,68 @@
+import { expect, test } from '@playwright/test'
+
+// Payday on the 1st makes the period the calendar month; rent due on the 31st (= last day of the month)
+// therefore always falls between today and the next payday, whatever the date.
+test('unpaid rent before payday limits what can be spent; ticking it paid subtracts it once', async ({ page }) => {
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+
+  await page.goto('#/start')
+  await button('Začať').click()
+  await expect(page.getByText('Krok 1 z 5')).toBeVisible()
+  await page.getByLabel('Názov').fill('Mzda')
+  await page.getByLabel('Suma mesačne').fill('2 000')
+  await button('Pridať príjem').click()
+  await expect(page.getByText('2 000,00 €').first()).toBeVisible()
+  await page.getByLabel('Deň výplaty').selectOption('1')
+  await button('Ďalej').click()
+
+  await expect(page.getByText('Krok 2 z 5')).toBeVisible()
+  await page.getByLabel('Názov').fill('Nájom')
+  await page.getByLabel('Suma mesačne').fill('650')
+  await page.getByLabel('Deň splatnosti').selectOption('31')
+  await button('Pridať fixný výdavok').click()
+  await expect(page.getByText(/splatné 31\./)).toBeVisible()
+  await button('Ďalej').click()
+  await expect(page.getByText('Krok 3 z 5')).toBeVisible()
+  await button('Ďalej').click()
+  await button('Preskočiť').click()
+  await expect(page.getByText('Krok 5 z 5')).toBeVisible()
+  await button('Dokončiť').click()
+  await page.waitForURL(/#\/dashboard/)
+
+  await page.getByRole('link', { name: 'Zadať zostatok na účte' }).click()
+  await page.waitForURL(/#\/settings\/budget/)
+  await button('Pridať účet').click()
+  await page.getByLabel('Aktuálny zostatok na účte').fill('100')
+  await button('Pridať účet').click()
+
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByRole('heading', { name: 'Ktoré platby z tohto obdobia sú už zaplatené?' })).toBeVisible()
+  const rent = dialog.getByRole('checkbox', { name: /Nájom/ })
+  await rent.uncheck()
+  await dialog.getByRole('button', { name: 'Uložiť' }).click()
+  await expect(dialog).toBeHidden()
+  await expect(page.getByText('100,00 €').first()).toBeVisible()
+
+  await page.goto('#/dashboard')
+  const big = page.locator('p.text-xl').first()
+  await expect(big).toHaveText('0,00 €')
+  await expect(page.getByText('Na účte je 100,00 €, do výplaty treba zaplatiť ešte 650,00 €. Chýba 550,00 €.')).toBeVisible()
+  await expect(page.getByText('Nezaplatené spolu')).toBeVisible()
+
+  const paid = page.getByRole('checkbox', { name: 'Zaplatené: Nájom' })
+  await paid.check()
+  await expect(paid).toBeChecked()
+  await expect(page.getByText('Nezaplatené spolu')).toHaveCount(0)
+  await expect(page.getByText('Všetky platby do výplaty sú zaplatené.')).toBeVisible()
+  await expect(page.getByText('Na účte je −550,00 €. Do výplaty chýba 550,00 €.')).toBeVisible()
+  await expect(big).toHaveText('0,00 €')
+
+  await paid.uncheck()
+  await expect(paid).not.toBeChecked()
+  await expect(page.getByText('Nezaplatené spolu')).toBeVisible()
+  await expect(page.getByText('Na účte je 100,00 €, do výplaty treba zaplatiť ešte 650,00 €. Chýba 550,00 €.')).toBeVisible()
+
+  await page.reload()
+  await expect(page.getByRole('checkbox', { name: 'Zaplatené: Nájom' })).not.toBeChecked()
+  await expect(page.getByText('Chýba 550,00 €')).toBeVisible()
+})

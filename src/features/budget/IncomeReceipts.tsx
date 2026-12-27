@@ -1,13 +1,14 @@
 import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { balanceLink, defaultAccount } from '../../data/accounts'
 import { useDashboard, useData } from '../../data/store'
 import type { IncomeReceiptRow, IncomeRow } from '../../data/types'
 import { useFormat } from '../../lib/format'
-import { newId } from '../../lib/id'
+import { newId, nowStamp } from '../../lib/id'
 import { Button } from '../../ui/Button'
 import { Dialog } from '../../ui/Dialog'
-import { MoneyField, TextField } from '../../ui/Field'
+import { MoneyField, SelectField, TextField } from '../../ui/Field'
 import { StatusNote } from '../../ui/primitives'
 import { minReceiptDate, validateAmount, validateNote, validateReceiptDate } from './forms'
 import { useErrorText, useFormState } from './hooks'
@@ -24,10 +25,12 @@ function ReceiptDialog({ source, receipt, onClose }: ReceiptDialogProps) {
   const { t } = useTranslation('budget')
   const f = useFormat()
   const errorText = useErrorText()
-  const { save, remove, today } = useData()
+  const { data, save, remove, today } = useData()
   const { period } = useDashboard()
   const bodyRef = useRef<HTMLDivElement>(null)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [initialAccountId] = useState(() => receipt?.accountId ?? defaultAccount(data.accounts)?.id ?? '')
+  const [accountId, setAccountId] = useState(initialAccountId)
   const form = useFormState({
     amount: receipt ? f.amountInput(receipt.amountCents) : '',
     date: receipt?.receivedOn ?? today,
@@ -53,6 +56,7 @@ function ReceiptDialog({ source, receipt, onClose }: ReceiptDialogProps) {
       bodyRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
       return
     }
+    const keepLink = receipt !== null && accountId === initialAccountId
     void form.run(async () => {
       await save('income_receipts', {
         id: receipt?.id ?? newId(),
@@ -60,6 +64,9 @@ function ReceiptDialog({ source, receipt, onClose }: ReceiptDialogProps) {
         amountCents: amount.value,
         receivedOn: date.value,
         note: note.value,
+        ...(keepLink
+          ? { accountId: receipt.accountId, balanceAt: receipt.balanceAt }
+          : balanceLink(data.accounts, date.value, nowStamp(), { accountId: accountId || null, mode: 'manual' })),
       })
       onClose()
     })
@@ -102,6 +109,15 @@ function ReceiptDialog({ source, receipt, onClose }: ReceiptDialogProps) {
             error={errorText(form.errors.date)}
             {...form.bind('date')}
           />
+          {data.accounts.length > 1 ? (
+            <SelectField
+              label={t('receipts.account')}
+              name="account"
+              value={accountId}
+              options={data.accounts.map((a) => ({ value: a.id, label: a.name }))}
+              onChange={(e) => setAccountId(e.target.value)}
+            />
+          ) : null}
           <TextField
             label={t('receipts.note')}
             hint={t('receipts.noteHint')}

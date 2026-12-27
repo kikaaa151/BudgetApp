@@ -1,7 +1,7 @@
 import { computeBudget } from '../core/budget'
 import { cashForecast, dueItems, type CashForecast, type DueItem } from '../core/cash'
 import { computePace, sortByUsage, type CategoryPace, type PaceResult } from '../core/pacing'
-import { periodFor, type IsoDate, type Period } from '../core/period'
+import { addDays, periodFor, type IsoDate, type Period } from '../core/period'
 import {
   essentialMonthlyCents,
   recommendedReserveMonths,
@@ -66,8 +66,11 @@ export function cashState(data: AppData, period: Period, today: IsoDate): CashSt
   if (!data.accounts.length) return null
   const all = balances(data)
   const totalBalanceCents = [...all.values()].reduce((s, b) => s + b, 0)
-  const items = dueItems(data.fixed_expenses, data.fixed_payments, period, today)
   const asOf = data.accounts.map((a) => a.asOf).sort()[0] ?? null
+  const trackedFrom = data.accounts.map((a) => a.createdAt ?? a.asOf).sort()[0]?.slice(0, 10) ?? today
+  const previous = periodFor(addDays(period.start, -1), data.profile?.payday ?? 1)
+  const carried = dueItems(data.fixed_expenses, data.fixed_payments, previous, today).filter((i) => !i.paid && i.dueDate >= trackedFrom)
+  const items = [...carried, ...dueItems(data.fixed_expenses, data.fixed_payments, period, today)]
   return { balances: all, totalBalanceCents, items, forecast: cashForecast(totalBalanceCents, items, today, period), balanceAsOf: asOf }
 }
 

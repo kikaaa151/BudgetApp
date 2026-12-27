@@ -61,7 +61,8 @@
     "delete": "Delete expense",
     "deleteConfirm": "Delete this expense? This can't be undone.",
     "deleteYes": "Yes, delete",
-    "deleteNo": "Keep"
+    "deleteNo": "Keep",
+    "account": "Paid from"
   },
   "recurring": {
     "title": "Recurring payments",
@@ -99,6 +100,7 @@
       "deleteConfirm": "Delete this recurring payment? Expenses already added will stay.",
       "deleteYes": "Yes, delete",
       "deleteNo": "Keep"
-    }
+    },
+    "overlapsFixed": "Same amount as the fixed expense {{name}}, it may be counted twice. Fixed expenses are already in the budget, use recurring payments only for everyday spending."
   }
 }

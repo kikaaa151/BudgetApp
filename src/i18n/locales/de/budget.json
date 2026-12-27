@@ -53,7 +53,17 @@
       "yearly": "Jährlich, {{amount}} pro Monat"
     },
     "empty": "Noch keine Fixkosten.",
-    "total": "Gesamt pro Monat"
+    "total": "Gesamt pro Monat",
+    "dueDay": "Fälligkeitstag",
+    "dueMonth": "Fälligkeitsmonat",
+    "dayOption": "{{day}}.",
+    "dueDayHint": {
+      "monthly": "Tag im Monat, an dem die Zahlung abgeht. Daran sehen wir, was bis zum Zahltag fällig ist.",
+      "yearly": "Tag und Monat, an dem du zahlst. Daran sehen wir, wann sie fällig ist."
+    },
+    "dueDayShortMonth": "In kürzeren Monaten rechnen wir mit dem letzten Tag des Monats.",
+    "dueMonthly": "fällig am {{day}}.",
+    "dueYearly": "fällig am {{date}}"
   },
   "goals": {
     "reserveName": "Rücklage",
@@ -145,7 +155,8 @@
       "fixed": "Fixkosten",
       "savings": "Sparen",
       "goals": "Ziele und Rücklage",
-      "categories": "Kategorien"
+      "categories": "Kategorien",
+      "accounts": "Konto- und Bargeldstand"
     }
   },
   "receipts": {
@@ -171,7 +182,8 @@
     "delete": "Eintrag löschen",
     "deleteConfirm": "Diesen Eintrag wirklich löschen?",
     "deleteYes": "Ja, löschen",
-    "deleteNo": "Nein, behalten"
+    "deleteNo": "Nein, behalten",
+    "account": "Eingegangen auf"
   },
   "windfall": {
     "label": "Wie zusätzliches unregelmäßiges Einkommen aufgeteilt wird",
@@ -179,5 +191,40 @@
     "allSpending": "alles zum Ausgeben",
     "allSavings": "alles ins Sparen",
     "hint": "Gilt für den Betrag über dem sicheren Einkommen, der nach Deckung der Fixkosten übrig bleibt."
+  },
+  "accounts": {
+    "title": "Konten und Bargeld",
+    "lead": "Gib ein, wie viel du gerade auf dem Konto und in bar hast. Wir ziehen Ausgaben und bezahlte Fixkosten ab, damit du siehst, was du bis zum Zahltag ausgeben kannst.",
+    "add": "Konto hinzufügen",
+    "editTitle": "Konto bearbeiten",
+    "update": "Kontostand aktualisieren",
+    "kind": "Art",
+    "kinds": {
+      "bank": "Bankkonto",
+      "cash": "Bargeld"
+    },
+    "defaultName": {
+      "bank": "Girokonto",
+      "cash": "Geldbörse"
+    },
+    "name": "Name",
+    "balance": {
+      "bank": "Aktueller Kontostand",
+      "cash": "Bargeld, das du jetzt hast"
+    },
+    "balanceHint": "Der Betrag jetzt. Wenn du im Minus bist, setze ein Minus davor, z. B. -120.",
+    "balanceHintEdit": "Kontostand eingegeben am {{date}}. Speichere den aktuellen Betrag, Ausgaben zählen wir ab jetzt.",
+    "inUse": "Du kannst das Konto nicht löschen, ihm sind Ausgaben oder Zahlungen zugeordnet.",
+    "empty": "Noch kein Konto. Ohne Kontostand wissen wir nicht, ob das Geld bis zum Zahltag reicht.",
+    "total": "Gesamt",
+    "asOf": "eingegeben am {{date}}",
+    "paid": {
+      "title": "Welche Zahlungen dieses Zeitraums sind schon bezahlt?",
+      "lead": "Markierte Zahlungen sind im eingegebenen Kontostand schon enthalten, deshalb ziehen wir sie nicht noch einmal ab.",
+      "listLabel": "In diesem Zeitraum fällige Fixkosten",
+      "due": "fällig am {{date}}",
+      "skip": "Nichts ist bezahlt",
+      "confirm": "Speichern"
+    }
   }
 }

@@ -53,7 +53,17 @@
       "yearly": "Yearly, {{amount}} per month"
     },
     "empty": "No fixed costs yet.",
-    "total": "Total per month"
+    "total": "Total per month",
+    "dueDay": "Due day",
+    "dueMonth": "Due month",
+    "dayOption": "{{day}}",
+    "dueDayHint": {
+      "monthly": "Day of the month the payment leaves your account. We use it to show what is due before payday.",
+      "yearly": "Day and month you pay it. We use it to show when it is due."
+    },
+    "dueDayShortMonth": "In shorter months we use the last day of the month.",
+    "dueMonthly": "due on day {{day}}",
+    "dueYearly": "due {{date}}"
   },
   "goals": {
     "reserveName": "Emergency fund",
@@ -145,7 +155,8 @@
       "fixed": "Fixed costs",
       "savings": "Savings",
       "goals": "Goals and emergency fund",
-      "categories": "Categories"
+      "categories": "Categories",
+      "accounts": "Account and cash balance"
     }
   },
   "receipts": {
@@ -171,7 +182,8 @@
     "delete": "Delete entry",
     "deleteConfirm": "Really delete this entry?",
     "deleteYes": "Yes, delete",
-    "deleteNo": "No, keep it"
+    "deleteNo": "No, keep it",
+    "account": "Received to"
   },
   "windfall": {
     "label": "How to split extra irregular income",
@@ -179,5 +191,40 @@
     "allSpending": "all to spending",
     "allSavings": "all to savings",
     "hint": "Applies to the amount above the sure income that is left after fixed costs are covered."
+  },
+  "accounts": {
+    "title": "Accounts and cash",
+    "lead": "Enter how much you have in your account and in cash right now. We subtract expenses and paid fixed expenses so you can see what you can spend until payday.",
+    "add": "Add account",
+    "editTitle": "Edit account",
+    "update": "Update balance",
+    "kind": "Type",
+    "kinds": {
+      "bank": "Bank account",
+      "cash": "Cash"
+    },
+    "defaultName": {
+      "bank": "Current account",
+      "cash": "Wallet"
+    },
+    "name": "Name",
+    "balance": {
+      "bank": "Current account balance",
+      "cash": "Cash you have now"
+    },
+    "balanceHint": "The amount right now. If you are overdrawn, put a minus in front, e.g. -120.",
+    "balanceHintEdit": "Balance entered {{date}}. Save the current amount and we count expenses from now on.",
+    "inUse": "You cannot delete this account, expenses or payments are linked to it.",
+    "empty": "No account yet. Without a balance we cannot tell whether your money lasts until payday.",
+    "total": "Total",
+    "asOf": "entered {{date}}",
+    "paid": {
+      "title": "Which payments of this period are already paid?",
+      "lead": "Checked payments are already in the balance you entered, so we will not subtract them again.",
+      "listLabel": "Fixed expenses due in this period",
+      "due": "due {{date}}",
+      "skip": "Nothing is paid",
+      "confirm": "Save"
+    }
   }
 }

@@ -34,6 +34,7 @@ export interface AccountRow extends Row {
   kind: 'bank' | 'cash'
   balanceCents: Cents
   asOf: string
+  createdAt?: string
 }
 
 export interface FixedPaymentRow extends Row, BalanceLink {

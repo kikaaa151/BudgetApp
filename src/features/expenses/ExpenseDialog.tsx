@@ -2,14 +2,15 @@ import { Trash2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Classification } from '../../ai/classifier'
+import { balanceLink, defaultAccount } from '../../data/accounts'
 import { useData } from '../../data/store'
 import type { ExpenseRow } from '../../data/types'
 import { useCategoryName } from '../../lib/categories'
 import { useFormat } from '../../lib/format'
-import { newId } from '../../lib/id'
+import { newId, nowStamp } from '../../lib/id'
 import { Button } from '../../ui/Button'
 import { Dialog } from '../../ui/Dialog'
-import { ChoiceGroup, MoneyField, TextField } from '../../ui/Field'
+import { ChoiceGroup, MoneyField, SelectField, TextField } from '../../ui/Field'
 import { StatusNote } from '../../ui/primitives'
 import { MAX_DESCRIPTION, maxExpenseDate, validateExpense, type ExpenseDraft } from './expenseHelpers'
 import { useCategoryClassifier, useCategoryOptions, useFieldError } from './useExpenseTools'
@@ -54,6 +55,8 @@ export default function ExpenseDialog({ expense, onClose }: ExpenseDialogProps) 
   const [busy, setBusy] = useState<'save' | 'delete' | null>(null)
   const [saveError, setSaveError] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [initialAccountId] = useState(() => expense?.accountId ?? defaultAccount(data.accounts)?.id ?? '')
+  const [accountId, setAccountId] = useState(initialAccountId)
 
   useEffect(() => {
     bodyRef.current?.querySelector('input')?.focus()
@@ -94,6 +97,7 @@ export default function ExpenseDialog({ expense, onClose }: ExpenseDialogProps) 
       return
     }
     setBusy('save')
+    const keepLink = expense !== null && accountId === initialAccountId
     try {
       await save('expenses', {
         id: expense?.id ?? newId(),
@@ -101,6 +105,9 @@ export default function ExpenseDialog({ expense, onClose }: ExpenseDialogProps) 
         source: expense?.source ?? 'manual',
         recurringId: expense?.recurringId ?? null,
         importHash: expense?.importHash ?? null,
+        ...(keepLink
+          ? { accountId: expense.accountId, balanceAt: expense.balanceAt }
+          : balanceLink(data.accounts, value.spentOn, nowStamp(), { accountId: accountId || null, mode: 'manual' })),
       })
       const top = value.description ? classifier.classify(value.description) : null
       const changed = !expense || expense.description !== value.description || expense.categoryId !== value.categoryId
@@ -215,6 +222,15 @@ export default function ExpenseDialog({ expense, onClose }: ExpenseDialogProps) 
             onChange={(e) => set('date', e.target.value)}
             error={errorText(shown.date)}
           />
+          {data.accounts.length > 1 ? (
+            <SelectField
+              label={t('form.account')}
+              name="account"
+              value={accountId}
+              options={data.accounts.map((a) => ({ value: a.id, label: a.name }))}
+              onChange={(e) => setAccountId(e.target.value)}
+            />
+          ) : null}
           {saveError ? (
             <div role="alert">
               <StatusNote tone="danger">{t('common:states.saveError')}</StatusNote>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildCandidates, parseCsv, type ColumnMapping } from '../../import/csv'
-import { checkMapping, checkParsed, decodeCsv, defaultSelection, toExpenses } from './importHelpers'
+import { alreadyPaidFixed, checkMapping, checkParsed, decodeCsv, defaultSelection, matchFixedRows, toExpenses } from './importHelpers'
 
 describe('decodeCsv', () => {
   it('keeps valid UTF-8', () => {
@@ -48,9 +48,9 @@ describe('selection and rows', () => {
     expect([...defaultSelection(candidates)]).toEqual([4])
   })
 
-  it('builds import expenses with hash and chosen category', () => {
+  it('builds import expenses with hash, chosen category and balance link', () => {
     let n = 0
-    const rows = toExpenses(candidates, new Set([4]), () => 'entertainment', () => `id-${++n}`)
+    const rows = toExpenses(candidates, new Set([4]), () => 'entertainment', () => `id-${++n}`, (c) => ({ accountId: 'bank', balanceAt: c.date }))
     expect(rows).toEqual([
       {
         id: 'id-1',
@@ -61,7 +61,29 @@ describe('selection and rows', () => {
         source: 'import',
         recurringId: null,
         importHash: candidates[2]!.importHash,
+        accountId: 'bank',
+        balanceAt: '2026-12-03',
       },
     ])
+  })
+})
+
+describe('fixed payments in a statement', () => {
+  const csv = parseCsv('Dátum;Suma;Popis\n01.12.2026;-650,00;Prevod nájom december\n03.12.2026;-650,00;Prevod nájom\n04.12.2026;-12,00;Lidl')
+  const mapping: ColumnMapping = { date: 0, amount: 1, description: [2], dateFormat: 'DD.MM.YYYY', signMode: 'negative_is_expense' }
+  const { candidates } = buildCandidates(csv, mapping, [])
+  const rules = [{ id: 'rent', name: 'Nájom', amountCents: 65_000, frequency: 'monthly' as const, dueDay: 2, dueMonth: null }]
+  const item = { fixedId: 'rent', dueDate: '2026-12-02', amountCents: 65_000, paid: false, overdue: true }
+
+  it('pairs only one row with an unpaid payment', () => {
+    const matches = matchFixedRows(candidates, rules, [item])
+    expect([...matches.keys()]).toEqual([2])
+    expect(matches.get(2)).toBe(item)
+  })
+
+  it('flags rows that look like a payment already marked as paid', () => {
+    const paid = alreadyPaidFixed(candidates, [{ fixedId: 'rent', amountCents: 65_000, dueDate: '2026-12-02', paidOn: '2026-12-05' }])
+    expect([...paid.keys()]).toEqual([2])
+    expect(alreadyPaidFixed(candidates, [{ fixedId: 'rent', amountCents: 65_000, dueDate: '2026-11-02', paidOn: '2026-11-02' }]).size).toBe(0)
   })
 })

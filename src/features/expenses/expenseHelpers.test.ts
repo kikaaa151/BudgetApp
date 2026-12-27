@@ -6,6 +6,7 @@ import {
   groupByDate,
   maxExpenseDate,
   occurrencesBefore,
+  overlappingFixed,
   recurringState,
   resolveOccurrences,
   shiftPeriod,
@@ -16,6 +17,15 @@ import {
 
 const TODAY = '2026-12-27'
 const draft = { amount: '12,40', description: ' Lidl nákup ', categoryId: 'food', date: TODAY }
+
+describe('overlappingFixed', () => {
+  const fixed = [{ name: 'Nájom byt', amountCents: 65_000 }, { name: 'Netflix', amountCents: 1_399 }]
+  it('needs the same amount and a shared word of at least 4 letters (diacritics ignored)', () => {
+    expect(overlappingFixed({ description: 'Prevod najom', amountCents: 65_000 }, fixed)?.name).toBe('Nájom byt')
+    expect(overlappingFixed({ description: 'Prevod najom', amountCents: 64_000 }, fixed)).toBeUndefined()
+    expect(overlappingFixed({ description: 'byt', amountCents: 65_000 }, fixed)).toBeUndefined()
+  })
+})
 
 describe('validateExpense', () => {
   it('returns a trimmed value in cents for a valid draft', () => {

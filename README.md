@@ -39,6 +39,8 @@ prebytok    = prijaté nepravidelné − istá suma  →  nekryté fixné, potom
 - **Sporenie po cieľoch:** 1) mini rezerva vo výške 1 mesiaca nevyhnutných výdavkov, 2) ciele s termínom (potrebná mesačná suma), 3) zvyšok rezervy, 4) ciele bez termínu, 5) navyše ciele s termínom. Keď sa termín nedá stihnúť, appka ukáže, koľko mesačne chýba a kedy by sa cieľ pri súčasnom tempe dosiahol.
 - **Rezerva:** predvolene 3 mesiace *nevyhnutných výdavkov* (fixné + jedlo, doprava, zdravie), nie príjmu. Na výber 1, 3 alebo 6 mesiacov alebo vlastná suma; pri nepravidelnom príjme appka odporučí 6.
 - **Nepravidelný príjem:** rozpočet počíta iba s istou sumou. Keď v období reálne príde viac, prebytok najprv dorovná fixné výdavky, ktoré istý príjem nepokryje, a zvyšok sa rozdelí 70 % sporenie / 30 % míňanie (pomer sa dá meniť 0–100 %).
+- **Zostatok a platby do výplaty:** každý fixný výdavok má deň splatnosti (ročný aj mesiac). Nezaplatené sú platby so splatnosťou v tomto období, ktoré ešte nie sú označené ako zaplatené – bez ohľadu na to, či ich plánovaný príjem pokryje. *Dnes môžeš minúť* = menšie z (denný limit rozpočtu, (zostatok − nezaplatené platby) ÷ zvyšné dni). Príklad: na účte 100 €, nezaplatený nájom 650 € pred výplatou → 0 €, chýba 550 €.
+- **Nič sa neodpočíta dvakrát:** zostatok = zadaná suma − všetko, čo začalo ovplyvňovať zostatok *po* jej zadaní. Platba za fixný výdavok má jedno ID na (výdavok, dátum splatnosti), takže opakované označenie, import CSV aj vrátenie späť pracujú s tým istým záznamom. Riadky z výpisu a opakované platby s dátumom do dňa zadania zostatku sa neodpočítajú (banka ich už v zostatku má); platby, ktoré pri prvom zadaní zostatku označíš ako už zaplatené, tiež nie.
 - Obdobie začína dňom výplaty; ak výplata pripadne na 29.–31., v kratších mesiacoch sa berie posledný deň.
 
 Testy pokrývajú nulový príjem, fixné > príjem, 0 % a 80 %, zaokrúhľovanie, február, prelom roka a zhodu `príjem = fixné + sporenie + Σ limitov` na 500 náhodných rozpočtoch.
@@ -110,8 +112,10 @@ supabase/
   config.toml                                  # auth: e-mail, GitHub, Google, redirect URL
   migrations/20261227000000_init.sql           # tabuľky, RLS, keep_newest trigger, pg_cron
   migrations/20261227020000_windfall_reserve.sql # income_receipts, profiles.windfall_savings_pct, goals.reserve_months
+  migrations/20261227030000_accounts_payments.sql # accounts, fixed_payments (1 platba na výdavok a splatnosť), splatnosti, väzba výdavkov na účet
   tests/database/rls.test.sql                  # 48 pgTAP testov: cudzie dáta sa nedajú čítať ani meniť
   tests/database/income_receipts.test.sql      # 15 pgTAP testov pre prijaté nepravidelné príjmy
+  tests/database/accounts_payments.test.sql    # 27 pgTAP testov pre účty a zaplatené platby
   functions/delete-account/index.ts            # zmazanie účtu (secret key iba na serveri)
 ```
 

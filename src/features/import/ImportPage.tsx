@@ -3,8 +3,13 @@ import { useMemo, useState, type ChangeEvent, type DragEvent, type ReactNode } f
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import type { Classification } from '../../ai/classifier'
+import { dueItems, type DueItem } from '../../core/cash'
 import { sum } from '../../core/money'
-import { useData } from '../../data/store'
+import { addDays, periodFor } from '../../core/period'
+import { balanceLink, defaultAccount } from '../../data/accounts'
+import { fixedPaymentRow } from '../../data/payments'
+import { useDashboard, useData } from '../../data/store'
+import type { FixedPaymentRow } from '../../data/types'
 import {
   buildCandidates,
   guessMapping,
@@ -18,12 +23,23 @@ import {
 } from '../../import/csv'
 import { useCategoryName } from '../../lib/categories'
 import { useFormat } from '../../lib/format'
-import { newId } from '../../lib/id'
+import { newId, nowStamp } from '../../lib/id'
 import { Button, buttonClass } from '../../ui/Button'
 import { SelectField } from '../../ui/Field'
 import { PageTitle, StatusNote } from '../../ui/primitives'
 import { useCategoryClassifier, useCategoryOptions } from '../expenses/useExpenseTools'
-import { checkMapping, checkParsed, decodeCsv, defaultSelection, MAX_FILE_BYTES, toExpenses, type CsvEncoding, type FileProblem } from './importHelpers'
+import {
+  alreadyPaidFixed,
+  checkMapping,
+  checkParsed,
+  decodeCsv,
+  defaultSelection,
+  matchFixedRows,
+  MAX_FILE_BYTES,
+  toExpenses,
+  type CsvEncoding,
+  type FileProblem,
+} from './importHelpers'
 
 const STEPS = ['file', 'mapping', 'preview', 'confirm'] as const
 const DATE_FORMATS: readonly DateFormat[] = ['DD.MM.YYYY', 'YYYY-MM-DD', 'DD/MM/YYYY', 'MM/DD/YYYY']
@@ -42,6 +58,8 @@ interface Review {
   errors: ImportRowError[]
   skippedIncome: number
   predictions: Map<number, Classification | null>
+  fixedMatches: Map<number, DueItem>
+  paidBefore: Map<number, FixedPaymentRow>
 }
 
 function Actions({ children }: { children: ReactNode }) {
@@ -50,7 +68,8 @@ function Actions({ children }: { children: ReactNode }) {
 
 export default function ImportPage() {
   const { t } = useTranslation('import')
-  const { data, save } = useData()
+  const { data, save, today } = useData()
+  const { period } = useDashboard()
   const f = useFormat()
   const categoryName = useCategoryName()
   const categoryOptions = useCategoryOptions()
@@ -68,12 +87,18 @@ export default function ImportPage() {
   const [showSelectionError, setShowSelectionError] = useState(false)
   const [busy, setBusy] = useState(false)
   const [saveError, setSaveError] = useState(false)
-  const [doneCount, setDoneCount] = useState<number | null>(null)
+  const [doneCount, setDoneCount] = useState<{ expenses: number; payments: number } | null>(null)
+  const [asPayment, setAsPayment] = useState<Set<number>>(new Set())
+  const [accountId, setAccountId] = useState(() => defaultAccount(data.accounts)?.id ?? '')
 
   const fallbackCategory = data.categories.find((c) => c.key === 'other')?.id ?? data.categories[0]?.id ?? ''
   const categoryFor = (c: ImportCandidate) => overrides[c.line] ?? review?.predictions.get(c.line)?.categoryId ?? fallbackCategory
   const chosen = useMemo(() => (review ? review.candidates.filter((c) => selected.has(c.line)) : []), [review, selected])
+  const isPayment = (c: ImportCandidate) => Boolean(review?.fixedMatches.has(c.line) && asPayment.has(c.line))
+  const chosenPayments = chosen.filter(isPayment)
+  const chosenExpenses = chosen.filter((c) => !isPayment(c))
   const chosenTotal = sum(chosen.map((c) => c.amountCents))
+  const fixedName = (id: string) => data.fixed_expenses.find((x) => x.id === id)?.name ?? ''
 
   async function loadFile(input: File | undefined) {
     if (!input) return
@@ -100,8 +125,21 @@ export default function ImportPage() {
     if (!file || !mapping || checkMapping(mapping)) return
     const result = buildCandidates(file.csv, mapping, data.expenses)
     const predictions = new Map(result.candidates.map((c) => [c.line, classifier.classify(c.description)]))
-    setReview({ ...result, predictions })
-    setSelected(defaultSelection(result.candidates))
+    const paidBefore = alreadyPaidFixed(result.candidates, data.fixed_payments)
+    const payday = data.profile?.payday ?? 1
+    const unpaid = [periodFor(addDays(period.start, -1), payday), period].flatMap((p) =>
+      dueItems(data.fixed_expenses, data.fixed_payments, p, today),
+    )
+    const fixedMatches = matchFixedRows(
+      result.candidates.filter((c) => !paidBefore.has(c.line)),
+      data.fixed_expenses,
+      unpaid,
+    )
+    setReview({ ...result, predictions, fixedMatches, paidBefore })
+    const selection = defaultSelection(result.candidates)
+    for (const line of paidBefore.keys()) selection.delete(line)
+    setSelected(selection)
+    setAsPayment(new Set(fixedMatches.keys()))
     setOverrides({})
     setShowSelectionError(false)
     setStep(2)
@@ -112,13 +150,23 @@ export default function ImportPage() {
     setBusy(true)
     setSaveError(false)
     try {
-      const rows = toExpenses(review.candidates, selected, categoryFor, newId)
-      await save('expenses', rows)
-      const corrections = chosen
+      const now = nowStamp()
+      const options = { accountId: accountId || null, mode: 'statement' as const }
+      const rows = toExpenses(
+        chosenExpenses,
+        selected,
+        categoryFor,
+        newId,
+        (c) => balanceLink(data.accounts, c.date, now, options),
+      )
+      const payments = chosenPayments.map((c) => fixedPaymentRow(review.fixedMatches.get(c.line)!, data.accounts, c.date, now, options))
+      if (rows.length) await save('expenses', rows)
+      if (payments.length) await save('fixed_payments', payments)
+      const corrections = chosenExpenses
         .filter((c) => overrides[c.line] && overrides[c.line] !== review.predictions.get(c.line)?.categoryId)
         .map((c) => ({ id: newId(), description: c.description, categoryId: overrides[c.line]! }))
       if (corrections.length) await save('classifier_corrections', corrections)
-      setDoneCount(rows.length)
+      setDoneCount({ expenses: rows.length, payments: payments.length })
     } catch {
       setSaveError(true)
     } finally {
@@ -158,8 +206,15 @@ export default function ImportPage() {
         {header}
         <div className="border-t border-line py-6" role="status">
           <StatusNote tone="ok">
-            <span className="text-base font-medium text-text">{t('done.title', { count: doneCount })}</span>
+            <span className="text-base font-medium text-text">
+              {doneCount.expenses || !doneCount.payments
+                ? t('done.title', { count: doneCount.expenses })
+                : t('done.paymentsOnly', { count: doneCount.payments })}
+            </span>
           </StatusNote>
+          {doneCount.expenses && doneCount.payments ? (
+            <p className="mt-1 text-sm">{t('done.payments', { count: doneCount.payments })}</p>
+          ) : null}
           <p className="mt-1 text-sm text-muted">{t('done.hint')}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/expenses" className={buttonClass('primary')}>
@@ -337,10 +392,11 @@ export default function ImportPage() {
           <p className="max-w-[60ch] text-sm text-muted">{t('preview.intro')}</p>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-2 border-y border-line py-3 text-sm sm:grid-cols-4">
             {[
-              ['new', review.candidates.filter((c) => c.duplicate === 'none').length],
-              ['duplicates', review.candidates.filter((c) => c.duplicate !== 'none').length],
+              ['new', review.candidates.filter((c) => c.duplicate === 'none' && !review.paidBefore.has(c.line)).length],
+              ['duplicates', review.candidates.filter((c) => c.duplicate !== 'none' || review.paidBefore.has(c.line)).length],
               ['errors', review.errors.length],
               ['income', review.skippedIncome],
+              ...(review.fixedMatches.size ? [['fixed', review.fixedMatches.size] as const] : []),
             ].map(([key, value]) => (
               <div key={key} className="flex items-baseline justify-between gap-2 sm:block">
                 <dt className="text-muted">{t(`preview.${key}`)}</dt>
@@ -385,6 +441,7 @@ export default function ImportPage() {
                   const prediction = review.predictions.get(c.line)
                   const low = !overrides[c.line] && (!prediction || prediction.needsConfirmation)
                   const checked = selected.has(c.line)
+                  const match = review.fixedMatches.get(c.line)
                   return (
                     <li
                       key={c.line}
@@ -418,21 +475,48 @@ export default function ImportPage() {
                         ) : c.duplicate === 'possible' ? (
                           <StatusNote tone="warning">{t('preview.possible')}</StatusNote>
                         ) : null}
-                        {low && checked ? <StatusNote tone="warning">{t('preview.lowConfidence')}</StatusNote> : null}
+                        {review.paidBefore.has(c.line) ? (
+                          <StatusNote tone="warning">
+                            {t('preview.alreadyPaid', { name: fixedName(review.paidBefore.get(c.line)!.fixedId) })}
+                          </StatusNote>
+                        ) : null}
+                        {low && checked && !isPayment(c) ? <StatusNote tone="warning">{t('preview.lowConfidence')}</StatusNote> : null}
                       </div>
                       <p className="pt-2.5 text-right text-sm font-medium num lg:col-start-4 lg:row-start-1 lg:pt-0">{f.money(c.amountCents)}</p>
-                      <select
-                        aria-label={t('preview.categoryFor', { name: c.description })}
-                        value={categoryFor(c)}
-                        onChange={(e) => setOverrides((o) => ({ ...o, [c.line]: e.target.value }))}
-                        className={`${SELECT} col-span-2 col-start-2 lg:col-span-1 lg:col-start-3 lg:row-start-1 ${low && checked ? 'border-warn' : 'border-line-strong'}`}
-                      >
-                        {categoryOptions.map((o) => (
-                          <option key={o.value} value={o.value}>
-                            {o.label}
-                          </option>
-                        ))}
-                      </select>
+                      {match ? (
+                        <label
+                          className="col-span-2 col-start-2 flex min-h-11 cursor-pointer items-center gap-3 text-sm lg:col-span-1 lg:col-start-3 lg:row-start-1"
+                        >
+                          <input
+                            type="checkbox"
+                            className="size-5 shrink-0 accent-[var(--c-accent)]"
+                            checked={asPayment.has(c.line)}
+                            onChange={(e) =>
+                              setAsPayment((s) => {
+                                const next = new Set(s)
+                                if (e.target.checked) next.add(c.line)
+                                else next.delete(c.line)
+                                return next
+                              })
+                            }
+                          />
+                          <span>{t('preview.fixedPayment', { name: fixedName(match.fixedId) })}</span>
+                        </label>
+                      ) : null}
+                      {!isPayment(c) ? (
+                        <select
+                          aria-label={t('preview.categoryFor', { name: c.description })}
+                          value={categoryFor(c)}
+                          onChange={(e) => setOverrides((o) => ({ ...o, [c.line]: e.target.value }))}
+                          className={`${SELECT} col-span-2 col-start-2 lg:col-span-1 lg:col-start-3 ${match ? '' : 'lg:row-start-1'} ${low && checked ? 'border-warn' : 'border-line-strong'}`}
+                        >
+                          {categoryOptions.map((o) => (
+                            <option key={o.value} value={o.value}>
+                              {o.label}
+                            </option>
+                          ))}
+                        </select>
+                      ) : null}
                     </li>
                   )
                 })}
@@ -462,11 +546,21 @@ export default function ImportPage() {
 
       {step === 3 && review ? (
         <ConfirmStep
-          chosen={chosen}
-          total={chosenTotal}
+          expenses={chosenExpenses}
+          payments={chosenPayments.map((c) => ({ line: c.line, name: fixedName(review.fixedMatches.get(c.line)!.fixedId), amountCents: c.amountCents }))}
           categoryFor={categoryFor}
           categoryName={categoryName}
-          learns={chosen.some((c) => overrides[c.line] && overrides[c.line] !== review.predictions.get(c.line)?.categoryId)}
+          learns={chosenExpenses.some((c) => overrides[c.line] && overrides[c.line] !== review.predictions.get(c.line)?.categoryId)}
+          account={
+            data.accounts.length > 1 ? (
+              <SelectField
+                label={t('confirm.account')}
+                value={accountId}
+                options={data.accounts.map((a) => ({ value: a.id, label: a.name }))}
+                onChange={(e) => setAccountId(e.target.value)}
+              />
+            ) : null
+          }
           busy={busy}
           saveError={saveError}
           onBack={() => setStep(2)}
@@ -478,46 +572,68 @@ export default function ImportPage() {
 }
 
 interface ConfirmStepProps {
-  chosen: ImportCandidate[]
-  total: number
+  expenses: ImportCandidate[]
+  payments: { line: number; name: string; amountCents: number }[]
   categoryFor: (c: ImportCandidate) => string
   categoryName: (id: string) => string
   learns: boolean
+  account: ReactNode
   busy: boolean
   saveError: boolean
   onBack: () => void
   onConfirm: () => void
 }
 
-function ConfirmStep({ chosen, total, categoryFor, categoryName, learns, busy, saveError, onBack, onConfirm }: ConfirmStepProps) {
+function ConfirmStep({ expenses, payments, categoryFor, categoryName, learns, account, busy, saveError, onBack, onConfirm }: ConfirmStepProps) {
   const { t } = useTranslation('import')
   const f = useFormat()
-  const dates = chosen.map((c) => c.date).sort()
+  const dates = [...expenses.map((c) => c.date)].sort()
   const byCategory = new Map<string, number>()
-  for (const c of chosen) {
+  for (const c of expenses) {
     const id = categoryFor(c)
     byCategory.set(id, (byCategory.get(id) ?? 0) + c.amountCents)
   }
   const rows = [...byCategory].sort((a, b) => b[1] - a[1])
+  const total = sum(expenses.map((c) => c.amountCents))
+  const paymentsTotal = sum(payments.map((p) => p.amountCents))
   return (
     <div className="grid gap-4 pb-6">
       <div>
-        <p className="font-medium">{t('confirm.intro', { count: chosen.length, amount: f.money(total) })}</p>
+        {expenses.length ? <p className="font-medium">{t('confirm.intro', { count: expenses.length, amount: f.money(total) })}</p> : null}
+        {payments.length ? (
+          <p className="font-medium">{t('confirm.payments', { count: payments.length, amount: f.money(paymentsTotal) })}</p>
+        ) : null}
         {dates.length ? (
           <p className="text-sm text-muted num">{t('confirm.range', { from: f.date(dates[0]!), to: f.date(dates.at(-1)!) })}</p>
         ) : null}
       </div>
-      <div>
-        <h3 className="text-sm font-medium">{t('confirm.byCategory')}</h3>
-        <dl className="mt-1 grid grid-cols-[1fr_auto] divide-y divide-line border-y border-line text-sm">
-          {rows.map(([id, cents]) => (
-            <div key={id} className="col-span-2 grid grid-cols-subgrid py-2">
-              <dt>{categoryName(id)}</dt>
-              <dd className="pl-3 text-right num">{f.money(cents)}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      {rows.length ? (
+        <div>
+          <h3 className="text-sm font-medium">{t('confirm.byCategory')}</h3>
+          <dl className="mt-1 grid grid-cols-[1fr_auto] divide-y divide-line border-y border-line text-sm">
+            {rows.map(([id, cents]) => (
+              <div key={id} className="col-span-2 grid grid-cols-subgrid py-2">
+                <dt>{categoryName(id)}</dt>
+                <dd className="pl-3 text-right num">{f.money(cents)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ) : null}
+      {payments.length ? (
+        <div>
+          <h3 className="text-sm font-medium">{t('confirm.paymentsTitle')}</h3>
+          <dl className="mt-1 grid grid-cols-[1fr_auto] divide-y divide-line border-y border-line text-sm">
+            {payments.map((p) => (
+              <div key={p.line} className="col-span-2 grid grid-cols-subgrid py-2">
+                <dt>{p.name}</dt>
+                <dd className="pl-3 text-right num">{f.money(p.amountCents)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ) : null}
+      {account}
       {learns ? <StatusNote tone="info">{t('confirm.learn')}</StatusNote> : null}
       {saveError ? (
         <div role="alert">
@@ -529,7 +645,7 @@ function ConfirmStep({ chosen, total, categoryFor, categoryName, learns, busy, s
           {t('common:actions.back')}
         </Button>
         <Button variant="primary" loading={busy} onClick={onConfirm}>
-          {busy ? t('common:states.saving') : t('confirm.submit', { count: chosen.length })}
+          {busy ? t('common:states.saving') : t('confirm.submit', { count: expenses.length + payments.length })}
         </Button>
       </Actions>
     </div>

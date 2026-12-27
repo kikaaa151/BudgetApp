@@ -63,6 +63,21 @@ describe('cash on the dashboard', () => {
     expect(data.fixed_payments).toHaveLength(1)
   })
 
+  it('carries over unpaid payments from the previous period, but only those due after tracking started', () => {
+    const data = scenario()
+    data.profile = { ...data.profile!, payday: 1 }
+    data.fixed_expenses = [{ ...data.fixed_expenses[0]!, dueDay: 28 }]
+    data.accounts = [{ ...data.accounts[0]!, balanceCents: 100_000, asOf: '2027-01-03T08:00:00.000Z', createdAt: '2026-12-20T08:00:00.000Z' }]
+    const d = buildDashboard(data, '2027-01-03')
+    expect(d.cash!.items.map((i) => [i.dueDate, i.overdue])).toEqual([
+      ['2026-12-28', true],
+      ['2027-01-28', false],
+    ])
+    expect(d.cash!.forecast.unpaidFixedCents).toBe(130_000)
+    data.accounts = [{ ...data.accounts[0]!, createdAt: '2026-12-29T08:00:00.000Z' }]
+    expect(buildDashboard(data, '2027-01-03').cash!.items.map((i) => i.dueDate)).toEqual(['2027-01-28'])
+  })
+
   it('a manual expense today is subtracted once; one dated before the balance day is already in it', () => {
     const data = scenario()
     const base = { updatedAt: now, description: 'Lidl', categoryId: 'food', source: 'manual' as const, recurringId: null, importHash: null }

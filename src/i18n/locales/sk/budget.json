@@ -53,7 +53,17 @@
       "yearly": "Ročne, mesačne {{amount}}"
     },
     "empty": "Zatiaľ žiadne fixné výdavky.",
-    "total": "Spolu mesačne"
+    "total": "Spolu mesačne",
+    "dueDay": "Deň splatnosti",
+    "dueMonth": "Mesiac splatnosti",
+    "dayOption": "{{day}}.",
+    "dueDayHint": {
+      "monthly": "Deň v mesiaci, keď platba odchádza. Podľa neho ukážeme, čo treba zaplatiť do výplaty.",
+      "yearly": "Deň a mesiac, keď platbu platíš. Podľa neho ukážeme, kedy ju treba zaplatiť."
+    },
+    "dueDayShortMonth": "V kratších mesiacoch rátame s posledným dňom mesiaca.",
+    "dueMonthly": "splatné {{day}}.",
+    "dueYearly": "splatné {{date}}"
   },
   "goals": {
     "reserveName": "Finančná rezerva",
@@ -153,7 +163,8 @@
       "fixed": "Fixné výdavky",
       "savings": "Sporenie",
       "goals": "Ciele a rezerva",
-      "categories": "Kategórie"
+      "categories": "Kategórie",
+      "accounts": "Zostatok na účte a v hotovosti"
     }
   },
   "receipts": {
@@ -179,7 +190,8 @@
     "delete": "Zmazať záznam",
     "deleteConfirm": "Naozaj zmazať tento záznam?",
     "deleteYes": "Áno, zmazať",
-    "deleteNo": "Nie, ponechať"
+    "deleteNo": "Nie, ponechať",
+    "account": "Prišlo na"
   },
   "windfall": {
     "label": "Ako rozdeliť nepravidelný príjem navyše",
@@ -187,5 +199,40 @@
     "allSpending": "všetko na míňanie",
     "allSavings": "všetko do sporenia",
     "hint": "Platí pre sumu nad istý príjem, ktorá zostane po pokrytí fixných výdavkov."
+  },
+  "accounts": {
+    "title": "Účty a hotovosť",
+    "lead": "Zadaj, koľko máš teraz na účte a v hotovosti. Od zostatku odpočítame výdavky a zaplatené fixné výdavky, aby si videl, koľko môžeš minúť do výplaty.",
+    "add": "Pridať účet",
+    "editTitle": "Upraviť účet",
+    "update": "Aktualizovať zostatok",
+    "kind": "Druh",
+    "kinds": {
+      "bank": "Bankový účet",
+      "cash": "Hotovosť"
+    },
+    "defaultName": {
+      "bank": "Bežný účet",
+      "cash": "Peňaženka"
+    },
+    "name": "Názov",
+    "balance": {
+      "bank": "Aktuálny zostatok na účte",
+      "cash": "Koľko máš teraz v hotovosti"
+    },
+    "balanceHint": "Suma práve teraz. Ak si v mínuse, napíš pred sumu mínus, napr. -120.",
+    "balanceHintEdit": "Zostatok zadaný {{date}}. Ulož aktuálnu sumu, výdavky budeme odpočítavať od teraz.",
+    "inUse": "Účet nemôžeš zmazať, sú k nemu priradené výdavky alebo platby.",
+    "empty": "Zatiaľ žiadny účet. Bez zostatku nevieme, či peniaze na účte vystačia do výplaty.",
+    "total": "Spolu",
+    "asOf": "zadané {{date}}",
+    "paid": {
+      "title": "Ktoré platby z tohto obdobia sú už zaplatené?",
+      "lead": "Označené platby sú už v zadanom zostatku, preto ich od neho znova neodpočítame.",
+      "listLabel": "Fixné výdavky splatné v tomto období",
+      "due": "splatné {{date}}",
+      "skip": "Nič nie je zaplatené",
+      "confirm": "Uložiť"
+    }
   }
 }

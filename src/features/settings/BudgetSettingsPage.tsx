@@ -6,6 +6,7 @@ import { DEFAULT_WINDFALL_SAVINGS_PCT } from '../../core/windfall'
 import { useData } from '../../data/store'
 import { Button } from '../../ui/Button'
 import { PageTitle, Section, StatusNote } from '../../ui/primitives'
+import { AccountsEditor } from '../budget/AccountsEditor'
 import { CategoriesEditor } from '../budget/CategoriesEditor'
 import { FixedEditor } from '../budget/FixedEditor'
 import { DEFAULT_SAVINGS_PCT } from '../budget/forms'
@@ -75,6 +76,9 @@ export default function BudgetSettingsPage() {
         {t('settings.back')}
       </Link>
       <PageTitle>{t('settings.title')}</PageTitle>
+      <Section title={t('settings.sections.accounts')}>
+        <AccountsEditor />
+      </Section>
       <Section title={t('settings.sections.income')}>
         <IncomeEditor />
         <div className="mt-6">

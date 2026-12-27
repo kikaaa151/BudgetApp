@@ -1,7 +1,7 @@
 import type { BudgetResult, Suggestion } from '../../core/budget'
 import type { Cents } from '../../core/money'
 import { parseAmount } from '../../core/money'
-import { addDays, type IsoDate } from '../../core/period'
+import { addDays, daysInMonth, type IsoDate } from '../../core/period'
 import { DEFAULT_CATEGORY_KEYS, DEFAULT_CATEGORY_SETUP, type DefaultCategoryKey, type Frequency, type IncomeSource } from '../../core/types'
 import type { CategoryRow, ExpenseRow, RecurringRow } from '../../data/types'
 
@@ -47,6 +47,24 @@ export function validateAmount(raw: string, { allowZero = false }: { allowZero?:
   if (cents === 0 && !allowZero) return fail('amountPositive')
   if (cents > MAX_AMOUNT_CENTS) return fail('amountTooLarge')
   return ok(cents)
+}
+
+export function validateBalance(raw: string): Result<Cents> {
+  const text = raw.trim().replace(/^[−–]/, '-')
+  if (!text) return fail('required')
+  const cents = parseAmount(text)
+  if (cents === null) return fail('amount')
+  if (Math.abs(cents) > MAX_AMOUNT_CENTS) return fail('amountTooLarge')
+  return ok(cents)
+}
+
+export const DUE_DAYS: readonly number[] = Array.from({ length: 31 }, (_, i) => i + 1)
+export const MONTHS: readonly number[] = Array.from({ length: 12 }, (_, i) => i + 1)
+
+/** A day-of-month date usable for formatting a due day ("10. 3."), clamped to the month length. */
+export function dueDateSample(day: number, month: number): IsoDate {
+  const d = Math.min(day, daysInMonth(2000, month))
+  return `2000-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`
 }
 
 export function isIsoDate(value: string): value is IsoDate {

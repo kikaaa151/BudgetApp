@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { monthlyFixed } from '../../core/budget'
 import type { Frequency } from '../../core/types'
@@ -6,8 +6,8 @@ import { useData } from '../../data/store'
 import type { FixedRow } from '../../data/types'
 import { useFormat } from '../../lib/format'
 import { newId } from '../../lib/id'
-import { ChoiceGroup, MoneyField, TextField } from '../../ui/Field'
-import { validateAmount, validateName } from './forms'
+import { ChoiceGroup, MoneyField, SelectField, TextField } from '../../ui/Field'
+import { DUE_DAYS, dueDateSample, MONTHS, validateAmount, validateName } from './forms'
 import { useErrorText, useFormState, useReportDirty } from './hooks'
 import { EntryForm, ListEditor, type EditorProps, type FormSlot } from './ListEditor'
 
@@ -22,10 +22,14 @@ function FixedForm({ item, close, onDirty }: FormSlot<FixedRow>) {
     name: item?.name ?? '',
     amount: item ? f.amountInput(item.amountCents) : '',
     frequency: item?.frequency ?? ('monthly' as Frequency),
+    dueDay: String(item?.dueDay ?? 1),
+    dueMonth: String(item?.dueMonth ?? 1),
   })
   useReportDirty(onDirty, form.dirty)
   const groupName = useId()
   const frequency = form.values.frequency
+  const dueDay = Number(form.values.dueDay)
+  const monthName = useMemo(() => new Intl.DateTimeFormat(f.locale, { month: 'long', timeZone: 'UTC' }), [f.locale])
 
   const submit = () => {
     const name = validateName(form.values.name)
@@ -35,7 +39,14 @@ function FixedForm({ item, close, onDirty }: FormSlot<FixedRow>) {
       return
     }
     void form.run(async () => {
-      await save('fixed_expenses', { id: item?.id ?? newId(), name: name.value, amountCents: amount.value, frequency })
+      await save('fixed_expenses', {
+        id: item?.id ?? newId(),
+        name: name.value,
+        amountCents: amount.value,
+        frequency,
+        dueDay,
+        dueMonth: frequency === 'yearly' ? Number(form.values.dueMonth) : null,
+      })
       close()
     })
   }
@@ -72,6 +83,21 @@ function FixedForm({ item, close, onDirty }: FormSlot<FixedRow>) {
         error={errorText(form.errors.amount)}
         {...form.bind('amount')}
       />
+      <div className={frequency === 'yearly' ? 'grid gap-4 sm:grid-cols-2' : 'grid'}>
+        <SelectField
+          label={t('fixed.dueDay')}
+          hint={dueDay >= 29 ? t('fixed.dueDayShortMonth') : t(`fixed.dueDayHint.${frequency}`)}
+          options={DUE_DAYS.map((d) => ({ value: String(d), label: t('fixed.dayOption', { day: d }) }))}
+          {...form.bind('dueDay')}
+        />
+        {frequency === 'yearly' ? (
+          <SelectField
+            label={t('fixed.dueMonth')}
+            options={MONTHS.map((m) => ({ value: String(m), label: monthName.format(new Date(Date.UTC(2000, m - 1, 1))) }))}
+            {...form.bind('dueMonth')}
+          />
+        ) : null}
+      </div>
     </EntryForm>
   )
 }
@@ -92,10 +118,14 @@ export function FixedEditor(props: EditorProps) {
       footer={items.length ? { label: t('fixed.total'), amount: f.money(monthlyFixed(items)) } : undefined}
       renderRow={(x) => ({
         title: x.name,
-        meta:
+        meta: [
           x.frequency === 'yearly'
             ? t('fixed.meta.yearly', { amount: f.money(Math.ceil(x.amountCents / 12)) })
             : t('common:frequency.monthly'),
+          x.frequency === 'yearly' && x.dueMonth
+            ? t('fixed.dueYearly', { date: f.dayMonth(dueDateSample(x.dueDay, x.dueMonth)).replace(/ /g, '\u00a0') })
+            : t('fixed.dueMonthly', { day: x.dueDay }),
+        ].join(' · '),
         amount: f.money(x.amountCents),
       })}
       renderForm={(slot) => <FixedForm {...slot} />}

@@ -64,5 +64,28 @@
     "all": "Alle",
     "empty": "Noch keine Ausgaben.",
     "emptyHint": "Füge deine erste Ausgabe hinzu, und die Limits werden sofort neu berechnet."
+  },
+  "cash": {
+    "shortfall": "Auf dem Konto sind {{balance}}, bis zum Zahltag sind noch {{unpaid}} zu zahlen. Es fehlen {{shortfall}}.",
+    "shortfallPaid": "Auf dem Konto sind {{balance}}. Bis zum Zahltag fehlen {{shortfall}}.",
+    "limited": "Begrenzt durch den Kontostand ({{balance}}).",
+    "enterBalance": "Kontostand eingeben"
+  },
+  "payments": {
+    "title": "Zahlungen bis zum Zahltag",
+    "edit": "Bearbeiten",
+    "empty": "Bis zum Zahltag sind keine Fixkosten fällig.",
+    "emptyHint": "Fixkosten, die in diesem Zeitraum fällig sind, erscheinen hier.",
+    "listLabel": "Bis zum Zahltag fällige Fixkosten",
+    "due": "fällig am {{date}}",
+    "overdue": "überfällig",
+    "paid": "Bezahlt",
+    "paidFor": "Bezahlt: {{name}}",
+    "unpaidTotal": "Offen gesamt",
+    "allPaid": "Alle Zahlungen bis zum Zahltag sind bezahlt.",
+    "pickTitle": "Bezahlt: {{name}}",
+    "pickLead": "{{amount}}, fällig am {{date}}.",
+    "paidFrom": "Bezahlt von",
+    "markPaid": "Als bezahlt markieren"
   }
 }

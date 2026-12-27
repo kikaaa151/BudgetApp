@@ -68,5 +68,28 @@
     "all": "Všetky",
     "empty": "Zatiaľ žiadne výdavky.",
     "emptyHint": "Pridaj prvý výdavok a limity sa hneď prepočítajú."
+  },
+  "cash": {
+    "shortfall": "Na účte je {{balance}}, do výplaty treba zaplatiť ešte {{unpaid}}. Chýba {{shortfall}}.",
+    "shortfallPaid": "Na účte je {{balance}}. Do výplaty chýba {{shortfall}}.",
+    "limited": "Obmedzené zostatkom na účte ({{balance}}).",
+    "enterBalance": "Zadať zostatok na účte"
+  },
+  "payments": {
+    "title": "Platby do výplaty",
+    "edit": "Upraviť",
+    "empty": "Do výplaty nemáš žiadne fixné platby.",
+    "emptyHint": "Fixné výdavky so splatnosťou v tomto období sa ukážu tu.",
+    "listLabel": "Fixné platby splatné do výplaty",
+    "due": "splatné {{date}}",
+    "overdue": "po splatnosti",
+    "paid": "Zaplatené",
+    "paidFor": "Zaplatené: {{name}}",
+    "unpaidTotal": "Nezaplatené spolu",
+    "allPaid": "Všetky platby do výplaty sú zaplatené.",
+    "pickTitle": "Zaplatené: {{name}}",
+    "pickLead": "{{amount}}, splatné {{date}}.",
+    "paidFrom": "Zaplatené z",
+    "markPaid": "Označiť ako zaplatené"
   }
 }

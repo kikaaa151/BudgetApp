@@ -8,6 +8,7 @@ import { useCategoryName } from '../../lib/categories'
 import { useFormat, type Formatters } from '../../lib/format'
 import { AddExpenseButton, useExpenseDialog } from '../expenses/expenseDialogContext'
 import { EmptyState, ProgressBar, Section, StatusNote } from '../../ui/primitives'
+import { DuePayments } from './DuePayments'
 
 const MOBILE_EXTRA = 3
 const RECENT_MOBILE = 3
@@ -64,6 +65,7 @@ export default function DashboardPage() {
   const hiddenCount = categories.length - visible.size
 
   const nextPayday = addDays(d.period.end, 1)
+  const cash = d.cash?.forecast ?? null
   const b = d.budget
   const complete = d.trend.slice(0, -1).filter((p) => p.spentCents > 0)
   const current = d.trend.at(-1)
@@ -79,14 +81,34 @@ export default function DashboardPage() {
   ).filter(([, cents]) => cents > 0)
 
   return (
-    <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_auto_auto_auto_1fr] lg:gap-x-16">
+    <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_auto_auto_auto_auto_1fr] lg:gap-x-16">
       <div className="order-1 flex items-end justify-between gap-4 pt-2 pb-6 lg:col-span-2 lg:row-start-1">
         <div>
           <h1 className="text-sm font-medium text-muted">{t('todayTitle')}</h1>
-          <p className="my-1 text-xl font-semibold num">{f.money(d.pace.dailyCents)}</p>
+          <p className="my-1 text-xl font-semibold num">{f.money(d.todayCents)}</p>
           <p className="text-sm text-muted">
             {t('meta', { count: d.pace.daysLeft, date: f.dayMonth(nextPayday) })}
           </p>
+          {cash && cash.shortfallCents > 0 ? (
+            <StatusNote tone="danger" className="mt-2">
+              {cash.unpaidFixedCents > 0
+                ? t('cash.shortfall', {
+                    balance: f.signedMoney(cash.balanceCents),
+                    unpaid: f.money(cash.unpaidFixedCents),
+                    shortfall: f.money(cash.shortfallCents),
+                  })
+                : t('cash.shortfallPaid', { balance: f.signedMoney(cash.balanceCents), shortfall: f.money(cash.shortfallCents) })}
+            </StatusNote>
+          ) : cash && cash.dailyCents < d.pace.dailyCents ? (
+            <StatusNote tone="info" className="mt-2">
+              {t('cash.limited', { balance: f.signedMoney(cash.balanceCents) })}
+            </StatusNote>
+          ) : null}
+          {!cash ? (
+            <Link to="/settings/budget" className="mt-1 inline-flex min-h-11 items-center text-sm font-medium text-accent">
+              {t('cash.enterBalance')}
+            </Link>
+          ) : null}
           {d.pace.uncoveredOverspendCents > 0 ? (
             <StatusNote tone="danger" className="mt-2">
               {t('uncovered', { amount: f.money(d.pace.uncoveredOverspendCents) })}
@@ -114,7 +136,7 @@ export default function DashboardPage() {
 
       <Section
         title={t('categories.title')}
-        className="order-2 lg:col-start-1 lg:row-span-4 lg:row-start-2"
+        className="order-2 lg:col-start-1 lg:row-span-5 lg:row-start-2"
         action={
           <Link to="/settings/budget" className="inline-flex min-h-11 items-center text-sm font-medium text-accent">
             {t('categories.edit')}
@@ -158,9 +180,11 @@ export default function DashboardPage() {
         ) : null}
       </Section>
 
+      <DuePayments d={d} className="order-3 lg:col-start-2 lg:row-start-2" />
+
       <Section
         title={t('recent.title')}
-        className="order-3 lg:col-start-2 lg:row-start-4"
+        className="order-4 lg:col-start-2 lg:row-start-5"
         action={
           <Link to="/expenses" className="inline-flex min-h-11 items-center text-sm font-medium text-accent">
             {t('recent.all')}
@@ -193,7 +217,7 @@ export default function DashboardPage() {
         )}
       </Section>
 
-      <Section title={t('savings.title')} className="order-4 lg:col-start-2 lg:row-start-2">
+      <Section title={t('savings.title')} className="order-5 lg:col-start-2 lg:row-start-3">
         <dl className="grid grid-cols-[1fr_auto] gap-y-1 border-b border-line pb-3 text-sm">
           <dt>{t('savings.income')}</dt>
           <dd className="pl-3 text-right num">{f.money(b.incomeCents)}</dd>
@@ -285,7 +309,7 @@ export default function DashboardPage() {
         )}
       </Section>
 
-      <Section title={t('trend.title')} className="order-5 lg:col-start-2 lg:row-start-3">
+      <Section title={t('trend.title')} className="order-6 lg:col-start-2 lg:row-start-4">
         {current ? (
           <>
             <p className="text-sm text-muted">

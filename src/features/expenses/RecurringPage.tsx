@@ -1,4 +1,4 @@
-import { ArrowLeft, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, Plus, Trash2, TriangleAlert } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -16,6 +16,7 @@ import { EmptyState, ErrorState, LoadingState, PageTitle, StatusNote } from '../
 import {
   MAX_DESCRIPTION,
   maxExpenseDate,
+  overlappingFixed,
   recurringState,
   resolveOccurrences,
   validateAmount,
@@ -54,6 +55,8 @@ function RecurringDialog({ rule, onClose }: { rule: RecurringRow | null; onClose
 
   const errors = validateRecurring(draft, today)
   const shown = submitted ? errors : {}
+  const draftAmount = validateAmount(draft.amount).cents
+  const overlap = draftAmount === undefined ? undefined : overlappingFixed({ description: draft.description, amountCents: draftAmount }, data.fixed_expenses)
   const set = <K extends keyof RecurringDraft>(key: K, v: RecurringDraft[K]) => setDraft((d) => ({ ...d, [key]: v }))
 
   async function onSubmit(e: FormEvent) {
@@ -138,6 +141,7 @@ function RecurringDialog({ rule, onClose }: { rule: RecurringRow | null; onClose
             onChange={(e) => set('description', e.target.value)}
             error={errorText(shown.description)}
           />
+          {overlap ? <StatusNote tone="warning">{t('recurring.overlapsFixed', { name: overlap.name })}</StatusNote> : null}
           <SelectField
             label={t('recurring.form.category')}
             name="categoryId"
@@ -268,6 +272,7 @@ export default function RecurringPage() {
         <ul className="divide-y divide-line border-y border-line" aria-label={t('recurring.listLabel')}>
           {rules.map((r) => {
             const state = recurringState(r)
+            const overlap = overlappingFixed(r, data.fixed_expenses)
             return (
               <li key={r.id}>
                 <button
@@ -287,6 +292,12 @@ export default function RecurringPage() {
                       {state.kind === 'next' ? t('recurring.next', { date: f.date(state.date) }) : t(`recurring.${state.kind}`)}
                     </span>
                   </span>
+                  {overlap && r.active ? (
+                    <span className="col-span-2 mt-1 flex items-start gap-1.5 text-sm text-warn">
+                      <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+                      <span>{t('recurring.overlapsFixed', { name: overlap.name })}</span>
+                    </span>
+                  ) : null}
                 </button>
               </li>
             )

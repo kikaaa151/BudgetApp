@@ -7,6 +7,7 @@ import {
   incomeFields,
   incomeType,
   validateAmount,
+  validateBalance,
   validateName,
   validateNote,
   validateReceiptDate,
@@ -45,6 +46,19 @@ describe('validateName', () => {
     expect(validateName('   ')).toEqual({ ok: false, error: 'required' })
     expect(validateName('a'.repeat(100)).ok).toBe(true)
     expect(validateName('a'.repeat(101))).toEqual({ ok: false, error: 'tooLong' })
+  })
+})
+
+describe('validateBalance', () => {
+  it('accepts zero and a leading minus (also the typographic one)', () => {
+    expect(validateBalance('0')).toEqual({ ok: true, value: 0 })
+    expect(validateBalance('-120,50')).toEqual({ ok: true, value: -12_050 })
+    expect(validateBalance('−1 200')).toEqual({ ok: true, value: -120_000 })
+  })
+  it('rejects empty, invalid and too large balances', () => {
+    expect(validateBalance(' ')).toEqual({ ok: false, error: 'required' })
+    expect(validateBalance('abc')).toEqual({ ok: false, error: 'amount' })
+    expect(validateBalance('-2000000')).toEqual({ ok: false, error: 'amountTooLarge' })
   })
 })
 

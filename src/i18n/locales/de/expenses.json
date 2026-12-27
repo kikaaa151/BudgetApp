@@ -61,7 +61,8 @@
     "delete": "Ausgabe löschen",
     "deleteConfirm": "Diese Ausgabe wirklich löschen? Das lässt sich nicht rückgängig machen.",
     "deleteYes": "Ja, löschen",
-    "deleteNo": "Behalten"
+    "deleteNo": "Behalten",
+    "account": "Bezahlt von"
   },
   "recurring": {
     "title": "Dauerzahlungen",
@@ -99,6 +100,7 @@
       "deleteConfirm": "Diese Dauerzahlung löschen? Bereits hinzugefügte Ausgaben bleiben erhalten.",
       "deleteYes": "Ja, löschen",
       "deleteNo": "Behalten"
-    }
+    },
+    "overlapsFixed": "Gleicher Betrag wie die Fixkosten {{name}}, das wird womöglich doppelt gezählt. Fixkosten sind schon im Budget, nutze wiederkehrende Zahlungen nur für laufende Ausgaben."
   }
 }

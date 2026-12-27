@@ -73,7 +73,10 @@
     "selected_one": "{{count}} Ausgabe ausgewählt, {{amount}}",
     "selected_other": "{{count}} Ausgaben ausgewählt, {{amount}}",
     "nothingSelected": "Wähle mindestens eine Ausgabe aus, die du hinzufügen möchtest.",
-    "noCandidates": "Die Datei enthält keine Ausgaben zum Importieren. Prüfe die Spaltenzuordnung in Schritt 2."
+    "noCandidates": "Die Datei enthält keine Ausgaben zum Importieren. Prüfe die Spaltenzuordnung in Schritt 2.",
+    "fixed": "Fixkosten",
+    "fixedPayment": "Zahlung für {{name}} – als bezahlt markieren",
+    "alreadyPaid": "Die Zahlung für {{name}} ist schon als bezahlt markiert, daher nicht ausgewählt."
   },
   "confirm": {
     "intro_one": "Ich füge {{count}} Ausgabe über {{amount}} hinzu.",
@@ -82,13 +85,21 @@
     "byCategory": "Nach Kategorien",
     "learn": "Kategorien, die du geändert hast, merke ich mir für künftige Ausgaben.",
     "submit_one": "{{count}} Ausgabe importieren",
-    "submit_other": "{{count}} Ausgaben importieren"
+    "submit_other": "{{count}} Ausgaben importieren",
+    "account": "Kontoauszug von",
+    "paymentsTitle": "Fixkosten, die ich als bezahlt markiere",
+    "payments_one": "Ich markiere {{count}} Fixzahlung als bezahlt ({{amount}}).",
+    "payments_other": "Ich markiere {{count}} Fixzahlungen als bezahlt ({{amount}})."
   },
   "done": {
     "title_one": "Fertig, ich habe {{count}} Ausgabe hinzugefügt.",
     "title_other": "Fertig, ich habe {{count}} Ausgaben hinzugefügt.",
     "hint": "Die Kategorielimits sind bereits neu berechnet.",
     "show": "Ausgaben anzeigen",
-    "another": "Weitere Datei importieren"
+    "another": "Weitere Datei importieren",
+    "payments_one": "{{count}} Fixzahlung ist als bezahlt markiert.",
+    "payments_other": "{{count}} Fixzahlungen sind als bezahlt markiert.",
+    "paymentsOnly_one": "Fertig, {{count}} Fixzahlung ist als bezahlt markiert.",
+    "paymentsOnly_other": "Fertig, {{count}} Fixzahlungen sind als bezahlt markiert."
   }
 }

@@ -77,7 +77,10 @@
     "selected_many": "Vybraného {{count}} výdavku za {{amount}}",
     "selected_other": "Vybraných {{count}} výdavkov za {{amount}}",
     "nothingSelected": "Vyber aspoň jeden výdavok, ktorý chceš pridať.",
-    "noCandidates": "V súbore nie sú žiadne výdavky na import. Skontroluj priradenie stĺpcov v kroku 2."
+    "noCandidates": "V súbore nie sú žiadne výdavky na import. Skontroluj priradenie stĺpcov v kroku 2.",
+    "fixed": "Fixné platby",
+    "fixedPayment": "Platba za {{name}} – označiť ako zaplatené",
+    "alreadyPaid": "Platba za {{name}} už je označená ako zaplatená, preto ju nevyberám."
   },
   "confirm": {
     "intro_one": "Pridám {{count}} výdavok v sume {{amount}}.",
@@ -90,7 +93,13 @@
     "submit_one": "Importovať {{count}} výdavok",
     "submit_few": "Importovať {{count}} výdavky",
     "submit_many": "Importovať {{count}} výdavku",
-    "submit_other": "Importovať {{count}} výdavkov"
+    "submit_other": "Importovať {{count}} výdavkov",
+    "account": "Výpis z účtu",
+    "paymentsTitle": "Fixné výdavky označím ako zaplatené",
+    "payments_one": "Označím {{count}} fixnú platbu ako zaplatenú ({{amount}}).",
+    "payments_few": "Označím {{count}} fixné platby ako zaplatené ({{amount}}).",
+    "payments_many": "Označím {{count}} fixnej platby ako zaplatené ({{amount}}).",
+    "payments_other": "Označím {{count}} fixných platieb ako zaplatené ({{amount}})."
   },
   "done": {
     "title_one": "Hotovo, pridal som {{count}} výdavok.",
@@ -99,6 +108,14 @@
     "title_other": "Hotovo, pridal som {{count}} výdavkov.",
     "hint": "Limity kategórií sú už prepočítané.",
     "show": "Zobraziť výdavky",
-    "another": "Importovať ďalší súbor"
+    "another": "Importovať ďalší súbor",
+    "payments_one": "{{count}} fixná platba je označená ako zaplatená.",
+    "payments_few": "{{count}} fixné platby sú označené ako zaplatené.",
+    "payments_many": "{{count}} fixnej platby je označených ako zaplatené.",
+    "payments_other": "{{count}} fixných platieb je označených ako zaplatené.",
+    "paymentsOnly_one": "Hotovo, {{count}} fixná platba je označená ako zaplatená.",
+    "paymentsOnly_few": "Hotovo, {{count}} fixné platby sú označené ako zaplatené.",
+    "paymentsOnly_many": "Hotovo, {{count}} fixnej platby je označených ako zaplatené.",
+    "paymentsOnly_other": "Hotovo, {{count}} fixných platieb je označených ako zaplatené."
   }
 }

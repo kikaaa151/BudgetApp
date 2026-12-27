@@ -99,6 +99,17 @@ export function foldText(text: string): string {
     .trim()
 }
 
+const longWords = (text: string) => foldText(text).split(/[^a-z0-9]+/).filter((w) => w.length >= 4)
+
+/** A fixed expense the recurring rule probably duplicates: same amount and a shared word of 4+ letters. */
+export function overlappingFixed<F extends { name: string; amountCents: Cents }>(
+  rule: { description: string; amountCents: Cents },
+  fixed: readonly F[],
+): F | undefined {
+  const words = new Set(longWords(rule.description))
+  return fixed.find((x) => x.amountCents === rule.amountCents && longWords(x.name).some((w) => words.has(w)))
+}
+
 export interface ExpenseFilter {
   period: Period
   categoryId: string

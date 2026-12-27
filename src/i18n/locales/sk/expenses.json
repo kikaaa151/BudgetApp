@@ -63,7 +63,8 @@
     "delete": "Zmazať výdavok",
     "deleteConfirm": "Naozaj zmazať tento výdavok? Nedá sa to vrátiť.",
     "deleteYes": "Áno, zmazať",
-    "deleteNo": "Nechať"
+    "deleteNo": "Nechať",
+    "account": "Zaplatené z"
   },
   "recurring": {
     "title": "Opakované platby",
@@ -101,6 +102,7 @@
       "deleteConfirm": "Zmazať túto opakovanú platbu? Už pridané výdavky ostanú.",
       "deleteYes": "Áno, zmazať",
       "deleteNo": "Nechať"
-    }
+    },
+    "overlapsFixed": "Rovnaká suma ako fixný výdavok {{name}}, môže sa rátať dvakrát. Fixné výdavky už sú v rozpočte, opakované platby používaj len na bežné míňanie."
   }
 }
