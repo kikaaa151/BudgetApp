@@ -5,7 +5,8 @@
     "theme": "Farebný režim",
     "system": "Podľa systému",
     "light": "Svetlý",
-    "dark": "Tmavý"
+    "dark": "Tmavý",
+    "darkMode": "Tmavý režim"
   },
   "language": {
     "saveError": "Jazyk sa zmenil, ale nepodarilo sa ho uložiť do profilu. Skús to znova."
@@ -121,6 +122,7 @@
   "groups": {
     "money": "Peniaze",
     "expenses": "Výdavky",
+    "look": "Vzhľad",
     "app": "Appka"
   },
   "rows": {

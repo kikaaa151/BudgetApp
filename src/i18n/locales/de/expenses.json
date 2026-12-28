@@ -9,7 +9,19 @@
     "spent": "Ausgegeben im Zeitraum",
     "count_one": "{{count}} Ausgabe",
     "count_other": "{{count}} Ausgaben",
-    "filtered": "Laut Filter {{amount}} ({{count}})"
+    "filtered": "Laut Filter {{amount}} ({{count}})",
+    "label": "Zeitraum {{range}}",
+    "yearLabel": "Jahr {{year}}",
+    "perDay": "durchschnittlich {{amount}} pro Tag",
+    "previousYear": "Vorheriges Jahr",
+    "nextYear": "Nächstes Jahr"
+  },
+  "segment": {
+    "label": "Zeitraum",
+    "current": "Dieser Zeitraum",
+    "previous": "Letzter",
+    "year": "Ganzes Jahr",
+    "older": "Früher"
   },
   "filters": {
     "label": "Filter",

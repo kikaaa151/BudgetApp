@@ -5,7 +5,8 @@
     "theme": "Color mode",
     "system": "System",
     "light": "Light",
-    "dark": "Dark"
+    "dark": "Dark",
+    "darkMode": "Dark mode"
   },
   "language": {
     "saveError": "The language changed, but it couldn't be saved to your profile. Try again."
@@ -119,6 +120,7 @@
   "groups": {
     "money": "Money",
     "expenses": "Expenses",
+    "look": "Appearance",
     "app": "App"
   },
   "rows": {

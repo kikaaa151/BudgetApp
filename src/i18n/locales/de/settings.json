@@ -5,7 +5,8 @@
     "theme": "Farbmodus",
     "system": "Wie System",
     "light": "Hell",
-    "dark": "Dunkel"
+    "dark": "Dunkel",
+    "darkMode": "Dunkelmodus"
   },
   "language": {
     "saveError": "Die Sprache wurde geändert, konnte aber nicht im Profil gespeichert werden. Versuch es erneut."
@@ -119,6 +120,7 @@
   "groups": {
     "money": "Geld",
     "expenses": "Ausgaben",
+    "look": "Darstellung",
     "app": "App"
   },
   "rows": {

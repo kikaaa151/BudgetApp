@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="sk" data-theme="dark" data-accent="lime">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Osobný rozpočet: koľko môžeš dnes minúť podľa príjmu a sporenia." />
+    <meta name="theme-color" content="#0a1a11" />
+    <base href="/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Rozpočet</title>
+    <script>
+      try {
+        var r = document.documentElement
+        var t = localStorage.getItem('budgetapp.theme') || 'system'
+        var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        r.classList.toggle('dark', dark)
+        r.dataset.theme = dark ? 'dark' : 'light'
+        r.dataset.accent = localStorage.getItem('budgetapp.accent') || 'lime'
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0a1a11' : '#e9f0df')
+        var l = localStorage.getItem('budgetapp.language')
+        if (l) r.lang = l
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+    <noscript>Rozpočet potrebuje JavaScript.</noscript>
+  </body>
+</html>

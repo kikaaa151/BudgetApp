@@ -95,5 +95,11 @@
     "paidListLabel": "Bezahlte Zahlungen",
     "balance": "Kontostand {{amount}}",
     "savingsBalance": "Sparkonto {{amount}}"
+  },
+  "chips": {
+    "left": "Bis zum Zahltag",
+    "leftTitle": "Bis zum Zahltag bleiben {{remaining}} von {{total}}",
+    "balance": "Auf dem Konto",
+    "savings": "Sparkonto"
   }
 }

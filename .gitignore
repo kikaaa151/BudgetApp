@@ -32,3 +32,8 @@ supabase/functions/.env
 playwright-report/
 test-results/
 docs/screenshots/agent-*/
+
+# Angular
+.angular/
+out-tsc/
+src/environments/env.generated.ts

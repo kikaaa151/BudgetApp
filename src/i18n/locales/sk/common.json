@@ -22,7 +22,8 @@
     "showMore_many": "Zobraziť ďalších ({{count}})",
     "showMore_other": "Zobraziť ďalších ({{count}})",
     "showLess": "Skryť",
-    "undo": "Vrátiť späť"
+    "undo": "Vrátiť späť",
+    "add": "Pridať"
   },
   "states": {
     "loading": "Načítavam…",
@@ -112,5 +113,18 @@
     "light": "Svetlý",
     "dark": "Tmavý",
     "toggle": "Farebný režim: {{mode}}. Prepnúť na: {{next}}"
+  },
+  "accent": {
+    "label": "Farba akcentu",
+    "cycle": "Farba akcentu: {{name}}. Zmeniť",
+    "lime": "Limetková",
+    "sky": "Modrá",
+    "coral": "Koralová",
+    "amber": "Jantárová",
+    "mint": "Mätová"
+  },
+  "placeholder": {
+    "title": "Pripravujeme",
+    "body": "Táto obrazovka sa práve prerába do nového vzhľadu."
   }
 }

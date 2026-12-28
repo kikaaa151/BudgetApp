@@ -1,7 +1,9 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { env } from '../environments/env'
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined
+const url = env.supabaseUrl || undefined
+const publishableKey = env.supabasePublishableKey || undefined
+const BASE_URL = env.baseHref
 
 export const isCloudConfigured = Boolean(url && publishableKey)
 
@@ -29,13 +31,13 @@ export const supabase: SupabaseClient | null = isCloudConfigured
 
 /** Where OAuth and e-mail links return to: the app root (HashRouter), optionally with a flow flag. */
 export function redirectUrl(flow?: 'recovery'): string {
-  const base = `${window.location.origin}${import.meta.env.BASE_URL}`
+  const base = `${window.location.origin}${BASE_URL}`
   return flow ? `${base}?flow=${flow}` : base
 }
 
 /** Drops auth query parameters and fragments, leaving `BASE_URL#route`. */
 export function cleanAuthUrl(route: string): void {
-  window.history.replaceState(null, '', `${import.meta.env.BASE_URL}#${route}`)
+  window.history.replaceState(null, '', `${BASE_URL}#${route}`)
 }
 
 export interface ProviderSettings {

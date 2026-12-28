@@ -68,15 +68,15 @@ Na testovacej sade sa appka opýta v 24,5 % prípadov, 6 zo 139 popisov zaradí 
 
 | | verzia |
 |---|---|
-| React, Vite, TypeScript (strict) | 19.3, 8.4, 7.1 |
+| Angular (standalone, signals, zoneless), TypeScript (strict) | 22.3, 6.0 |
 | Tailwind CSS | 4.3 |
-| react-router (HashRouter), i18next | 8.5, 27 |
-| vite-plugin-pwa, idb | 2.0, 8 |
+| Angular Router (hash routing, View Transitions), i18next | 22.3, 27 |
+| @angular/service-worker, idb | 22.3, 8 |
 | Vitest, Playwright | 5.1, 1.66 |
 | Supabase CLI, supabase-js | 3.8, 2.121 |
 | WebLLM (voliteľné) | 0.2.89, model Qwen2.5-0.5B-Instruct q4f16 (276 MB) |
 
-Font IBM Plex Sans je súčasťou balíka (žiadne volanie na Google Fonts), ikony Lucide.
+Font Manrope je súčasťou balíka (žiadne volanie na Google Fonts), ikony Lucide. Dizajn: tmavozelený a svetlý režim, 5 farieb akcentu, animácie iba cez transform/opacity, pri `prefers-reduced-motion` vypnuté.
 
 ## Lokálny vývoj
 
@@ -84,7 +84,7 @@ Požiadavky: Node.js 26 (LTS), npm 11.
 
 ```bash
 npm ci
-npm run dev          # http://localhost:5173/BudgetApp/
+npm start            # http://localhost:4200/BudgetApp/
 ```
 
 | skript | čo robí |
@@ -92,9 +92,9 @@ npm run dev          # http://localhost:5173/BudgetApp/
 | `npm test` | unit testy (Vitest) |
 | `npm run test:e2e` | E2E: onboarding → prehľad → pridanie výdavku, záloha, registrácia a synchronizácia proti mocku Supabase (mobil aj desktop) |
 | `npm run typecheck` / `npm run lint` | TypeScript, oxlint |
-| `npm run build` | produkčný build do `dist/` |
-| `npm run audit:ui` | screenshoty 375/1440 px, svetlý/tmavý, kontrola kontrastu ≥ 4,5:1, písma ≥ 12 px, dotykových plôch ≥ 44 px, labelov a pretečenia (potrebuje bežiaci `npm run dev`) |
-| `node scripts/audit-auth.mjs` | rovnaký audit pre prihlásenie, registráciu, zabudnuté a nové heslo (potrebuje `npm run dev` s `.env.local`) |
+| `npm run build` | produkčný build do `dist/browser/` |
+| `npm run audit:ui` | screenshoty 375/1440 px, svetlý/tmavý, kontrola kontrastu ≥ 4,5:1, písma ≥ 12 px, dotykových plôch ≥ 44 px, labelov a pretečenia (potrebuje `npm run build` a `node scripts/serve-dist.mjs 4173`, spusti s `APP_URL=http://localhost:4173/BudgetApp/`) |
+| `node scripts/audit-auth.mjs` | rovnaký audit pre prihlásenie, registráciu, zabudnuté a nové heslo (rovnako ako `audit:ui`) |
 | `npm run icons` | vygeneruje PWA ikony z `public/favicon.svg` |
 | `npm run eval:classifier` | presnosť klasifikátora na odloženej testovacej sade |
 
@@ -118,7 +118,7 @@ Prístup k dátam ide cez rozhranie `Repository` ([src/data/repository.ts](src/d
 
 Nastavenie v Supabase dashboarde:
 
-1. **Authentication → URL Configuration:** Site URL `https://kikaaa151.github.io/BudgetApp/`, Redirect URLs `https://kikaaa151.github.io/BudgetApp/**` a pre vývoj `http://localhost:5173/BudgetApp/**`.
+1. **Authentication → URL Configuration:** Site URL `https://kikaaa151.github.io/BudgetApp/`, Redirect URLs `https://kikaaa151.github.io/BudgetApp/**` a pre vývoj `http://localhost:4200/BudgetApp/**`.
 2. **Authentication → Sign In / Providers:** zapnúť Email (potvrdzovanie e-mailu podľa potreby), GitHub a Google s vlastným Client ID/Secret; callback URL poskytovateľa je `https://<ref>.supabase.co/auth/v1/callback`. Kým poskytovateľ nie je zapnutý, appka zobrazí „Prihlásenie cez GitHub ešte nie je zapnuté“.
 3. Minimálna dĺžka hesla 8 znakov (rovnaká ako v appke).
 4. Vstavaný e-mail posiela iba 2 e-maily za hodinu – na reálne použitie nastav vlastné SMTP.

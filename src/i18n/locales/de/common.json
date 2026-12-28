@@ -20,7 +20,8 @@
     "showMore_one": "{{count}} weitere anzeigen",
     "showMore_other": "{{count}} weitere anzeigen",
     "showLess": "Weniger anzeigen",
-    "undo": "Rückgängig"
+    "undo": "Rückgängig",
+    "add": "Hinzufügen"
   },
   "states": {
     "loading": "Wird geladen…",
@@ -106,5 +107,18 @@
     "light": "Hell",
     "dark": "Dunkel",
     "toggle": "Farbmodus: {{mode}}. Wechseln zu: {{next}}"
+  },
+  "accent": {
+    "label": "Akzentfarbe",
+    "cycle": "Akzentfarbe: {{name}}. Ändern",
+    "lime": "Limette",
+    "sky": "Blau",
+    "coral": "Koralle",
+    "amber": "Bernstein",
+    "mint": "Minze"
+  },
+  "placeholder": {
+    "title": "In Vorbereitung",
+    "body": "Dieser Bildschirm wird gerade im neuen Design umgesetzt."
   }
 }

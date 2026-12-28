@@ -83,6 +83,8 @@
       "title": "More natural answers (optional)",
       "description": "With your consent, a small language model (~{{mb}} MB) is downloaded to your browser once. It only rephrases the answers and never calculates or changes any data.",
       "download": "Download model (~{{mb}} MB)",
+      "consentTitle": "Download the language model?",
+      "consentConfirm": "I agree, download",
       "cancel": "Cancel",
       "downloading": "Downloading model… {{pct}}%",
       "ready": "The model is ready. Answers will sound more natural.",

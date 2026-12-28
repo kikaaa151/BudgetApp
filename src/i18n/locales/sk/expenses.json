@@ -11,7 +11,19 @@
     "count_few": "{{count}} výdavky",
     "count_many": "{{count}} výdavku",
     "count_other": "{{count}} výdavkov",
-    "filtered": "Podľa filtra {{amount}} ({{count}})"
+    "filtered": "Podľa filtra {{amount}} ({{count}})",
+    "label": "Obdobie {{range}}",
+    "yearLabel": "Rok {{year}}",
+    "perDay": "priemerne {{amount}} denne",
+    "previousYear": "Predchádzajúci rok",
+    "nextYear": "Nasledujúci rok"
+  },
+  "segment": {
+    "label": "Obdobie",
+    "current": "Toto obdobie",
+    "previous": "Minulé",
+    "year": "Celý rok",
+    "older": "Staršie"
   },
   "filters": {
     "label": "Filtre",

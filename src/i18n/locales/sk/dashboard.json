@@ -99,5 +99,11 @@
     "paidListLabel": "Zaplatené platby",
     "balance": "Na účte {{amount}}",
     "savingsBalance": "Na sporiacom účte {{amount}}"
+  },
+  "chips": {
+    "left": "Do výplaty",
+    "leftTitle": "Do výplaty zostáva {{remaining}} z {{total}}",
+    "balance": "Na účte",
+    "savings": "Sporiaci"
   }
 }

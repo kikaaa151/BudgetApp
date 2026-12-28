@@ -15,7 +15,9 @@ test('backup: export JSON, change data, restore the backup', async ({ page }) =>
   const add = page.getByRole('dialog')
   await add.getByLabel('Suma').fill('99,99')
   await add.getByLabel('Popis').fill('Výdavok, ktorý obnova zmaže')
-  await add.getByRole('radio', { name: 'Iné' }).check()
+  const other = add.getByRole('radio', { name: 'Iné' })
+  await other.click()
+  await expect(other).toBeChecked()
   await add.getByRole('button', { name: 'Pridať výdavok' }).click()
   await expect(page.getByText('Výdavok, ktorý obnova zmaže')).toBeVisible()
 

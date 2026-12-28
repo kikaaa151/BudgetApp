@@ -1,0 +1,16 @@
+{
+  "name": "Rozpočet",
+  "short_name": "Rozpočet",
+  "description": "Koľko môžeš dnes minúť podľa príjmu, fixných výdavkov a sporenia.",
+  "lang": "sk",
+  "start_url": "/BudgetApp/",
+  "scope": "/BudgetApp/",
+  "display": "standalone",
+  "background_color": "#0a1a11",
+  "theme_color": "#0a1a11",
+  "icons": [
+    { "src": "pwa-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "pwa-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,6 +1,4 @@
-import { useMemo } from 'react'
-import { useTranslation } from 'react-i18next'
-import { LOCALES } from '../i18n'
+import { LOCALES } from '../i18n/i18n'
 import type { Cents } from '../core/money'
 import type { IsoDate } from '../core/period'
 import type { Language } from '../data/types'
@@ -39,9 +37,4 @@ export function formatters(language: string): Formatters {
     monthShort: (d) => safe(mon)(d).replace('.', ''),
     amountInput: (c) => plain.format(c / 100),
   }
-}
-
-export function useFormat(): Formatters {
-  const { i18n } = useTranslation()
-  return useMemo(() => formatters(i18n.language), [i18n.language])
 }

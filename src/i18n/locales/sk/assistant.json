@@ -83,6 +83,8 @@
       "title": "Prirodzenejšie odpovede (voliteľné)",
       "description": "Po tvojom súhlase sa do prehliadača jednorazovo stiahne malý jazykový model (~{{mb}} MB). Model len preformuluje text odpovedí, nič nepočíta a nemení žiadne údaje.",
       "download": "Stiahnuť model (~{{mb}} MB)",
+      "consentTitle": "Stiahnuť jazykový model?",
+      "consentConfirm": "Súhlasím, stiahnuť",
       "cancel": "Zrušiť",
       "downloading": "Sťahujem model… {{pct}} %",
       "ready": "Model je pripravený. Odpovede budú znieť prirodzenejšie.",

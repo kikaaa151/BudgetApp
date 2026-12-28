@@ -20,7 +20,8 @@
     "showMore_one": "Show {{count}} more",
     "showMore_other": "Show {{count}} more",
     "showLess": "Show less",
-    "undo": "Undo"
+    "undo": "Undo",
+    "add": "Add"
   },
   "states": {
     "loading": "Loading…",
@@ -106,5 +107,18 @@
     "light": "Light",
     "dark": "Dark",
     "toggle": "Colour mode: {{mode}}. Switch to: {{next}}"
+  },
+  "accent": {
+    "label": "Accent colour",
+    "cycle": "Accent colour: {{name}}. Change",
+    "lime": "Lime",
+    "sky": "Blue",
+    "coral": "Coral",
+    "amber": "Amber",
+    "mint": "Mint"
+  },
+  "placeholder": {
+    "title": "Coming soon",
+    "body": "This screen is being rebuilt in the new design."
   }
 }

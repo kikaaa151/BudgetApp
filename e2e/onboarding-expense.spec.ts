@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('onboarding → dashboard → add expense (local data)', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   const button = (name: string) => page.getByRole('button', { name, exact: true })
 
   await page.goto('#/start')
@@ -41,7 +42,7 @@ test('onboarding → dashboard → add expense (local data)', async ({ page }) =
   await expect(page.getByText('950,00 €').first()).toBeVisible()
   await page.getByText('Ako sa to počíta').click()
   await expect(page.getByText('−400,00 €')).toBeVisible()
-  const before = await page.locator('p.text-xl').first().innerText()
+  const before = await page.getByTestId('today-amount').innerText()
 
   await page.getByRole('button', { name: 'Pridať výdavok' }).filter({ visible: true }).first().click()
   const dialog = page.getByRole('dialog')
@@ -54,7 +55,7 @@ test('onboarding → dashboard → add expense (local data)', async ({ page }) =
 
   await expect(page.getByText('Lidl potraviny na víkend')).toBeVisible()
   await expect(page.getByText('12,40 €').first()).toBeVisible()
-  await expect(page.locator('p.text-xl').first()).not.toHaveText(before)
+  await expect(page.getByTestId('today-amount')).not.toHaveText(before)
 
   await page.reload()
   await expect(page.getByText('Lidl potraviny na víkend')).toBeVisible()

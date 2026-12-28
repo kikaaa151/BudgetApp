@@ -95,5 +95,11 @@
     "paidListLabel": "Paid payments",
     "balance": "Account balance {{amount}}",
     "savingsBalance": "Savings account {{amount}}"
+  },
+  "chips": {
+    "left": "Until payday",
+    "leftTitle": "{{remaining}} of {{total}} left until payday",
+    "balance": "In account",
+    "savings": "Savings"
   }
 }

@@ -19,10 +19,10 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 } } },
   ],
   webServer: {
-    command: `npx vite build && npx vite preview --port ${PORT} --strictPort`,
+    command: `npm run build && node scripts/serve-dist.mjs ${PORT}`,
     url: `http://localhost:${PORT}/BudgetApp/`,
     reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
+    timeout: 300_000,
     // E2E never talks to a real project: e2e/auth.spec.ts mocks this URL with page.route.
     env: {
       ...process.env,

@@ -124,7 +124,7 @@ for (const theme of themes) {
     [375, 812],
     [1440, 1000],
   ]) {
-    const context = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: theme, reducedMotion: 'reduce' })
+    const context = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: theme, reducedMotion: 'reduce', serviceWorkers: 'block' })
     const page = await context.newPage()
     await page.goto(`${BASE}#/start`)
     await page.evaluate((th) => localStorage.setItem('budgetapp.theme', th), theme)

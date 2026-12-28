@@ -83,6 +83,8 @@
       "title": "Natürlichere Antworten (optional)",
       "description": "Mit deiner Zustimmung wird einmalig ein kleines Sprachmodell (~{{mb}} MB) in deinen Browser geladen. Es formuliert die Antworten nur um, rechnet nichts und ändert keine Daten.",
       "download": "Modell herunterladen (~{{mb}} MB)",
+      "consentTitle": "Sprachmodell herunterladen?",
+      "consentConfirm": "Zustimmen und herunterladen",
       "cancel": "Abbrechen",
       "downloading": "Modell wird geladen… {{pct}} %",
       "ready": "Das Modell ist bereit. Die Antworten klingen jetzt natürlicher.",

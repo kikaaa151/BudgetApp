@@ -9,7 +9,19 @@
     "spent": "Spent this period",
     "count_one": "{{count}} expense",
     "count_other": "{{count}} expenses",
-    "filtered": "Filtered {{amount}} ({{count}})"
+    "filtered": "Filtered {{amount}} ({{count}})",
+    "label": "Period {{range}}",
+    "yearLabel": "Year {{year}}",
+    "perDay": "on average {{amount}} a day",
+    "previousYear": "Previous year",
+    "nextYear": "Next year"
+  },
+  "segment": {
+    "label": "Period",
+    "current": "This period",
+    "previous": "Last",
+    "year": "Whole year",
+    "older": "Earlier"
   },
   "filters": {
     "label": "Filters",

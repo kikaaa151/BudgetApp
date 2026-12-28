@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 // Payday on the 1st makes the period the calendar month; rent due on the 31st (= last day of the month)
 // therefore always falls between today and the next payday, whatever the date.
 test('unpaid rent before payday limits what can be spent; ticking it paid subtracts it once', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   const button = (name: string) => page.getByRole('button', { name, exact: true })
 
   await page.goto('#/start')
@@ -29,7 +30,8 @@ test('unpaid rent before payday limits what can be spent; ticking it paid subtra
   await page.getByLabel('Na bežnom účte').fill('100')
   await page.getByLabel('Na sporiacom účte').fill('5 000')
   await expect(paidHeading).toBeVisible()
-  await page.getByRole('checkbox', { name: /Nájom/ }).uncheck()
+  const rent = page.getByRole('checkbox', { name: /Nájom/ })
+  await expect(rent).not.toBeChecked()
   await button('Ďalej').click()
 
   await expect(page.getByText('Krok 4 z 6')).toBeVisible()
@@ -44,21 +46,21 @@ test('unpaid rent before payday limits what can be spent; ticking it paid subtra
   await page.waitForURL(/#\/dashboard/)
 
   // The 5 000 € savings account is shown apart; it is not money to spend.
-  await expect(page.getByText(/^Na sporiacom účte 5\s000,00\s€$/)).toBeVisible()
-  const big = page.locator('p.text-xl').first()
+  await expect(page.locator('.chip', { hasText: 'Sporiaci' }).getByText(/^5\s000,00\s€$/)).toBeVisible()
+  const big = page.getByTestId('today-amount')
   await expect(big).toHaveText('0,00 €')
   await expect(page.getByText('Na účte je 100,00 €, do výplaty treba zaplatiť ešte 650,00 €. Chýba 550,00 €.')).toBeVisible()
   await expect(page.getByText('Nezaplatené spolu')).toBeVisible()
 
   const paid = page.getByRole('checkbox', { name: 'Zaplatené: Nájom' })
-  await paid.check()
+  await paid.click()
   await expect(paid).toBeChecked()
   await expect(page.getByText('Nezaplatené spolu')).toHaveCount(0)
   await expect(page.getByText('Všetky platby do výplaty sú zaplatené.')).toBeVisible()
   await expect(page.getByText('Na účte je −550,00 €. Do výplaty chýba 550,00 €.')).toBeVisible()
   await expect(big).toHaveText('0,00 €')
 
-  await paid.uncheck()
+  await paid.click()
   await expect(paid).not.toBeChecked()
   await expect(page.getByText('Nezaplatené spolu')).toBeVisible()
   await expect(page.getByText('Na účte je 100,00 €, do výplaty treba zaplatiť ešte 650,00 €. Chýba 550,00 €.')).toBeVisible()
